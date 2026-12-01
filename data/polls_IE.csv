@@ -1,4 +1,14 @@
 poll_id,contest_id,round,lineup_id,is_headline_lineup,pollster,client,fieldwork_start,fieldwork_end,sample_size,method,party_id,value,unit,flags,region,source_url,adapter,source_rev,retrieved_at
+3888cca1ca86,ie-parl-next,1,default,True,Red C,Business Post,,2026-11-26,,,ie-aon,7.0,pct,,,https://bsky.app/profile/gavreilly.com/post/3n3ftufkpsk2r,wikipedia,1388921010,2026-12-01T23:52:53Z
+3888cca1ca86,ie-parl-next,1,default,True,Red C,Business Post,,2026-11-26,,,ie-ff,15.0,pct,,,https://bsky.app/profile/gavreilly.com/post/3n3ftufkpsk2r,wikipedia,1388921010,2026-12-01T23:52:53Z
+3888cca1ca86,ie-parl-next,1,default,True,Red C,Business Post,,2026-11-26,,,ie-fg,17.0,pct,,,https://bsky.app/profile/gavreilly.com/post/3n3ftufkpsk2r,wikipedia,1388921010,2026-12-01T23:52:53Z
+3888cca1ca86,ie-parl-next,1,default,True,Red C,Business Post,,2026-11-26,,,ie-gp,4.0,pct,,,https://bsky.app/profile/gavreilly.com/post/3n3ftufkpsk2r,wikipedia,1388921010,2026-12-01T23:52:53Z
+3888cca1ca86,ie-parl-next,1,default,True,Red C,Business Post,,2026-11-26,,,ie-ii,5.0,pct,,,https://bsky.app/profile/gavreilly.com/post/3n3ftufkpsk2r,wikipedia,1388921010,2026-12-01T23:52:53Z
+3888cca1ca86,ie-parl-next,1,default,True,Red C,Business Post,,2026-11-26,,,ie-lab,4.0,pct,,,https://bsky.app/profile/gavreilly.com/post/3n3ftufkpsk2r,wikipedia,1388921010,2026-12-01T23:52:53Z
+3888cca1ca86,ie-parl-next,1,default,True,Red C,Business Post,,2026-11-26,,,ie-pbp-s,3.0,pct,,,https://bsky.app/profile/gavreilly.com/post/3n3ftufkpsk2r,wikipedia,1388921010,2026-12-01T23:52:53Z
+3888cca1ca86,ie-parl-next,1,default,True,Red C,Business Post,,2026-11-26,,,ie-sd,10.0,pct,,,https://bsky.app/profile/gavreilly.com/post/3n3ftufkpsk2r,wikipedia,1388921010,2026-12-01T23:52:53Z
+3888cca1ca86,ie-parl-next,1,default,True,Red C,Business Post,,2026-11-26,,,ie-sf,22.0,pct,,,https://bsky.app/profile/gavreilly.com/post/3n3ftufkpsk2r,wikipedia,1388921010,2026-12-01T23:52:53Z
+3888cca1ca86,ie-parl-next,1,default,True,Red C,Business Post,,2026-11-26,,,others,13.0,pct,,,https://bsky.app/profile/gavreilly.com/post/3n3ftufkpsk2r,wikipedia,1388921010,2026-12-01T23:52:53Z
 a91bcfc88f63,ie-parl-next,1,default,True,Ireland Thinks,Sunday Independent,,2026-10-30,1181,,ie-aon,9.0,pct,,,https://www.rte.ie/news/politics/2026/1031/1597491-opinion-poll/,wikipedia,1386790578,2026-11-23T13:08:58Z
 a91bcfc88f63,ie-parl-next,1,default,True,Ireland Thinks,Sunday Independent,,2026-10-30,1181,,ie-ff,16.0,pct,,,https://www.rte.ie/news/politics/2026/1031/1597491-opinion-poll/,wikipedia,1386790578,2026-11-23T13:08:58Z
 a91bcfc88f63,ie-parl-next,1,default,True,Ireland Thinks,Sunday Independent,,2026-10-30,1181,,ie-fg,18.0,pct,,,https://www.rte.ie/news/politics/2026/1031/1597491-opinion-poll/,wikipedia,1386790578,2026-11-23T13:08:58Z
