@@ -1,4 +1,14 @@
 poll_id,contest_id,round,lineup_id,is_headline_lineup,pollster,client,fieldwork_start,fieldwork_end,sample_size,method,party_id,value,unit,flags,region,source_url,adapter,source_rev,retrieved_at
+e5e830dff6f5,fi-parl-2027,1,default,True,Taloustutkimus,,2026-11-04,2026-12-01,2254,,fi-kd,3.1,pct,,,https://yle.fi/a/74-20260209,wikipedia,1389365130,2026-12-04T05:57:09Z
+e5e830dff6f5,fi-parl-2027,1,default,True,Taloustutkimus,,2026-11-04,2026-12-01,2254,,fi-kesk,14.0,pct,,,https://yle.fi/a/74-20260209,wikipedia,1389365130,2026-12-04T05:57:09Z
+e5e830dff6f5,fi-parl-2027,1,default,True,Taloustutkimus,,2026-11-04,2026-12-01,2254,,fi-kok,16.0,pct,,,https://yle.fi/a/74-20260209,wikipedia,1389365130,2026-12-04T05:57:09Z
+e5e830dff6f5,fi-parl-2027,1,default,True,Taloustutkimus,,2026-11-04,2026-12-01,2254,,fi-liik,2.2,pct,,,https://yle.fi/a/74-20260209,wikipedia,1389365130,2026-12-04T05:57:09Z
+e5e830dff6f5,fi-parl-2027,1,default,True,Taloustutkimus,,2026-11-04,2026-12-01,2254,,fi-ps,16.9,pct,,,https://yle.fi/a/74-20260209,wikipedia,1389365130,2026-12-04T05:57:09Z
+e5e830dff6f5,fi-parl-2027,1,default,True,Taloustutkimus,,2026-11-04,2026-12-01,2254,,fi-sdp,21.7,pct,,,https://yle.fi/a/74-20260209,wikipedia,1389365130,2026-12-04T05:57:09Z
+e5e830dff6f5,fi-parl-2027,1,default,True,Taloustutkimus,,2026-11-04,2026-12-01,2254,,fi-sfp,3.9,pct,,,https://yle.fi/a/74-20260209,wikipedia,1389365130,2026-12-04T05:57:09Z
+e5e830dff6f5,fi-parl-2027,1,default,True,Taloustutkimus,,2026-11-04,2026-12-01,2254,,fi-vas,12.4,pct,,,https://yle.fi/a/74-20260209,wikipedia,1389365130,2026-12-04T05:57:09Z
+e5e830dff6f5,fi-parl-2027,1,default,True,Taloustutkimus,,2026-11-04,2026-12-01,2254,,fi-vihr,8.2,pct,,,https://yle.fi/a/74-20260209,wikipedia,1389365130,2026-12-04T05:57:09Z
+e5e830dff6f5,fi-parl-2027,1,default,True,Taloustutkimus,,2026-11-04,2026-12-01,2254,,others,1.6,pct,,,https://yle.fi/a/74-20260209,wikipedia,1389365130,2026-12-04T05:57:09Z
 3e882c4c301c,fi-parl-2027,1,default,True,Verian,,2026-10-20,2026-11-11,4128,,fi-kd,3.0,pct,,,https://www.hs.fi/politiikka/art-2000012416574.html,wikipedia,1386385183,2026-11-23T13:08:58Z
 3e882c4c301c,fi-parl-2027,1,default,True,Verian,,2026-10-20,2026-11-11,4128,,fi-kesk,13.5,pct,,,https://www.hs.fi/politiikka/art-2000012416574.html,wikipedia,1386385183,2026-11-23T13:08:58Z
 3e882c4c301c,fi-parl-2027,1,default,True,Verian,,2026-10-20,2026-11-11,4128,,fi-kok,15.6,pct,,,https://www.hs.fi/politiikka/art-2000012416574.html,wikipedia,1386385183,2026-11-23T13:08:58Z
