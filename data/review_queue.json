@@ -1,5 +1,18 @@
 [
  {
+  "trigger": "new_party",
+  "country": "AT",
+  "contest_id": "at-sub-tirol-2027",
+  "subject": "LD A",
+  "judgement_ids": [
+   "G-007",
+   "G-008"
+  ],
+  "evidence": "'LD A' is not in config/parties/AT.yaml and reaches 3% in 3 polls of Landtag, Tirol (largest figure 6).",
+  "first_seen": "2026-12-05",
+  "last_seen": "2026-12-05"
+ },
+ {
   "trigger": "pollster_new",
   "country": "DE",
   "contest_id": "de-sub-berlin-next",
@@ -11,7 +24,7 @@
   ],
   "evidence": "Infratest dimap published its first poll of Abgeordnetenhaus, Berlin with fieldwork to 2026-11-30.",
   "first_seen": "2026-12-03",
-  "last_seen": "2026-12-04"
+  "last_seen": "2026-12-05"
  },
  {
   "trigger": "pollster_new",
@@ -26,7 +39,7 @@
   ],
   "evidence": "AtlasIntel published its first poll of Congress of Deputies and Senate, Spain with fieldwork to 2026-11-23.",
   "first_seen": "2026-11-24",
-  "last_seen": "2026-12-04"
+  "last_seen": "2026-12-05"
  },
  {
   "trigger": "pollster_new",
@@ -41,7 +54,7 @@
   ],
   "evidence": "Convergent Opinion published its first poll of Congress of Deputies and Senate, Spain with fieldwork to 2026-11-21.",
   "first_seen": "2026-11-24",
-  "last_seen": "2026-12-04"
+  "last_seen": "2026-12-05"
  },
  {
   "trigger": "pollster_new",
@@ -56,7 +69,7 @@
   ],
   "evidence": "Demoscopia Servicios published its first poll of Congress of Deputies and Senate, Spain with fieldwork to 2026-11-29.",
   "first_seen": "2026-11-30",
-  "last_seen": "2026-12-04"
+  "last_seen": "2026-12-05"
  },
  {
   "trigger": "pollster_new",
@@ -71,7 +84,7 @@
   ],
   "evidence": "Veritable polls published its first poll of Hellenic Parliament, Greece with fieldwork to 2026-11-26.",
   "first_seen": "2026-12-04",
-  "last_seen": "2026-12-04"
+  "last_seen": "2026-12-05"
  },
  {
   "trigger": "pollster_new",
@@ -85,6 +98,6 @@
   ],
   "evidence": "Prolific published its first poll of House of Commons, United Kingdom (polled as Great Britain) with fieldwork to 2026-12-02.",
   "first_seen": "2026-12-04",
-  "last_seen": "2026-12-04"
+  "last_seen": "2026-12-05"
  }
 ]
