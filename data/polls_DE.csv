@@ -1,4 +1,21 @@
 poll_id,contest_id,round,lineup_id,is_headline_lineup,pollster,client,fieldwork_start,fieldwork_end,sample_size,method,party_id,value,unit,flags,region,source_url,adapter,source_rev,retrieved_at
+f469fe784d69,de-parl-2029,1,default,True,GMS,GMS,2026-12-02,2026-12-07,1016,Telefon & Online,de-afd,28.0,pct,,,https://dawum.de/Bundestag/,dawum,2026-12-07T17:50:10+01:00,2026-12-07T16:59:16Z
+f469fe784d69,de-parl-2029,1,default,True,GMS,GMS,2026-12-02,2026-12-07,1016,Telefon & Online,de-bsw,2.0,pct,,,https://dawum.de/Bundestag/,dawum,2026-12-07T17:50:10+01:00,2026-12-07T16:59:16Z
+f469fe784d69,de-parl-2029,1,default,True,GMS,GMS,2026-12-02,2026-12-07,1016,Telefon & Online,de-fdp,3.0,pct,,,https://dawum.de/Bundestag/,dawum,2026-12-07T17:50:10+01:00,2026-12-07T16:59:16Z
+f469fe784d69,de-parl-2029,1,default,True,GMS,GMS,2026-12-02,2026-12-07,1016,Telefon & Online,de-fw,1.0,pct,,,https://dawum.de/Bundestag/,dawum,2026-12-07T17:50:10+01:00,2026-12-07T16:59:16Z
+f469fe784d69,de-parl-2029,1,default,True,GMS,GMS,2026-12-02,2026-12-07,1016,Telefon & Online,de-gruene,16.0,pct,,,https://dawum.de/Bundestag/,dawum,2026-12-07T17:50:10+01:00,2026-12-07T16:59:16Z
+f469fe784d69,de-parl-2029,1,default,True,GMS,GMS,2026-12-02,2026-12-07,1016,Telefon & Online,de-linke,10.0,pct,,,https://dawum.de/Bundestag/,dawum,2026-12-07T17:50:10+01:00,2026-12-07T16:59:16Z
+f469fe784d69,de-parl-2029,1,default,True,GMS,GMS,2026-12-02,2026-12-07,1016,Telefon & Online,de-spd,13.0,pct,,,https://dawum.de/Bundestag/,dawum,2026-12-07T17:50:10+01:00,2026-12-07T16:59:16Z
+f469fe784d69,de-parl-2029,1,default,True,GMS,GMS,2026-12-02,2026-12-07,1016,Telefon & Online,de-union,21.0,pct,,,https://dawum.de/Bundestag/,dawum,2026-12-07T17:50:10+01:00,2026-12-07T16:59:16Z
+f469fe784d69,de-parl-2029,1,default,True,GMS,GMS,2026-12-02,2026-12-07,1016,Telefon & Online,others,6.0,pct,,,https://dawum.de/Bundestag/,dawum,2026-12-07T17:50:10+01:00,2026-12-07T16:59:16Z
+d9719853229f,de-parl-2029,1,default,True,INSA,BILD am Sonntag,2026-11-30,2026-12-04,1199,Telefon & Online,de-afd,28.0,pct,,,https://dawum.de/Bundestag/,dawum,2026-12-07T17:50:10+01:00,2026-12-07T16:59:16Z
+d9719853229f,de-parl-2029,1,default,True,INSA,BILD am Sonntag,2026-11-30,2026-12-04,1199,Telefon & Online,de-bsw,3.0,pct,,,https://dawum.de/Bundestag/,dawum,2026-12-07T17:50:10+01:00,2026-12-07T16:59:16Z
+d9719853229f,de-parl-2029,1,default,True,INSA,BILD am Sonntag,2026-11-30,2026-12-04,1199,Telefon & Online,de-fdp,4.0,pct,,,https://dawum.de/Bundestag/,dawum,2026-12-07T17:50:10+01:00,2026-12-07T16:59:16Z
+d9719853229f,de-parl-2029,1,default,True,INSA,BILD am Sonntag,2026-11-30,2026-12-04,1199,Telefon & Online,de-gruene,15.0,pct,,,https://dawum.de/Bundestag/,dawum,2026-12-07T17:50:10+01:00,2026-12-07T16:59:16Z
+d9719853229f,de-parl-2029,1,default,True,INSA,BILD am Sonntag,2026-11-30,2026-12-04,1199,Telefon & Online,de-linke,10.0,pct,,,https://dawum.de/Bundestag/,dawum,2026-12-07T17:50:10+01:00,2026-12-07T16:59:16Z
+d9719853229f,de-parl-2029,1,default,True,INSA,BILD am Sonntag,2026-11-30,2026-12-04,1199,Telefon & Online,de-spd,15.0,pct,,,https://dawum.de/Bundestag/,dawum,2026-12-07T17:50:10+01:00,2026-12-07T16:59:16Z
+d9719853229f,de-parl-2029,1,default,True,INSA,BILD am Sonntag,2026-11-30,2026-12-04,1199,Telefon & Online,de-union,20.0,pct,,,https://dawum.de/Bundestag/,dawum,2026-12-07T17:50:10+01:00,2026-12-07T16:59:16Z
+d9719853229f,de-parl-2029,1,default,True,INSA,BILD am Sonntag,2026-11-30,2026-12-04,1199,Telefon & Online,others,5.0,pct,,,https://dawum.de/Bundestag/,dawum,2026-12-07T17:50:10+01:00,2026-12-07T16:59:16Z
 ec67f3fdd254,de-parl-2029,1,default,True,Infratest dimap,ARD-Tagesthemen,2026-11-30,2026-12-02,1426,Telefon & Online,de-afd,27.0,pct,,,https://dawum.de/Bundestag/,dawum,2026-12-03T19:44:10+01:00,2026-12-04T05:57:09Z
 ec67f3fdd254,de-parl-2029,1,default,True,Infratest dimap,ARD-Tagesthemen,2026-11-30,2026-12-02,1426,Telefon & Online,de-fdp,3.0,pct,,,https://dawum.de/Bundestag/,dawum,2026-12-03T19:44:10+01:00,2026-12-04T05:57:09Z
 ec67f3fdd254,de-parl-2029,1,default,True,Infratest dimap,ARD-Tagesthemen,2026-11-30,2026-12-02,1426,Telefon & Online,de-gruene,16.0,pct,,,https://dawum.de/Bundestag/,dawum,2026-12-03T19:44:10+01:00,2026-12-04T05:57:09Z
@@ -4616,3 +4633,10 @@ cde96c095be3,de-sub-baden-wuerttemberg-2031,1,default,True,Allensbach,Allensbach
 95a7cf6054e8,de-sub-rheinland-pfalz-next,1,default,True,Infratest dimap,SWR,2026-08-13,2026-08-18,1158,Telefon & Online,de-linke,5.0,pct,,,https://dawum.de/Rheinland-Pfalz/,dawum,2026-11-21T18:49:22+01:00,2026-11-24T08:07:48Z
 95a7cf6054e8,de-sub-rheinland-pfalz-next,1,default,True,Infratest dimap,SWR,2026-08-13,2026-08-18,1158,Telefon & Online,de-spd,19.0,pct,,,https://dawum.de/Rheinland-Pfalz/,dawum,2026-11-21T18:49:22+01:00,2026-11-24T08:07:48Z
 95a7cf6054e8,de-sub-rheinland-pfalz-next,1,default,True,Infratest dimap,SWR,2026-08-13,2026-08-18,1158,Telefon & Online,others,7.0,pct,,,https://dawum.de/Rheinland-Pfalz/,dawum,2026-11-21T18:49:22+01:00,2026-11-24T08:07:48Z
+00613b196fbe,de-sub-sachsen-anhalt-next,1,default,True,INSA,NIUS,2026-12-02,2026-12-07,1000,Online,de-afd,48.0,pct,,,https://dawum.de/Sachsen-Anhalt/,dawum,2026-12-07T17:50:10+01:00,2026-12-07T16:59:16Z
+00613b196fbe,de-sub-sachsen-anhalt-next,1,default,True,INSA,NIUS,2026-12-02,2026-12-07,1000,Online,de-bsw,4.0,pct,,,https://dawum.de/Sachsen-Anhalt/,dawum,2026-12-07T17:50:10+01:00,2026-12-07T16:59:16Z
+00613b196fbe,de-sub-sachsen-anhalt-next,1,default,True,INSA,NIUS,2026-12-02,2026-12-07,1000,Online,de-cdu,13.0,pct,,,https://dawum.de/Sachsen-Anhalt/,dawum,2026-12-07T17:50:10+01:00,2026-12-07T16:59:16Z
+00613b196fbe,de-sub-sachsen-anhalt-next,1,default,True,INSA,NIUS,2026-12-02,2026-12-07,1000,Online,de-gruene,8.0,pct,,,https://dawum.de/Sachsen-Anhalt/,dawum,2026-12-07T17:50:10+01:00,2026-12-07T16:59:16Z
+00613b196fbe,de-sub-sachsen-anhalt-next,1,default,True,INSA,NIUS,2026-12-02,2026-12-07,1000,Online,de-linke,10.0,pct,,,https://dawum.de/Sachsen-Anhalt/,dawum,2026-12-07T17:50:10+01:00,2026-12-07T16:59:16Z
+00613b196fbe,de-sub-sachsen-anhalt-next,1,default,True,INSA,NIUS,2026-12-02,2026-12-07,1000,Online,de-spd,9.0,pct,,,https://dawum.de/Sachsen-Anhalt/,dawum,2026-12-07T17:50:10+01:00,2026-12-07T16:59:16Z
+00613b196fbe,de-sub-sachsen-anhalt-next,1,default,True,INSA,NIUS,2026-12-02,2026-12-07,1000,Online,others,8.0,pct,,,https://dawum.de/Sachsen-Anhalt/,dawum,2026-12-07T17:50:10+01:00,2026-12-07T16:59:16Z

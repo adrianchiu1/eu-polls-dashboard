@@ -1,4 +1,14 @@
 poll_id,contest_id,round,lineup_id,is_headline_lineup,pollster,client,fieldwork_start,fieldwork_end,sample_size,method,party_id,value,unit,flags,region,source_url,adapter,source_rev,retrieved_at
+ac1bae63c970,no-parl-2029,1,default,True,Norfakta,,2026-12-01,2026-12-02,1003,,no-ap,23.5,pct,,,https://www.pollofpolls.no/?cmd=Maling&gallupid=5750,wikipedia,1390092904,2026-12-07T16:59:16Z
+ac1bae63c970,no-parl-2029,1,default,True,Norfakta,,2026-12-01,2026-12-02,1003,,no-frp,32.9,pct,,,https://www.pollofpolls.no/?cmd=Maling&gallupid=5750,wikipedia,1390092904,2026-12-07T16:59:16Z
+ac1bae63c970,no-parl-2029,1,default,True,Norfakta,,2026-12-01,2026-12-02,1003,,no-h,13.8,pct,,,https://www.pollofpolls.no/?cmd=Maling&gallupid=5750,wikipedia,1390092904,2026-12-07T16:59:16Z
+ac1bae63c970,no-parl-2029,1,default,True,Norfakta,,2026-12-01,2026-12-02,1003,,no-krf,2.8,pct,,,https://www.pollofpolls.no/?cmd=Maling&gallupid=5750,wikipedia,1390092904,2026-12-07T16:59:16Z
+ac1bae63c970,no-parl-2029,1,default,True,Norfakta,,2026-12-01,2026-12-02,1003,,no-mdg,3.8,pct,,,https://www.pollofpolls.no/?cmd=Maling&gallupid=5750,wikipedia,1390092904,2026-12-07T16:59:16Z
+ac1bae63c970,no-parl-2029,1,default,True,Norfakta,,2026-12-01,2026-12-02,1003,,no-r,6.4,pct,,,https://www.pollofpolls.no/?cmd=Maling&gallupid=5750,wikipedia,1390092904,2026-12-07T16:59:16Z
+ac1bae63c970,no-parl-2029,1,default,True,Norfakta,,2026-12-01,2026-12-02,1003,,no-sp,5.6,pct,,,https://www.pollofpolls.no/?cmd=Maling&gallupid=5750,wikipedia,1390092904,2026-12-07T16:59:16Z
+ac1bae63c970,no-parl-2029,1,default,True,Norfakta,,2026-12-01,2026-12-02,1003,,no-sv,4.1,pct,,,https://www.pollofpolls.no/?cmd=Maling&gallupid=5750,wikipedia,1390092904,2026-12-07T16:59:16Z
+ac1bae63c970,no-parl-2029,1,default,True,Norfakta,,2026-12-01,2026-12-02,1003,,no-v,4.1,pct,,,https://www.pollofpolls.no/?cmd=Maling&gallupid=5750,wikipedia,1390092904,2026-12-07T16:59:16Z
+ac1bae63c970,no-parl-2029,1,default,True,Norfakta,,2026-12-01,2026-12-02,1003,,others,3.0,pct,,,https://www.pollofpolls.no/?cmd=Maling&gallupid=5750,wikipedia,1390092904,2026-12-07T16:59:16Z
 607158751ef7,no-parl-2029,1,default,True,InFact,,,2026-12-01,1131,,no-ap,20.6,pct,,,https://www.pollofpolls.no/?cmd=Maling&gallupid=5745,wikipedia,1389396479,2026-12-04T05:57:09Z
 607158751ef7,no-parl-2029,1,default,True,InFact,,,2026-12-01,1131,,no-frp,34.0,pct,,,https://www.pollofpolls.no/?cmd=Maling&gallupid=5745,wikipedia,1389396479,2026-12-04T05:57:09Z
 607158751ef7,no-parl-2029,1,default,True,InFact,,,2026-12-01,1131,,no-h,13.4,pct,,,https://www.pollofpolls.no/?cmd=Maling&gallupid=5745,wikipedia,1389396479,2026-12-04T05:57:09Z
