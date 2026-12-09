@@ -14853,6 +14853,21 @@ fr-pres-2027,headline,1,2026-12-08,fr-cand-riner,2.6014,13,7,30,volatility,
 fr-pres-2027,headline,1,2026-12-08,fr-cand-roussel,1.6274,13,7,30,volatility,
 fr-pres-2027,headline,1,2026-12-08,fr-cand-tondelier,2.3096,13,7,30,volatility,
 fr-pres-2027,headline,1,2026-12-08,fr-cand-zemmour,3.4322,13,7,30,volatility,
+fr-pres-2027,headline,1,2026-12-09,fr-cand-arthaud,0.7386,13,7,30,volatility,
+fr-pres-2027,headline,1,2026-12-09,fr-cand-attal,4.4584,13,7,30,volatility,
+fr-pres-2027,headline,1,2026-12-09,fr-cand-bouamrane,1.0,13,7,30,volatility,
+fr-pres-2027,headline,1,2026-12-09,fr-cand-de-villepin,2.0336,13,7,30,volatility,
+fr-pres-2027,headline,1,2026-12-09,fr-cand-dupont-aignan,1.978,13,7,30,volatility,
+fr-pres-2027,headline,1,2026-12-09,fr-cand-glucksmann,10.5701,13,7,30,volatility,
+fr-pres-2027,headline,1,2026-12-09,fr-cand-le-pen,31.578,13,7,30,volatility,
+fr-pres-2027,headline,1,2026-12-09,fr-cand-lisnard,12.3074,13,7,30,volatility,
+fr-pres-2027,headline,1,2026-12-09,fr-cand-melenchon,18.4296,13,7,30,volatility,
+fr-pres-2027,headline,1,2026-12-09,fr-cand-philippe,9.4153,13,7,30,volatility,
+fr-pres-2027,headline,1,2026-12-09,fr-cand-retailleau,4.9395,13,7,30,volatility,
+fr-pres-2027,headline,1,2026-12-09,fr-cand-riner,2.6014,13,7,30,volatility,
+fr-pres-2027,headline,1,2026-12-09,fr-cand-roussel,1.6274,13,7,30,volatility,
+fr-pres-2027,headline,1,2026-12-09,fr-cand-tondelier,2.3096,13,7,30,volatility,
+fr-pres-2027,headline,1,2026-12-09,fr-cand-zemmour,3.4322,13,7,30,volatility,
 fr-pres-2027,r2-attal-vs-le-pen,2,2024-02-01,fr-cand-attal,49.0,1,1,60,unweighted,low_coverage;unweighted_no_volatility
 fr-pres-2027,r2-attal-vs-le-pen,2,2024-02-01,fr-cand-le-pen,51.0,1,1,60,unweighted,low_coverage;unweighted_no_volatility
 fr-pres-2027,r2-attal-vs-le-pen,2,2024-02-02,fr-cand-attal,49.0,1,1,60,unweighted,low_coverage;unweighted_no_volatility
@@ -15605,6 +15620,8 @@ fr-pres-2027,r2-attal-vs-le-pen,2,2026-12-07,fr-cand-attal,43.5,2,2,60,unweighte
 fr-pres-2027,r2-attal-vs-le-pen,2,2026-12-07,fr-cand-le-pen,56.5,2,2,60,unweighted,low_coverage;unweighted_no_volatility
 fr-pres-2027,r2-attal-vs-le-pen,2,2026-12-08,fr-cand-attal,43.5,2,2,60,unweighted,low_coverage;unweighted_no_volatility
 fr-pres-2027,r2-attal-vs-le-pen,2,2026-12-08,fr-cand-le-pen,56.5,2,2,60,unweighted,low_coverage;unweighted_no_volatility
+fr-pres-2027,r2-attal-vs-le-pen,2,2026-12-09,fr-cand-attal,43.5,2,2,60,unweighted,low_coverage;unweighted_no_volatility
+fr-pres-2027,r2-attal-vs-le-pen,2,2026-12-09,fr-cand-le-pen,56.5,2,2,60,unweighted,low_coverage;unweighted_no_volatility
 fr-pres-2027,r2-glucksmann-vs-le-pen,2,2026-07-24,fr-cand-glucksmann,44.0,1,1,60,unweighted,low_coverage;unweighted_no_volatility
 fr-pres-2027,r2-glucksmann-vs-le-pen,2,2026-07-24,fr-cand-le-pen,56.0,1,1,60,unweighted,low_coverage;unweighted_no_volatility
 fr-pres-2027,r2-glucksmann-vs-le-pen,2,2026-07-25,fr-cand-glucksmann,44.0,1,1,60,unweighted,low_coverage;unweighted_no_volatility
@@ -15881,6 +15898,8 @@ fr-pres-2027,r2-glucksmann-vs-le-pen,2,2026-12-07,fr-cand-glucksmann,43.7,5,5,60
 fr-pres-2027,r2-glucksmann-vs-le-pen,2,2026-12-07,fr-cand-le-pen,56.3,5,5,60,unweighted,low_coverage;unweighted_no_volatility
 fr-pres-2027,r2-glucksmann-vs-le-pen,2,2026-12-08,fr-cand-glucksmann,43.7,5,5,60,unweighted,low_coverage;unweighted_no_volatility
 fr-pres-2027,r2-glucksmann-vs-le-pen,2,2026-12-08,fr-cand-le-pen,56.3,5,5,60,unweighted,low_coverage;unweighted_no_volatility
+fr-pres-2027,r2-glucksmann-vs-le-pen,2,2026-12-09,fr-cand-glucksmann,43.7,5,5,60,unweighted,low_coverage;unweighted_no_volatility
+fr-pres-2027,r2-glucksmann-vs-le-pen,2,2026-12-09,fr-cand-le-pen,56.3,5,5,60,unweighted,low_coverage;unweighted_no_volatility
 fr-pres-2027,r2-hollande-vs-le-pen,2,2026-08-25,fr-cand-hollande,46.0,1,1,60,unweighted,low_coverage;unweighted_no_volatility
 fr-pres-2027,r2-hollande-vs-le-pen,2,2026-08-25,fr-cand-le-pen,54.0,1,1,60,unweighted,low_coverage;unweighted_no_volatility
 fr-pres-2027,r2-hollande-vs-le-pen,2,2026-08-26,fr-cand-hollande,46.0,1,1,60,unweighted,low_coverage;unweighted_no_volatility
@@ -16093,6 +16112,8 @@ fr-pres-2027,r2-hollande-vs-le-pen,2,2026-12-07,fr-cand-hollande,41.0,1,1,60,unw
 fr-pres-2027,r2-hollande-vs-le-pen,2,2026-12-07,fr-cand-le-pen,59.0,1,1,60,unweighted,low_coverage;unweighted_no_volatility
 fr-pres-2027,r2-hollande-vs-le-pen,2,2026-12-08,fr-cand-hollande,41.0,1,1,60,unweighted,low_coverage;unweighted_no_volatility
 fr-pres-2027,r2-hollande-vs-le-pen,2,2026-12-08,fr-cand-le-pen,59.0,1,1,60,unweighted,low_coverage;unweighted_no_volatility
+fr-pres-2027,r2-hollande-vs-le-pen,2,2026-12-09,fr-cand-hollande,41.0,1,1,60,unweighted,low_coverage;unweighted_no_volatility
+fr-pres-2027,r2-hollande-vs-le-pen,2,2026-12-09,fr-cand-le-pen,59.0,1,1,60,unweighted,low_coverage;unweighted_no_volatility
 fr-pres-2027,r2-le-pen-vs-lisnard,2,2026-11-26,fr-cand-le-pen,55.0,1,1,60,unweighted,low_coverage;unweighted_no_volatility
 fr-pres-2027,r2-le-pen-vs-lisnard,2,2026-11-26,fr-cand-lisnard,45.0,1,1,60,unweighted,low_coverage;unweighted_no_volatility
 fr-pres-2027,r2-le-pen-vs-lisnard,2,2026-11-27,fr-cand-le-pen,55.0,1,1,60,unweighted,low_coverage;unweighted_no_volatility
@@ -16119,6 +16140,8 @@ fr-pres-2027,r2-le-pen-vs-lisnard,2,2026-12-07,fr-cand-le-pen,51.25,4,4,30,unwei
 fr-pres-2027,r2-le-pen-vs-lisnard,2,2026-12-07,fr-cand-lisnard,48.75,4,4,30,unweighted,unweighted_no_volatility
 fr-pres-2027,r2-le-pen-vs-lisnard,2,2026-12-08,fr-cand-le-pen,51.25,4,4,30,unweighted,unweighted_no_volatility
 fr-pres-2027,r2-le-pen-vs-lisnard,2,2026-12-08,fr-cand-lisnard,48.75,4,4,30,unweighted,unweighted_no_volatility
+fr-pres-2027,r2-le-pen-vs-lisnard,2,2026-12-09,fr-cand-le-pen,51.25,4,4,30,unweighted,unweighted_no_volatility
+fr-pres-2027,r2-le-pen-vs-lisnard,2,2026-12-09,fr-cand-lisnard,48.75,4,4,30,unweighted,unweighted_no_volatility
 fr-pres-2027,r2-le-pen-vs-melenchon,2,2024-02-01,fr-cand-le-pen,64.0,1,1,60,unweighted,low_coverage;unweighted_no_volatility
 fr-pres-2027,r2-le-pen-vs-melenchon,2,2024-02-01,fr-cand-melenchon,36.0,1,1,60,unweighted,low_coverage;unweighted_no_volatility
 fr-pres-2027,r2-le-pen-vs-melenchon,2,2024-02-02,fr-cand-le-pen,64.0,1,1,60,unweighted,low_coverage;unweighted_no_volatility
@@ -16751,6 +16774,8 @@ fr-pres-2027,r2-le-pen-vs-melenchon,2,2026-12-07,fr-cand-le-pen,67.6,5,5,60,unwe
 fr-pres-2027,r2-le-pen-vs-melenchon,2,2026-12-07,fr-cand-melenchon,32.4,5,5,60,unweighted,low_coverage;unweighted_no_volatility
 fr-pres-2027,r2-le-pen-vs-melenchon,2,2026-12-08,fr-cand-le-pen,67.6,5,5,60,unweighted,low_coverage;unweighted_no_volatility
 fr-pres-2027,r2-le-pen-vs-melenchon,2,2026-12-08,fr-cand-melenchon,32.4,5,5,60,unweighted,low_coverage;unweighted_no_volatility
+fr-pres-2027,r2-le-pen-vs-melenchon,2,2026-12-09,fr-cand-le-pen,67.6,5,5,60,unweighted,low_coverage;unweighted_no_volatility
+fr-pres-2027,r2-le-pen-vs-melenchon,2,2026-12-09,fr-cand-melenchon,32.4,5,5,60,unweighted,low_coverage;unweighted_no_volatility
 fr-pres-2027,r2-le-pen-vs-philippe,2,2024-02-01,fr-cand-le-pen,50.0,1,1,60,unweighted,low_coverage;unweighted_no_volatility
 fr-pres-2027,r2-le-pen-vs-philippe,2,2024-02-01,fr-cand-philippe,50.0,1,1,60,unweighted,low_coverage;unweighted_no_volatility
 fr-pres-2027,r2-le-pen-vs-philippe,2,2024-02-02,fr-cand-le-pen,50.0,1,1,60,unweighted,low_coverage;unweighted_no_volatility
@@ -17635,6 +17660,8 @@ fr-pres-2027,r2-le-pen-vs-philippe,2,2026-12-07,fr-cand-le-pen,54.9,5,5,60,unwei
 fr-pres-2027,r2-le-pen-vs-philippe,2,2026-12-07,fr-cand-philippe,45.1,5,5,60,unweighted,low_coverage;unweighted_no_volatility
 fr-pres-2027,r2-le-pen-vs-philippe,2,2026-12-08,fr-cand-le-pen,54.9,5,5,60,unweighted,low_coverage;unweighted_no_volatility
 fr-pres-2027,r2-le-pen-vs-philippe,2,2026-12-08,fr-cand-philippe,45.1,5,5,60,unweighted,low_coverage;unweighted_no_volatility
+fr-pres-2027,r2-le-pen-vs-philippe,2,2026-12-09,fr-cand-le-pen,54.9,5,5,60,unweighted,low_coverage;unweighted_no_volatility
+fr-pres-2027,r2-le-pen-vs-philippe,2,2026-12-09,fr-cand-philippe,45.1,5,5,60,unweighted,low_coverage;unweighted_no_volatility
 fr-pres-2027,r2-le-pen-vs-retailleau,2,2026-07-24,fr-cand-le-pen,57.0,1,1,60,unweighted,low_coverage;unweighted_no_volatility
 fr-pres-2027,r2-le-pen-vs-retailleau,2,2026-07-24,fr-cand-retailleau,43.0,1,1,60,unweighted,low_coverage;unweighted_no_volatility
 fr-pres-2027,r2-le-pen-vs-retailleau,2,2026-07-25,fr-cand-le-pen,57.0,1,1,60,unweighted,low_coverage;unweighted_no_volatility

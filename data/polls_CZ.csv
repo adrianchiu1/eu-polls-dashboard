@@ -1,4 +1,15 @@
 poll_id,contest_id,round,lineup_id,is_headline_lineup,pollster,client,fieldwork_start,fieldwork_end,sample_size,method,party_id,value,unit,flags,region,source_url,adapter,source_rev,retrieved_at
+dadea8f8b71f,cz-parl-2029,1,default,True,NMS,,2026-12-02,2026-12-06,1068,,cz-ano,31.7,pct,,,https://programydovoleb.cz/volebni-pruzkumy/515,wikipedia,1390454267,2026-12-09T18:57:49Z
+dadea8f8b71f,cz-parl-2029,1,default,True,NMS,,2026-12-02,2026-12-06,1068,,cz-kdu-csl,3.0,pct,,,https://programydovoleb.cz/volebni-pruzkumy/515,wikipedia,1390454267,2026-12-09T18:57:49Z
+dadea8f8b71f,cz-parl-2029,1,default,True,NMS,,2026-12-02,2026-12-06,1068,,cz-kscm,2.0,pct,,,https://programydovoleb.cz/volebni-pruzkumy/515,wikipedia,1390454267,2026-12-09T18:57:49Z
+dadea8f8b71f,cz-parl-2029,1,default,True,NMS,,2026-12-02,2026-12-06,1068,,cz-motorists-for-themselves,4.7,pct,,,https://programydovoleb.cz/volebni-pruzkumy/515,wikipedia,1390454267,2026-12-09T18:57:49Z
+dadea8f8b71f,cz-parl-2029,1,default,True,NMS,,2026-12-02,2026-12-06,1068,,cz-ods,9.9,pct,,,https://programydovoleb.cz/volebni-pruzkumy/515,wikipedia,1390454267,2026-12-09T18:57:49Z
+dadea8f8b71f,cz-parl-2029,1,default,True,NMS,,2026-12-02,2026-12-06,1068,,cz-our-czechia,2.2,pct,,,https://programydovoleb.cz/volebni-pruzkumy/515,wikipedia,1390454267,2026-12-09T18:57:49Z
+dadea8f8b71f,cz-parl-2029,1,default,True,NMS,,2026-12-02,2026-12-06,1068,,cz-pirati,5.8,pct,,,https://programydovoleb.cz/volebni-pruzkumy/515,wikipedia,1390454267,2026-12-09T18:57:49Z
+dadea8f8b71f,cz-parl-2029,1,default,True,NMS,,2026-12-02,2026-12-06,1068,,cz-spd,7.2,pct,,,https://programydovoleb.cz/volebni-pruzkumy/515,wikipedia,1390454267,2026-12-09T18:57:49Z
+dadea8f8b71f,cz-parl-2029,1,default,True,NMS,,2026-12-02,2026-12-06,1068,,cz-stan,20.9,pct,,,https://programydovoleb.cz/volebni-pruzkumy/515,wikipedia,1390454267,2026-12-09T18:57:49Z
+dadea8f8b71f,cz-parl-2029,1,default,True,NMS,,2026-12-02,2026-12-06,1068,,cz-top-09,3.9,pct,,,https://programydovoleb.cz/volebni-pruzkumy/515,wikipedia,1390454267,2026-12-09T18:57:49Z
+dadea8f8b71f,cz-parl-2029,1,default,True,NMS,,2026-12-02,2026-12-06,1068,,others,8.7,pct,,,https://programydovoleb.cz/volebni-pruzkumy/515,wikipedia,1390454267,2026-12-09T18:57:49Z
 b5d165cd828f,cz-parl-2029,1,default,True,STEM,,2026-11-23,2026-12-01,1354,,cz-ano,31.6,pct,,,https://programydovoleb.cz/volebni-pruzkumy/514,wikipedia,1389955135,2026-12-07T16:59:16Z
 b5d165cd828f,cz-parl-2029,1,default,True,STEM,,2026-11-23,2026-12-01,1354,,cz-kdu-csl,5.4,pct,,,https://programydovoleb.cz/volebni-pruzkumy/514,wikipedia,1389955135,2026-12-07T16:59:16Z
 b5d165cd828f,cz-parl-2029,1,default,True,STEM,,2026-11-23,2026-12-01,1354,,cz-kscm,1.7,pct,,,https://programydovoleb.cz/volebni-pruzkumy/514,wikipedia,1389955135,2026-12-07T16:59:16Z

@@ -10,7 +10,7 @@
   ],
   "evidence": "'LD A' is not in config/parties/AT.yaml and reaches 3% in 3 polls of Landtag, Tirol (largest figure 6).",
   "first_seen": "2026-12-05",
-  "last_seen": "2026-12-08"
+  "last_seen": "2026-12-09"
  },
  {
   "trigger": "new_party",
@@ -23,7 +23,7 @@
   ],
   "evidence": "'Abs.' is not in config/parties/FR.yaml and reaches 3% in 5 polls of President of the Republic, France (largest figure 33).",
   "first_seen": "2026-12-07",
-  "last_seen": "2026-12-08"
+  "last_seen": "2026-12-09"
  },
  {
   "trigger": "pollster_new",
@@ -37,7 +37,7 @@
   ],
   "evidence": "Infratest dimap published its first poll of Abgeordnetenhaus, Berlin with fieldwork to 2026-11-30.",
   "first_seen": "2026-12-03",
-  "last_seen": "2026-12-08"
+  "last_seen": "2026-12-09"
  },
  {
   "trigger": "pollster_new",
@@ -52,7 +52,7 @@
   ],
   "evidence": "Demoscopia Servicios published its first poll of Congress of Deputies and Senate, Spain with fieldwork to 2026-11-29.",
   "first_seen": "2026-11-30",
-  "last_seen": "2026-12-08"
+  "last_seen": "2026-12-09"
  },
  {
   "trigger": "pollster_new",
@@ -67,7 +67,7 @@
   ],
   "evidence": "Veritable polls published its first poll of Hellenic Parliament, Greece with fieldwork to 2026-11-26.",
   "first_seen": "2026-12-04",
-  "last_seen": "2026-12-08"
+  "last_seen": "2026-12-09"
  },
  {
   "trigger": "pollster_new",
@@ -81,6 +81,102 @@
   ],
   "evidence": "Prolific published its first poll of House of Commons, United Kingdom (polled as Great Britain) with fieldwork to 2026-12-02.",
   "first_seen": "2026-12-04",
-  "last_seen": "2026-12-08"
+  "last_seen": "2026-12-09"
+ },
+ {
+  "trigger": "review_due",
+  "country": "ALL",
+  "contest_id": null,
+  "subject": "G-002",
+  "judgement_ids": [
+   "G-002"
+  ],
+  "evidence": "G-002 is due for review on 2026-12-23: Which national contest headlines a tab when a country elects both a president and a parliament?",
+  "first_seen": "2026-12-09",
+  "last_seen": "2026-12-09"
+ },
+ {
+  "trigger": "review_due",
+  "country": "ALL",
+  "contest_id": null,
+  "subject": "G-004",
+  "judgement_ids": [
+   "G-004"
+  ],
+  "evidence": "G-004 is due for review on 2026-12-23: How is a pollster's volatility measured?",
+  "first_seen": "2026-12-09",
+  "last_seen": "2026-12-09"
+ },
+ {
+  "trigger": "review_due",
+  "country": "ES",
+  "contest_id": null,
+  "subject": "ES-002",
+  "judgement_ids": [
+   "ES-002"
+  ],
+  "evidence": "ES-002 is due for review on 2026-12-23: How does the Spanish tab roll after the 29 Nov 2026 election?",
+  "first_seen": "2026-12-09",
+  "last_seen": "2026-12-09"
+ },
+ {
+  "trigger": "review_due",
+  "country": "FR",
+  "contest_id": null,
+  "subject": "FR-001",
+  "judgement_ids": [
+   "FR-001"
+  ],
+  "evidence": "FR-001 is due for review on 2026-12-23: Which candidate line-up headlines when a pollster tests several?",
+  "first_seen": "2026-12-09",
+  "last_seen": "2026-12-09"
+ },
+ {
+  "trigger": "review_due",
+  "country": "FR",
+  "contest_id": null,
+  "subject": "FR-002",
+  "judgement_ids": [
+   "FR-002"
+  ],
+  "evidence": "FR-002 is due for review on 2026-12-23: Is National Assembly polling shown although no election is scheduled?",
+  "first_seen": "2026-12-09",
+  "last_seen": "2026-12-09"
+ },
+ {
+  "trigger": "review_due",
+  "country": "IT",
+  "contest_id": null,
+  "subject": "IT-001",
+  "judgement_ids": [
+   "IT-001"
+  ],
+  "evidence": "IT-001 is due for review on 2026-12-23: Which parties make up each coalition total, and when is the election?",
+  "first_seen": "2026-12-09",
+  "last_seen": "2026-12-09"
+ },
+ {
+  "trigger": "review_due",
+  "country": "NL",
+  "contest_id": null,
+  "subject": "NL-003",
+  "judgement_ids": [
+   "NL-003"
+  ],
+  "evidence": "NL-003 is due for review on 2026-12-23: Is an early Dutch general election likely enough to flag?",
+  "first_seen": "2026-12-09",
+  "last_seen": "2026-12-09"
+ },
+ {
+  "trigger": "review_due",
+  "country": "SE",
+  "contest_id": null,
+  "subject": "SE-001",
+  "judgement_ids": [
+   "SE-001"
+  ],
+  "evidence": "SE-001 is due for review on 2026-12-23: Which contest do Swedish polls taken since 13 Sep 2026 count toward?",
+  "first_seen": "2026-12-09",
+  "last_seen": "2026-12-09"
  }
 ]
