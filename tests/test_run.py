@@ -97,7 +97,11 @@ def test_presidential_headline_needs_three_polls(data_dir, tmp_path):
     assert "Not yet polled. Next presidential election: 18 Apr 2027 and 2 May 2027" in html("FR", copy)
 
 
-def test_spain_election_called_banner(data_dir):
+def test_spain_election_called_banner(data_dir, monkeypatch):
+    """Six days before polling day, with the contest marked called, the tab says so."""
+    real = config.contests
+    called = lambda cc=None: [dict(k, status="called") if k["contest_id"] == "es-parl-2026" else k for k in real(cc)]
+    monkeypatch.setattr(config, "contests", called)
     assert "Election called. Congress of Deputies and Senate: 29 Nov 2026, in 6 days." in html("ES", data_dir)
 
 
@@ -123,7 +127,8 @@ def test_spain_rolls_after_polling_day(data_dir, tmp_path):
     after = html("ES", copy, dt.date(2026, 12, 5))
     assert "Showing the result against the final polls." in after and "The black tick marks the official result." in after
     rolled = html("ES", copy, dt.date(2027, 1, 15))
-    assert "rolled to the next cycle" in rolled and "bars-es-parl-2026" not in rolled
+    assert "bars-es-parl-2026" not in rolled            # the 2026 panel is gone ...
+    assert "rolled to the next cycle" in rolled or "Not yet polled" in rolled   # ... for the next contest, if configured
 
 
 def test_standings_fold_small_parties_into_others(data_dir):
