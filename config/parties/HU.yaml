@@ -13,37 +13,37 @@ parties:
     name: TISZA
     colour: '#88E8FF'
     partyfacts_id: null
-    lr_score: null
-    lr_source: pending
+    lr_score: 6.17
+    lr_source: ches2024
   - party_id: hu-fidesz-kdnp
     type: party
     short: Fidesz–KDNP
     name: Fidesz–KDNP
     colour: '#FF6A00'
     partyfacts_id: 6366
-    lr_score: null
-    lr_source: pending
+    lr_score: 8.61
+    lr_source: ches2024
   - party_id: hu-mh
     type: party
     short: MH
     name: Our Homeland Movement
     colour: '#688D1B'
     partyfacts_id: 7349
-    lr_score: null
-    lr_source: pending
+    lr_score: 9.29
+    lr_source: ches2024
   - party_id: hu-dk
     type: party
     short: DK
     name: DK
     colour: '#2A61A4'
     partyfacts_id: 469
-    lr_score: null
-    lr_source: pending
+    lr_score: 4.28
+    lr_source: ches2024
   - party_id: hu-mkkp
     type: party
     short: MKKP
     name: MKKP
     colour: '#808080'
     partyfacts_id: 6129
-    lr_score: null
-    lr_source: pending
+    lr_score: 3.5
+    lr_source: ches2024

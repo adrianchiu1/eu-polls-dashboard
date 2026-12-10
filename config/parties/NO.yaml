@@ -13,69 +13,69 @@ parties:
     name: Red Party
     colour: '#871212'
     partyfacts_id: 3698
-    lr_score: null
-    lr_source: pending
+    lr_score: 0.62
+    lr_source: ches2024
   - party_id: no-sv
     type: party
     short: SV
     name: Socialist Left Party
     colour: '#B5317C'
     partyfacts_id: 719
-    lr_score: null
-    lr_source: pending
+    lr_score: 1.85
+    lr_source: ches2024
   - party_id: no-mdg
     type: party
     short: MDG
     name: Green Party
     colour: '#6A9325'
     partyfacts_id: 1963
-    lr_score: null
-    lr_source: pending
+    lr_score: 3.77
+    lr_source: ches2024
   - party_id: no-ap
     type: party
     short: Ap
     name: Labour Party
     colour: '#E11926'
     partyfacts_id: 448
-    lr_score: null
-    lr_source: pending
+    lr_score: 3.69
+    lr_source: ches2024
   - party_id: no-sp
     type: party
     short: Sp
     name: Centre Party
     colour: '#00843D'
     partyfacts_id: 1072
-    lr_score: null
-    lr_source: pending
+    lr_score: 5.08
+    lr_source: ches2024
   - party_id: no-v
     type: party
     short: V
     name: Liberal Party
     colour: '#006666'
     partyfacts_id: 1173
-    lr_score: null
-    lr_source: pending
+    lr_score: 5.77
+    lr_source: ches2024
   - party_id: no-krf
     type: party
     short: KrF
     name: Christian Democratic Party
     colour: '#FDED34'
     partyfacts_id: 705
-    lr_score: null
-    lr_source: pending
+    lr_score: 5.85
+    lr_source: ches2024
   - party_id: no-h
     type: party
     short: H
     name: Conservative Party
     colour: '#0065F1'
     partyfacts_id: 503
-    lr_score: null
-    lr_source: pending
+    lr_score: 6.62
+    lr_source: ches2024
   - party_id: no-frp
     type: party
     short: FrP
     name: Progress Party
     colour: '#004F80'
     partyfacts_id: 101
-    lr_score: null
-    lr_source: pending
+    lr_score: 7.77
+    lr_source: ches2024

@@ -15,64 +15,64 @@ parties:
     name: AD
     colour: '#FF9900'
     partyfacts_id: 1742
-    lr_score: null
-    lr_source: pending
+    lr_score: 6.97
+    lr_source: ches2024
   - party_id: pt-ps
     type: party
     short: PS
     name: PS
     colour: '#FF66FF'
     partyfacts_id: 655
-    lr_score: null
-    lr_source: pending
+    lr_score: 4.18
+    lr_source: ches2024
   - party_id: pt-ch
     type: party
     short: CH
     name: CH
     colour: '#202056'
     partyfacts_id: 8182
-    lr_score: null
-    lr_source: pending
+    lr_score: 9.27
+    lr_source: ches2024
   - party_id: pt-il
     type: party
     short: IL
     name: IL
     colour: '#00ADEF'
     partyfacts_id: 8640
-    lr_score: null
-    lr_source: pending
+    lr_score: 6.91
+    lr_source: ches2024
   - party_id: pt-l
     type: party
     short: L
     name: L
     colour: '#C2D216'
     partyfacts_id: 3225
-    lr_score: null
-    lr_source: pending
+    lr_score: 3.3
+    lr_source: ches2024
   - party_id: pt-cdu
     type: party
     short: CDU
     name: CDU
     colour: '#FF0000'
     partyfacts_id: 284
-    lr_score: null
-    lr_source: pending
+    lr_score: 1.18
+    lr_source: ches2024
   - party_id: pt-be
     type: party
     short: BE
     name: BE
     colour: '#8B0000'
     partyfacts_id: 1310
-    lr_score: null
-    lr_source: pending
+    lr_score: 1.36
+    lr_source: ches2024
   - party_id: pt-pan
     type: party
     short: PAN
     name: PAN
     colour: '#008080'
     partyfacts_id: 97
-    lr_score: null
-    lr_source: pending
+    lr_score: 3.4
+    lr_source: ches2024
   - party_id: pt-together-for-the-people
     type: party
     short: Together for the People
