@@ -16,6 +16,7 @@ from research.river import fit as F
 from research.river.dimensions import DIMENSIONS, scored
 
 CHAINS = 4
+HOLE, HOLE_WINDOW = 0.85, 105      # a week is dropped when the tracks present add up to under 85% of their two-year norm
 
 
 def track_scores(trend: pd.DataFrame, key: str) -> dict:
@@ -73,10 +74,12 @@ def main(history_csv: str, trend_csv: str, fits_dir: str, out: str) -> None:
                 centre = num / den
             lo, mid, hi = np.nanpercentile(centre, [10, 50, 90], axis=0)
             cover = 100 * np.median(den, axis=0) / np.maximum(np.median(everyone, axis=0), 1e-9)
+            present = pd.Series(np.median(everyone, axis=0))
+            whole = (present >= HOLE * present.rolling(HOLE_WINDOW, center=True, min_periods=1).median()).to_numpy()
             first_wave = min(min(v) for (c, _), v in sc.items() if c == cc and v)
             result[key][cc] = [dict(date=d.date().isoformat(), centre=round(float(m), 3), lo=round(float(a), 3), hi=round(float(b), 3))
-                               for d, m, a, b, c, w in zip(dates, mid, lo, hi, cover, when)
-                               if c >= 80 and w >= first_wave and np.isfinite(m)]
+                               for d, m, a, b, c, w, ok in zip(dates, mid, lo, hi, cover, when, whole)
+                               if ok and c >= 80 and w >= first_wave and np.isfinite(m)]
             print(cc, key, len(result[key][cc]), "weeks", result[key][cc][0]["date"], "to", result[key][cc][-1]["date"],
                   "latest", result[key][cc][-1]["centre"])
     Path(out).write_text(json.dumps(result))
