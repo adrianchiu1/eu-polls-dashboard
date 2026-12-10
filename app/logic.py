@@ -197,8 +197,8 @@ def centre_of_gravity(cc: str, series: pd.DataFrame, last: pd.Series) -> dict | 
     """Where support sits on the left-right scale: the mean score of the rated parties, weighted by support.
 
     series: date, party_id, average (one contest, first round). last: the previous result by party id.
-    Only parties with a survey score count; a party placed beside a neighbour has no number and is left
-    out, as is Others. Nothing is summed into a left or a right side. A day counts only when rated
+    Parties with a survey score count with it. A party with no score but a place beside a neighbour
+    counts at the midpoint of its rated neighbours' scores. Unplaced parties and Others are left out. Nothing is summed into a left or a right side. A day counts only when rated
     parties hold the configured minimum share of support, and so does the election marker.
     Returns now, coverage, date, line (date, centre), election, election_coverage, change; None when
     the latest day falls short.
@@ -207,7 +207,9 @@ def centre_of_gravity(cc: str, series: pd.DataFrame, last: pd.Series) -> dict | 
         return None
     minimum = config.settings()["spectrum"]["centre_min_coverage_pct"]
     ids = set(series["party_id"]) | set(last.index)
-    scores = {p: parties.display(cc, p)["lr_score"] for p in ids if p != model.OTHERS}
+    shown = {p: parties.display(cc, p) for p in ids if p != model.OTHERS}
+    borrowed = {p for p, d in shown.items() if d["lr_score"] is None and d["lr_borrowed"] is not None}
+    scores = {p: d["lr_score"] if d["lr_score"] is not None else d["lr_borrowed"] for p, d in shown.items()}
     wide = series[series["average"] > 0].pivot_table(index="date", columns="party_id", values="average", aggfunc="first")
     rated = wide[[p for p in wide.columns if scores.get(p) is not None]]
     weight = rated.sum(axis=1)
@@ -222,5 +224,6 @@ def centre_of_gravity(cc: str, series: pd.DataFrame, last: pd.Series) -> dict | 
     if election_cover < minimum:
         election = None
     return dict(now=float(latest["centre"]), coverage=float(latest["coverage"]), date=latest["date"].date(),
-                line=line[["date", "centre"]], election=election, election_coverage=election_cover,
+                line=line[["date", "centre"]], election=election,
+                borrowed=[shown[p]["short"] for p in wide.columns if p in borrowed and pd.notna(wide[p].iloc[-1])], election_coverage=election_cover,
                 change=float(latest["centre"]) - election if election is not None else None)

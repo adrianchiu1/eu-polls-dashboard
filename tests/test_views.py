@@ -164,3 +164,13 @@ def test_centre_of_gravity_is_withheld_below_the_configured_coverage():
     series["average"] = [floor + 1, 99 - floor]
     out = logic.centre_of_gravity("DE", series, pd.Series(dtype=float))
     assert out["election"] is None and out["change"] is None and out["now"] == pytest.approx(out["now"])
+
+
+def test_a_placed_party_without_a_score_counts_midway_between_its_rated_neighbours():
+    from pipeline import parties
+
+    d = parties.display("FR", "fr-cand-lisnard")
+    left, right = parties.display("FR", "fr-cand-philippe")["lr_score"], parties.display("FR", "fr-cand-retailleau")["lr_score"]
+    assert d["lr_score"] is None                                  # it still has no score of its own
+    assert d["lr_borrowed"] == pytest.approx((left + right) / 2)
+    assert parties.display("FR", "fr-cand-le-pen")["lr_borrowed"] is None

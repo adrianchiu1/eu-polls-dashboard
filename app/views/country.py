@@ -240,9 +240,12 @@ def contest_panel(contest: dict, country: dict, bundle: dict, today: dt.date, or
                      "of the last election.")
         what = "seats" if unit == "seats" else "support"
         text = (f'Centre of gravity {centre["now"]:.2f} on a scale from 0 (left) to 10 (right): the average left-right '
-                f"score of the parties, weighted by {what}. {moved} Parties with a score hold "
-                f'{centre["coverage"]:.0f}% of {what}; the rest, and Others, are left out. '
+                f"score of the parties, weighted by {what}. {moved} The parties counted hold "
+                f'{centre["coverage"]:.0f}% of {what}; unplaced parties and Others are left out. '
                 "It is a single position: parties are never added up into sides.")
+        if centre["borrowed"]:
+            text += (f' No survey rates {", ".join(centre["borrowed"])}: each counts at the midpoint of the scores '
+                     "of the rated neighbours it sits between.")
         blocks.append(Columns([[Figure(charts.swingometer(centre["now"], centre["election"]), f"swing-{key}"),
                                 _rg(f'<p class="rg-muted">{escape(text)}</p>')],
                                [Figure(charts.centre_trend(centre["line"], centre["election"]), f"swingline-{key}")]],
