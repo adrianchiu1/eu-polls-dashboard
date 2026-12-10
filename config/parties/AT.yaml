@@ -66,3 +66,13 @@ parties:
     partyfacts_id: 439
     lr_score: null
     lr_source: pending
+  - party_id: at-ld
+    type: party
+    short: LD
+    name: Liste Dornauer
+    colour: '#191970'
+    partyfacts_id: null
+    lr_score: null
+    lr_source: pending
+    aliases:
+    - LD A
