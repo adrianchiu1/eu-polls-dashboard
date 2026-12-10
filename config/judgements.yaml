@@ -649,16 +649,21 @@ judgements:
     country: SE
     scope: calendar
     question: Which contest do Swedish polls taken since 13 Sep 2026 count toward?
-    decision: The next Riksdag contest, whichever date it lands on. The tab carries a government-formation banner.
-    rationale: No government yet; an extra election in early 2027 is possible.
+    decision: The next Riksdag contest, due in September 2030. The tab no longer carries a government-formation banner.
+    rationale: >-
+      The Riksdag approved Ulf Kristersson as prime minister on 30 Nov 2026 and the government took office
+      on 4 Dec 2026, so no extra election is pending.
     alternatives: []
-    evidence: [https://en.wikipedia.org/wiki/2026_Swedish_government_formation]
-    confidence: low
-    status: on_watch
-    decided_on: 2026-11-23
+    evidence:
+      - https://www.riksdagen.se/sv/aktuellt/aktuelltnotiser/2026/nov/30/ulf-kristersson-m-godkandes-som-statsminister_cmsf4457cab-d100-459b-a560-e21975e5b7e2sv/
+      - https://www.regeringen.se/
+      - https://en.wikipedia.org/wiki/2026_Swedish_government_formation
+    confidence: high
+    status: active
+    decided_on: 2026-12-10
     decided_by: draft
-    review_by: 2026-12-23
-    triggers: [A prime minister is elected, A fourth prime-minister vote fails, An extra election is called]
+    review_by: 2027-06-10
+    triggers: [The government loses a confidence vote, An extra election is called]
 
   - id: FI-001
     country: FI
