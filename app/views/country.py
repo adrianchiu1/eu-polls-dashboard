@@ -289,8 +289,14 @@ def build(code: str, today: dt.date | None = None, order: str = "support", data_
     blocks += status_strip(country, contests, quality, bundle["results"], today)
 
     national = [k for k in contests if k["tier"] == "national"]
-    pres = next((k for k in national if k["kind"] == "presidential"), None)
-    parl = next(k for k in national if k["kind"] == "parliamentary")
+    def current(kind: str):
+        """The contest of this kind the tab is on: the earliest one that has not rolled to the next cycle."""
+        same = [k for k in national if k["kind"] == kind]
+        live = [k for k in same if logic.phase(k, today, bundle["results"]) != "rolled"]
+        return (live or same or [None])[0] if same else None
+
+    pres = current("presidential")
+    parl = current("parliamentary")
     if country["headline_kind"] == "presidential" and pres is not None:
         blocks.append(_rg(f"<h3>{escape(pres['body'])}</h3>"))
         pres_polls = bundle["polls"][bundle["polls"]["contest_id"] == pres["contest_id"]]

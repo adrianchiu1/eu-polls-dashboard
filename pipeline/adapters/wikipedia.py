@@ -501,8 +501,8 @@ def parse(html: str, contest: dict, source: dict, resolver: Resolver, revision: 
                 row["lineup_id"] = "r2-" + "-vs-".join(sorted(k.split("-", 2)[-1] for k in row["_values"]))
                 row["is_headline_lineup"] = False
             polls += p; warnings += w
-    if not polls:
-        raise AdapterError(f"{cid}: the selected tables in '{title}' hold no poll in the current cycle")
+    if not polls:                                         # tables read, but nobody has polled this cycle yet
+        warnings.append(f"the selected tables in '{title}' hold no poll in the current cycle")
 
     rows = [dict({k: v for k, v in p.items() if not k.startswith("_")}, party_id=party, value=value)
             for p in polls for party, value in p["_values"].items()]

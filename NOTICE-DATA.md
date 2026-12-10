@@ -32,7 +32,8 @@ licence asks for as read on 23 Nov 2026. It is not legal advice.
 
 ## Still to decide
 
-- The licence for the code in this repository (`LICENSE` is not included in the starter kit).
+- Decided: the code is MIT-licensed (`LICENSE`), chosen by the owner on 10 Dec 2026. The data files keep
+  their sources' licences, as set out above.
 - Whether mixing CC BY-SA and ODbL rows in one file is acceptable, or whether DAWUM-derived data should
   sit in files of its own. The safe default is separate files per adapter. So far no file mixes them:
   each country file comes from one adapter. `averages_<CC>.csv` and `pollster_weights.csv` are computed
