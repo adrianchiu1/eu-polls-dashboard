@@ -132,3 +132,12 @@ def test_spectrum_order_keeps_others_last_even_when_it_is_the_largest_unscored()
     from app import logic
     rows = [dict(party_id="others", lr_score=None), dict(party_id="b", lr_score=None), dict(party_id="a", lr_score=5.0)]
     assert [r["party_id"] for r in logic.spectrum_order(rows)] == ["a", "b", "others"]
+
+
+def test_a_party_placed_beside_a_neighbour_sits_there_and_gets_no_score():
+    from app import logic
+
+    rows = [dict(party_id="a", lr_score=8.8, lr_place=8.8), dict(party_id="b", lr_score=None, lr_place=7.731),
+            dict(party_id="c", lr_score=7.73, lr_place=7.73), dict(party_id="d", lr_score=None, lr_place=None)]
+    assert [r["party_id"] for r in logic.spectrum_order(rows)] == ["c", "b", "a", "d"]
+    assert rows[1]["lr_score"] is None

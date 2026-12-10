@@ -213,7 +213,10 @@ def contest_panel(contest: dict, country: dict, bundle: dict, today: dt.date, or
     else:
         note = ("Parties run left to right by Chapel Hill Expert Survey score here, in the trend legend and in the "
                 "recent-polls columns; hover a segment for the score.")
-        unplaced = [r.short for r in own.itertuples() if pd.isna(r.lr_score)]
+        beside = [r.short for r in own.itertuples() if pd.isna(r.lr_score) and pd.notna(r.lr_place)]
+        unplaced = [r.short for r in own.itertuples() if pd.isna(r.lr_score) and pd.isna(r.lr_place)]
+        if beside:
+            note += (f" No survey score, placed where the source's own tables put them: {', '.join(beside)}.")
         if unplaced:
             note += f" Not yet placed, shown at the end: {', '.join(unplaced)}."
     blocks.append(_rg(f'<p class="rg-muted">{escape(note)}</p>'))

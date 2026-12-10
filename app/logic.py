@@ -120,10 +120,18 @@ def standings(contest: dict, averages: pd.DataFrame, results: pd.DataFrame, as_o
     return pd.DataFrame(rows), meta
 
 
+def _place(row: dict) -> float | None:
+    """A row's left-right position: its place beside a neighbour if it has one, else its score."""
+    for key in ("lr_place", "lr_score"):
+        v = row.get(key)
+        if v is not None and not pd.isna(v):
+            return float(v)
+    return None
+
+
 def spectrum_order(rows: list[dict]) -> list[dict]:
-    """Left to right by score. Parties without a score keep their order of support and follow; Others is last."""
-    scored = sorted((r for r in rows if r.get("lr_score") is not None and not pd.isna(r["lr_score"])),
-                    key=lambda r: r["lr_score"])
+    """Left to right by position. Parties with no position keep their order of support and follow; Others is last."""
+    scored = sorted((r for r in rows if _place(r) is not None), key=_place)
     rest = [r for r in rows if r not in scored]
     return scored + [r for r in rest if r.get("party_id") != model.OTHERS] + [r for r in rest if r.get("party_id") == model.OTHERS]
 

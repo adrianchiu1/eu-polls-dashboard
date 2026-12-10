@@ -30,6 +30,8 @@
           "lr_score": { "oneOf": [{ "type": "number", "minimum": 0, "maximum": 10 }, { "type": "null" }] },
           "lr_source": { "type": "string", "pattern": "^(ches[0-9]{4}|manual|inherited|pending)$" },
           "lr_judgement": { "type": ["string", "null"] },
+          "lr_after": { "type": "string", "pattern": "^[a-z]{2}-[a-z0-9-]+$" },
+          "lr_before": { "type": "string", "pattern": "^[a-z]{2}-[a-z0-9-]+$" },
           "members": { "type": "array", "items": { "type": "string" } },
           "coalition": { "type": "boolean" },
           "valid_from": { "$ref": "#/$defs/isodate_or_null" },
