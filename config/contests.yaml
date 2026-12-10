@@ -852,14 +852,16 @@ contests:
     kind: regional
     body: Parliament of Åland
     territory: Åland
-    date: null
-    deadline: 2027-10-31
-    date_status: deadline
+    date: 2027-10-17
+    date_status: fixed
     rounds: 1
     status: upcoming
-    source_url: https://en.wikipedia.org/wiki/2027_elections_in_the_European_Union
-    last_verified: 2026-11-23
+    source_url: https://www.val.ax/
+    last_verified: 2026-12-10
     verification: opened
+    notes: >-
+      "Den 17 oktober 2027 är det allmänna val på Åland" on Åland's election site, read 10 Dec 2026.
+      The Lagting and the municipal councils are elected on the same day.
 
   # ---------------------------------------------------------------- Denmark
   - contest_id: dk-parl-next
