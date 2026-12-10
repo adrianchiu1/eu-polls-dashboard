@@ -225,6 +225,7 @@ parties:
     partyfacts_id: null
     lr_score: null
     lr_source: pending
+    lr_before: fr-cand-melenchon
     aliases:
     - Nathalie Arthaud (LO)
   - party_id: fr-cand-melenchon
@@ -259,6 +260,7 @@ parties:
     partyfacts_id: null
     lr_score: null
     lr_source: pending
+    lr_after: fr-cand-roussel
   - party_id: fr-cand-ruffin
     type: candidate
     short: Ruffin
@@ -268,6 +270,7 @@ parties:
     partyfacts_id: null
     lr_score: null
     lr_source: pending
+    lr_after: fr-cand-polony
     aliases:
     - François Ruffin (D!)
     - Ruffin PD [ fr ]
@@ -280,6 +283,7 @@ parties:
     partyfacts_id: null
     lr_score: null
     lr_source: pending
+    lr_after: fr-cand-faure
   - party_id: fr-cand-tondelier
     type: candidate
     short: Tondelier
@@ -300,6 +304,7 @@ parties:
     partyfacts_id: null
     lr_score: null
     lr_source: pending
+    lr_before: fr-cand-attal
     aliases:
     - Raphaël Glucksmann (PP)
     - Glucksmann PP
@@ -324,6 +329,7 @@ parties:
     partyfacts_id: null
     lr_score: null
     lr_source: pending
+    lr_after: fr-cand-attal
   - party_id: fr-cand-lagarde
     type: candidate
     short: Lagarde
@@ -333,6 +339,7 @@ parties:
     partyfacts_id: null
     lr_score: null
     lr_source: pending
+    lr_after: fr-cand-riner
   - party_id: fr-cand-philippe
     type: candidate
     short: Philippe
@@ -354,6 +361,7 @@ parties:
     partyfacts_id: null
     lr_score: null
     lr_source: pending
+    lr_after: fr-cand-philippe
   - party_id: fr-cand-lisnard
     type: candidate
     short: Lisnard
@@ -363,6 +371,7 @@ parties:
     partyfacts_id: null
     lr_score: null
     lr_source: pending
+    lr_after: fr-cand-bertrand
   - party_id: fr-cand-retailleau
     type: candidate
     short: Retailleau
@@ -384,6 +393,7 @@ parties:
     partyfacts_id: null
     lr_score: null
     lr_source: pending
+    lr_after: fr-cand-retailleau
     aliases:
     - Nicolas Dupont-Aignan (DLF)
   - party_id: fr-cand-le-pen
@@ -407,6 +417,7 @@ parties:
     partyfacts_id: null
     lr_score: null
     lr_source: pending
+    lr_after: fr-cand-le-pen
   - party_id: fr-cand-asselineau
     type: candidate
     short: Asselineau
@@ -416,6 +427,7 @@ parties:
     partyfacts_id: null
     lr_score: null
     lr_source: pending
+    lr_after: fr-cand-philippot
   - party_id: fr-cand-zemmour
     type: candidate
     short: Zemmour
@@ -448,6 +460,7 @@ parties:
     partyfacts_id: null
     lr_score: null
     lr_source: pending
+    lr_after: fr-cand-tondelier
   - party_id: fr-cand-royal
     type: candidate
     short: Royal
@@ -457,6 +470,7 @@ parties:
     partyfacts_id: null
     lr_score: null
     lr_source: pending
+    lr_after: fr-cand-maurel
   - party_id: fr-cand-faure
     type: candidate
     short: Faure
@@ -477,6 +491,7 @@ parties:
     partyfacts_id: null
     lr_score: null
     lr_source: pending
+    lr_after: fr-cand-bouamrane
   - party_id: fr-cand-le-maire
     type: candidate
     short: Le Maire
@@ -497,6 +512,7 @@ parties:
     partyfacts_id: null
     lr_score: null
     lr_source: pending
+    lr_after: fr-cand-de-villepin
     aliases:
     - Xavier Bertrand (NF)
   - party_id: fr-cand-knafo
@@ -508,6 +524,7 @@ parties:
     partyfacts_id: null
     lr_score: null
     lr_source: pending
+    lr_before: fr-cand-zemmour
   - party_id: fr-cand-wauquiez
     type: candidate
     short: Wauquiez
@@ -528,6 +545,7 @@ parties:
     partyfacts_id: null
     lr_score: null
     lr_source: pending
+    lr_before: fr-cand-melenchon
     aliases:
     - Philippe Poutou (NPA)
   - party_id: fr-cand-cazeneuve
@@ -539,6 +557,7 @@ parties:
     partyfacts_id: null
     lr_score: null
     lr_source: pending
+    lr_before: fr-cand-delga
     aliases:
     - Bernard Cazeneuve (LC)
   - party_id: fr-cand-delga
@@ -605,6 +624,7 @@ parties:
     partyfacts_id: null
     lr_score: null
     lr_source: pending
+    lr_after: fr-cand-attal
     aliases:
     - Jean Castex (IND)
   - party_id: fr-cand-darmanin
@@ -627,6 +647,7 @@ parties:
     partyfacts_id: null
     lr_score: null
     lr_source: pending
+    lr_before: fr-cand-philippe
     aliases:
     - François Bayrou (MD)
   - party_id: fr-cand-lassalle
@@ -638,6 +659,7 @@ parties:
     partyfacts_id: null
     lr_score: null
     lr_source: pending
+    lr_after: fr-cand-philippe
     aliases:
     - Jean Lassalle (RES)
   - party_id: fr-cand-barnier
