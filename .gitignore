@@ -8,3 +8,8 @@ venv/
 .DS_Store
 # rendered review snapshots are artefacts of a run, not source
 snapshots/
+
+# research: compiled Stan programs and caches
+research/**/__pycache__/
+research/river/party_track
+research/river/*.hpp

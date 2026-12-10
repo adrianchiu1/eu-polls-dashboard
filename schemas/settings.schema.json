@@ -116,12 +116,13 @@
     "spectrum": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["scale_min", "scale_max", "preferred_source", "bloc_totals"],
+      "required": ["scale_min", "scale_max", "preferred_source", "bloc_totals", "centre_min_coverage_pct"],
       "properties": {
         "scale_min": { "type": "number" },
         "scale_max": { "type": "number" },
         "preferred_source": { "enum": ["ches"] },
-        "bloc_totals": { "const": false }
+        "bloc_totals": { "const": false },
+        "centre_min_coverage_pct": { "type": "number", "minimum": 0, "maximum": 100 }
       }
     }
   }

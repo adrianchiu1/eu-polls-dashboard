@@ -57,3 +57,4 @@ spectrum:
   scale_max: 10
   preferred_source: ches
   bloc_totals: false
+  centre_min_coverage_pct: 60.0   # the centre of gravity is shown only when rated parties hold this share

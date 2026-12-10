@@ -141,3 +141,36 @@ def test_a_party_placed_beside_a_neighbour_sits_there_and_gets_no_score():
             dict(party_id="c", lr_score=7.73, lr_place=7.73), dict(party_id="d", lr_score=None, lr_place=None)]
     assert [r["party_id"] for r in logic.spectrum_order(rows)] == ["c", "b", "a", "d"]
     assert rows[1]["lr_score"] is None
+
+
+def test_centre_of_gravity_is_the_weighted_mean_of_rated_parties_only():
+    from app import logic
+
+    series = pd.DataFrame(dict(date=pd.Timestamp("2026-12-01"), party_id=["x", "y", "z", "others"],
+                               average=[30.0, 10.0, 40.0, 20.0]))
+    scores = {"x": 2.0, "y": 8.0, "z": None}
+    centre, cover = logic._centre(series.set_index("party_id")["average"], scores)
+    assert centre == pytest.approx((30 * 2 + 10 * 8) / 40)      # z has no score and Others never counts
+    assert cover == pytest.approx(40.0)
+
+
+def test_centre_of_gravity_is_withheld_below_the_configured_coverage():
+    from app import logic
+
+    floor = config.settings()["spectrum"]["centre_min_coverage_pct"]
+    series = pd.DataFrame(dict(date=pd.Timestamp("2026-12-01"), party_id=["de-spd", "others"],
+                               average=[floor - 1, 101 - floor]))
+    assert logic.centre_of_gravity("DE", series, pd.Series(dtype=float)) is None
+    series["average"] = [floor + 1, 99 - floor]
+    out = logic.centre_of_gravity("DE", series, pd.Series(dtype=float))
+    assert out["election"] is None and out["change"] is None and out["now"] == pytest.approx(out["now"])
+
+
+def test_a_placed_party_without_a_score_counts_midway_between_its_rated_neighbours():
+    from pipeline import parties
+
+    d = parties.display("FR", "fr-cand-lisnard")
+    left, right = parties.display("FR", "fr-cand-philippe")["lr_score"], parties.display("FR", "fr-cand-retailleau")["lr_score"]
+    assert d["lr_score"] is None                                  # it still has no score of its own
+    assert d["lr_borrowed"] == pytest.approx((left + right) / 2)
+    assert parties.display("FR", "fr-cand-le-pen")["lr_borrowed"] is None

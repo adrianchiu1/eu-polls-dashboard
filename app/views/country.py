@@ -221,6 +221,36 @@ def contest_panel(contest: dict, country: dict, bundle: dict, today: dt.date, or
             note += f" Not yet placed, shown at the end: {', '.join(unplaced)}."
     blocks.append(_rg(f'<p class="rg-muted">{escape(note)}</p>'))
 
+    prev = config.previous_contest_id(contest)
+    last = (results[results["contest_id"] == prev].set_index("party_id")["seats" if unit == "seats" else "vote_share"].dropna()
+            if prev else pd.Series(dtype=float))
+    centre = logic.centre_of_gravity(cc, series[series["date"] <= pd.Timestamp(meta["date"])], last)
+    blocks.append(_rg("<h4>Swingometer</h4>"))
+    if centre is None:
+        minimum = config.settings()["spectrum"]["centre_min_coverage_pct"]
+        blocks.append(_rg(f'<p class="rg-muted">Not shown: parties with a left-right score hold under {minimum:g}% '
+                          "of support here, too little for a centre of gravity to mean much.</p>"))
+    else:
+        if centre["change"] is None:
+            moved = "No comparison with the last election: too few of its parties have a score."
+        elif abs(centre["change"]) < 0.005:
+            moved = "Unchanged since the last election."
+        else:
+            moved = (f'{abs(centre["change"]):.2f} points to the {"right" if centre["change"] > 0 else "left"} '
+                     "of the last election.")
+        what = "seats" if unit == "seats" else "support"
+        text = (f'Centre of gravity {centre["now"]:.2f} on a scale from 0 (left) to 10 (right): the average left-right '
+                f"score of the parties, weighted by {what}. {moved} The parties counted hold "
+                f'{centre["coverage"]:.0f}% of {what}; unplaced parties and Others are left out. '
+                "It is a single position: parties are never added up into sides.")
+        if centre["borrowed"]:
+            text += (f' No survey rates {", ".join(centre["borrowed"])}: each counts at the midpoint of the scores '
+                     "of the rated neighbours it sits between.")
+        blocks.append(Columns([[Figure(charts.swingometer(centre["now"], centre["election"]), f"swing-{key}"),
+                                _rg(f'<p class="rg-muted">{escape(text)}</p>')],
+                               [Figure(charts.centre_trend(centre["line"], centre["election"]), f"swingline-{key}")]],
+                              [2, 3] if not small else [1, 1]))
+
     pairs = logic.matchup_rows(contest, averages, as_of)
     if not pairs.empty:
         blocks.append(_rg("<h4>Second-round match-ups</h4>"

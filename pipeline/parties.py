@@ -80,12 +80,13 @@ class Resolver:
 def display(country: str, party_id: str) -> dict:
     """Short name and colour for a party id, with a neutral fallback for "others"."""
     if party_id == OTHERS:
-        return {"short": "Others", "name": "Others", "colour": OTHERS_COLOUR, "lr_score": None, "lr_place": None}
+        return {"short": "Others", "name": "Others", "colour": OTHERS_COLOUR, "lr_score": None, "lr_place": None, "lr_borrowed": None}
     p = by_id(country).get(party_id)
     if p is None:
-        return {"short": party_id, "name": party_id, "colour": OTHERS_COLOUR, "lr_score": None, "lr_place": None}
+        return {"short": party_id, "name": party_id, "colour": OTHERS_COLOUR, "lr_score": None, "lr_place": None, "lr_borrowed": None}
     return {"short": p["short"], "name": p.get("name_en") or p["name"], "colour": p["colour"],
-            "lr_score": p.get("lr_score"), "lr_place": lr_place(country, party_id)}
+            "lr_score": p.get("lr_score"), "lr_place": lr_place(country, party_id),
+            "lr_borrowed": lr_borrowed(country, party_id)}
 
 
 PLACE_STEP = 0.001     # how far a neighbour-placed party sits from its anchor; far below any gap between scores
@@ -119,3 +120,20 @@ def coalitions(country: str) -> list[dict]:
 
 def is_coalition(country: str, party_id: str) -> bool:
     return any(p["party_id"] == party_id for p in coalitions(country))
+
+
+def lr_borrowed(country: str, party_id: str) -> float | None:
+    """A stand-in score for a party that has a place but no score: midway between its rated neighbours.
+
+    The neighbours are the nearest rated parties on either side of its place; at an end of the line it
+    takes its one neighbour's score. Used only inside the centre of gravity, never shown as the party's score.
+    """
+    p = by_id(country).get(party_id)
+    place = lr_place(country, party_id)
+    if p is None or p.get("lr_score") is not None or place is None:
+        return None
+    rated = [float(q["lr_score"]) for q in load(country) if q.get("lr_score") is not None]
+    left = max((s for s in rated if s <= place), default=None)
+    right = min((s for s in rated if s >= place), default=None)
+    sides = [s for s in (left, right) if s is not None]
+    return sum(sides) / len(sides) if sides else None
