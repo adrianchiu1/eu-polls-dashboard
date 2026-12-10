@@ -261,6 +261,8 @@ def run(countries: list[str] | None = None, data_dir: Path = model.DATA, *, now:
             source = next((s for s in config.sources(cid) if runnable(s)), None)
             if source is None:
                 continue
+            if contest.get("previous_date") and contest["previous_date"] >= ctx.today:
+                continue                                   # its cycle has not begun: the election before it is still ahead
             last_good = old[old["contest_id"] == cid]
             entry = dict(quality["contests"].get(cid, {}), contest_id=cid)
             try:

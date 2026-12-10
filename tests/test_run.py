@@ -184,3 +184,16 @@ def test_tab_moves_to_the_next_contest_once_the_old_one_has_rolled(data_dir, tmp
     after = html("ES", copy, dt.date(2027, 1, 15))
     assert "rolled to the next cycle" not in after and "bars-es-parl-2026" not in after
     assert "Not yet polled" in after                    # the next contest has no polls in this copy
+
+
+def test_a_contest_whose_cycle_has_not_begun_is_not_fetched(tmp_path, monkeypatch):
+    """The next Spanish contest exists in configuration before 29 Nov; nothing is pulled for it until then."""
+    real_contests, real_sources = config.contests, config.sources
+    nxt = dict(next(k for k in real_contests("ES") if k["contest_id"] == "es-parl-2026"), contest_id="es-parl-next",
+               date=None, deadline=dt.date(2030, 12, 29), date_status="deadline", status="upcoming",
+               previous_date=dt.date(2026, 11, 29))
+    monkeypatch.setattr(config, "contests", lambda cc=None: real_contests(cc) + ([nxt] if cc in (None, "ES") else []))
+    monkeypatch.setattr(config, "sources", lambda cid=None: (
+        [dict(real_sources("es-parl-2026")[0], contest_id="es-parl-next")] if cid == "es-parl-next" else real_sources(cid)))
+    out = run(["ES"], tmp_path, now=NOW, offline=FIX, log=lambda *_: None)
+    assert out["failures"] == [] and "es-parl-next" not in out["quality"]["contests"]
