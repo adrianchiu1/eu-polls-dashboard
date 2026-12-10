@@ -822,17 +822,17 @@ contests:
     body: Riksdag
     territory: Sweden
     date: null
-    expected_window: September 2030, or an extra election in early 2027
+    expected_window: September 2030
     date_status: expected
     rounds: 1
     status: upcoming
     previous_date: 2026-09-13
-    source_url: https://en.wikipedia.org/wiki/2026_Swedish_government_formation
-    last_verified: 2026-11-23
+    source_url: https://www.riksdagen.se/sv/aktuellt/aktuelltnotiser/2026/nov/30/ulf-kristersson-m-godkandes-som-statsminister_cmsf4457cab-d100-459b-a560-e21975e5b7e2sv/
+    last_verified: 2026-12-10
     verification: opened
     notes: >-
-      No government as of mid-November 2026. Two of four prime-minister votes used; a fourth failure
-      forces an election within three months. On watch (judgement SE-001).
+      The Riksdag approved a prime minister on 30 Nov 2026 and the government took office on 4 Dec 2026,
+      so the next ordinary election is in September 2030 (four-year term). Judgement SE-001.
 
   # ---------------------------------------------------------------- Finland
   - contest_id: fi-pres-2030
@@ -870,14 +870,16 @@ contests:
     kind: regional
     body: Parliament of Åland
     territory: Åland
-    date: null
-    deadline: 2027-10-31
-    date_status: deadline
+    date: 2027-10-17
+    date_status: fixed
     rounds: 1
     status: upcoming
-    source_url: https://en.wikipedia.org/wiki/2027_elections_in_the_European_Union
-    last_verified: 2026-11-23
+    source_url: https://www.val.ax/
+    last_verified: 2026-12-10
     verification: opened
+    notes: >-
+      "Den 17 oktober 2027 är det allmänna val på Åland" on Åland's election site, read 10 Dec 2026.
+      The Lagting and the municipal councils are elected on the same day.
 
   # ---------------------------------------------------------------- Denmark
   - contest_id: dk-parl-next

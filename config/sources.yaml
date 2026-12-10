@@ -121,7 +121,8 @@ sources:
     adapter: wikipedia
     locator: Opinion polling for the 2027 French presidential election
     selector: top=First round; round2_top=Second round; exclude=No longer candidates; lineups=field
-    column_map: {}
+    column_map:
+      "Abs.": ignore
     priority: 1
     verified: true
     notes: >-

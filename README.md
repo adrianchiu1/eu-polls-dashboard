@@ -1,5 +1,8 @@
 # European election polling dashboard
 
+**Live app:** https://eu-polls-dashboard-sxeh5mwj6dhgizxedkvndn.streamlit.app/ (add `?tab=France` to open on a country).
+It sleeps after 12 idle hours; one click wakes it.
+
 A Streamlit dashboard of election polling in 17 European countries plus the UK, built by Claude Code
 from the agreed spec. Phase 2 is in place: every one of the 18 tabs has its national panel. A daily
 pipeline fetches polls from DAWUM, Wikipedia and SwedishPolls, validates them and computes the
@@ -49,10 +52,10 @@ python -m pipeline.run --offline tests/fixtures --data-dir /tmp/data   # same ru
 ## Before the build starts
 
 - [ ] Confirm the team may use a public URL hosted outside work systems.
-- [ ] Link a Streamlit Community Cloud account to the repository.
+- [x] Link a Streamlit Community Cloud account to the repository (live since 10 Dec 2026).
 - [ ] Download the Chapel Hill Expert Survey 2024 file; confirm its terms of use.
 - [ ] Accept that the app sleeps after 12 idle hours and takes one click to wake.
-- [ ] Choose a licence for the code (`LICENSE` is deliberately absent).
+- [x] Choose a licence for the code: MIT, chosen by the owner on 10 Dec 2026 (`LICENSE`).
 
 ## Check the kit
 
