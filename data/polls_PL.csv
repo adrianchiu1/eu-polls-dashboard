@@ -1,4 +1,14 @@
 poll_id,contest_id,round,lineup_id,is_headline_lineup,pollster,client,fieldwork_start,fieldwork_end,sample_size,method,party_id,value,unit,flags,region,source_url,adapter,source_rev,retrieved_at
+b2f7f5892d40,pl-parl-2027,1,default,True,Opinia24,,2026-12-07,2026-12-09,1001,,others,1.1,pct,,,https://tvn24.pl/polska/najnowszy-sondaz-partyjny-opinia24-st9381514,wikipedia,1390690339,2026-12-10T20:52:46Z
+b2f7f5892d40,pl-parl-2027,1,default,True,Opinia24,,2026-12-07,2026-12-09,1001,,pl-kkp,8.7,pct,,,https://tvn24.pl/polska/najnowszy-sondaz-partyjny-opinia24-st9381514,wikipedia,1390690339,2026-12-10T20:52:46Z
+b2f7f5892d40,pl-parl-2027,1,default,True,Opinia24,,2026-12-07,2026-12-09,1001,,pl-ko,30.6,pct,,,https://tvn24.pl/polska/najnowszy-sondaz-partyjny-opinia24-st9381514,wikipedia,1390690339,2026-12-10T20:52:46Z
+b2f7f5892d40,pl-parl-2027,1,default,True,Opinia24,,2026-12-07,2026-12-09,1001,,pl-konfederacja,12.0,pct,,,https://tvn24.pl/polska/najnowszy-sondaz-partyjny-opinia24-st9381514,wikipedia,1390690339,2026-12-10T20:52:46Z
+b2f7f5892d40,pl-parl-2027,1,default,True,Opinia24,,2026-12-07,2026-12-09,1001,,pl-lewica,4.3,pct,,,https://tvn24.pl/polska/najnowszy-sondaz-partyjny-opinia24-st9381514,wikipedia,1390690339,2026-12-10T20:52:46Z
+b2f7f5892d40,pl-parl-2027,1,default,True,Opinia24,,2026-12-07,2026-12-09,1001,,pl-pis,22.1,pct,,,https://tvn24.pl/polska/najnowszy-sondaz-partyjny-opinia24-st9381514,wikipedia,1390690339,2026-12-10T20:52:46Z
+b2f7f5892d40,pl-parl-2027,1,default,True,Opinia24,,2026-12-07,2026-12-09,1001,,pl-polska-2050,1.7,pct,,,https://tvn24.pl/polska/najnowszy-sondaz-partyjny-opinia24-st9381514,wikipedia,1390690339,2026-12-10T20:52:46Z
+b2f7f5892d40,pl-parl-2027,1,default,True,Opinia24,,2026-12-07,2026-12-09,1001,,pl-psl,2.2,pct,,,https://tvn24.pl/polska/najnowszy-sondaz-partyjny-opinia24-st9381514,wikipedia,1390690339,2026-12-10T20:52:46Z
+b2f7f5892d40,pl-parl-2027,1,default,True,Opinia24,,2026-12-07,2026-12-09,1001,,pl-razem,4.6,pct,,,https://tvn24.pl/polska/najnowszy-sondaz-partyjny-opinia24-st9381514,wikipedia,1390690339,2026-12-10T20:52:46Z
+b2f7f5892d40,pl-parl-2027,1,default,True,Opinia24,,2026-12-07,2026-12-09,1001,,pl-rplus,4.3,pct,,,https://tvn24.pl/polska/najnowszy-sondaz-partyjny-opinia24-st9381514,wikipedia,1390690339,2026-12-10T20:52:46Z
 f889db91ba97,pl-parl-2027,1,default,True,Research Partner,,2026-12-04,2026-12-07,1040,,others,2.6,pct,,,https://x.com/sieniutycz/status/2130657134832472160,wikipedia,1390468023,2026-12-09T18:57:49Z
 f889db91ba97,pl-parl-2027,1,default,True,Research Partner,,2026-12-04,2026-12-07,1040,,pl-kkp,8.9,pct,,,https://x.com/sieniutycz/status/2130657134832472160,wikipedia,1390468023,2026-12-09T18:57:49Z
 f889db91ba97,pl-parl-2027,1,default,True,Research Partner,,2026-12-04,2026-12-07,1040,,pl-ko,27.8,pct,,,https://x.com/sieniutycz/status/2130657134832472160,wikipedia,1390468023,2026-12-09T18:57:49Z
