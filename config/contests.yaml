@@ -339,12 +339,30 @@ contests:
     date: 2026-11-29
     date_status: fixed
     rounds: 1
-    status: called
+    status: held
     previous_date: 2023-07-23
     source_url: https://aljazeera.com/news/2026/10/5/spanish-prime-minister-pedro-sanchez-announces-snap-election
     last_verified: 2026-11-23
     verification: opened
-    notes: Snap election announced 2026-10-05. After polling day, roll to es-parl-next (see judgement ES-002).
+    notes: Held on 29 Nov 2026. The tab shows result against final polls for 30 days, then es-parl-next (judgement ES-002).
+  - contest_id: es-parl-next
+    country: ES
+    tier: national
+    kind: parliamentary
+    body: Congress of Deputies and Senate
+    territory: Spain
+    date: null
+    deadline: 2030-12-29
+    date_status: deadline
+    rounds: 1
+    status: upcoming
+    previous_date: 2026-11-29
+    source_url: https://en.wikipedia.org/wiki/Next_Spanish_general_election
+    last_verified: 2026-12-10
+    verification: opened
+    notes: >-
+      "No later than 29 December 2030" in the Wikipedia article's lead (revision 1390178660). Not yet
+      checked against the Junta Electoral Central or the BOE.
   - contest_id: es-sub-asturias-2027
     country: ES
     tier: subnational

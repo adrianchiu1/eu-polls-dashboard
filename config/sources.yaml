@@ -163,6 +163,16 @@ sources:
       Title resolved through the MediaWiki API on 2026-11-23 (revision 1387287578). "Opinion polling
       for the next Spanish general election" currently redirects here. After 29 Nov 2026 a new article
       for the next general election will start; add it for es-parl-next.
+  - contest_id: es-parl-next
+    adapter: wikipedia
+    locator: Opinion polling for the next Spanish general election
+    selector: under=Voting intention estimates; sums=partial
+    column_map: {}
+    priority: 1
+    verified: true
+    notes: >-
+      Title resolved through the MediaWiki API on 2026-12-10 (revision 1389916173). It is now its own
+      article, covering polls taken after 29 Nov 2026. Seat figures under the vote shares are not read.
 
   # ---------------------------------------------------------------- United Kingdom (Wikipedia)
   - contest_id: uk-parl-next
