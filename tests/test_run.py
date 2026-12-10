@@ -166,3 +166,21 @@ def test_a_cycle_with_no_poll_yet_is_not_a_failure(tmp_path, monkeypatch):
     entry = out["quality"]["contests"]["de-sub-hessen-2028"]
     assert entry["parser_status"] == "ok" and entry["polls_90d"] == 0
     assert "de-sub-hessen-2028" not in set(pd.read_csv(tmp_path / "polls_DE.csv")["contest_id"])
+
+
+def test_tab_moves_to_the_next_contest_once_the_old_one_has_rolled(data_dir, tmp_path, monkeypatch):
+    """ES-002: after the post-election window the Spain tab is on the next general election."""
+    real = config.contests
+    nxt = dict(next(k for k in real("ES") if k["contest_id"] == "es-parl-2026"), contest_id="es-parl-next",
+               date=None, deadline=dt.date(2030, 12, 29), date_status="deadline", status="upcoming",
+               previous_date=dt.date(2026, 11, 29))
+    monkeypatch.setattr(config, "contests", lambda cc=None: real(cc) + ([nxt] if cc in (None, "ES") else []))
+    copy = tmp_path / "d"
+    shutil.copytree(data_dir, copy)
+    pd.DataFrame([{"contest_id": "es-parl-2026", "round": 1, "party_id": "es-pp", "vote_share": 33.0, "seats": None,
+                   "source_url": "https://example.org/r"}]).to_csv(copy / "results.csv", index=False)
+    during = html("ES", copy, dt.date(2026, 12, 10))
+    assert "Showing the result against the final polls." in during and "bars-es-parl-2026" in during
+    after = html("ES", copy, dt.date(2027, 1, 15))
+    assert "rolled to the next cycle" not in after and "bars-es-parl-2026" not in after
+    assert "Not yet polled" in after                    # the next contest has no polls in this copy
