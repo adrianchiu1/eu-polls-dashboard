@@ -88,6 +88,7 @@ FR_PARTY = {"fr-lfi": "FI", "fr-pcf": "PCF", "fr-le": "EELV", "fr-ens": "RE", "f
             "fr-dlf": "DLF", "fr-rn": "RN", "fr-rec": "REC", "fr-ps": "PS"}
 MIN_READINGS = 40
 SMALL_SHARE, THIN_PER_WEEK = 4.0, 0.5
+RETRY_RHAT, RETRY_DIVERGENCES = 1.08, 20
 MIN_POLLS_PER_HOUSE = 8
 DRAWS = 200
 CHAINS, WARMUP, SAMPLING = 4, 800, 300
@@ -162,27 +163,39 @@ def fit_track(args) -> tuple:
     model = cmdstanpy.CmdStanModel(stan_file=str(HERE / "party_track.stan"))
     out_dir = Path(work) / f"{cc}-{party.replace('/', '_')}"
     out_dir.mkdir(parents=True, exist_ok=True)
-    fit = model.sample(data=data, chains=CHAINS, parallel_chains=1, iter_warmup=WARMUP, iter_sampling=SAMPLING, seed=20261210,
-                       output_dir=str(out_dir), show_progress=False, show_console=False, max_treedepth=11)
+
+    def run(flag: int, warmup: int, delta: float):
+        fit = model.sample(data=dict(data, noncentred=flag), chains=CHAINS, parallel_chains=1, iter_warmup=warmup,
+                           iter_sampling=SAMPLING, seed=20261210, output_dir=str(out_dir), show_progress=False,
+                           show_console=False, max_treedepth=11, adapt_delta=delta)
+        full = fit.summary()
+        return fit, dict(rhat_max=float(full["R_hat"].max()), worst=str(full["R_hat"].idxmax()), ess_min=float(full["ESS_bulk"].min()),
+                         divergences=int(fit.method_variables()["divergent__"].sum()), sigma=float(full.loc["sigma", "Mean"]),
+                         tau_house=float(full.loc["tau_house", "Mean"]), tau_extra=float(full.loc["tau_extra", "Mean"]),
+                         noncentred=flag, readings=len(frame), pollsters=len(houses), weeks=data["T"], attempts=1)
+
+    fit, diag = run(data["noncentred"], WARMUP, 0.8)
+    if diag["rhat_max"] > RETRY_RHAT or diag["divergences"] > RETRY_DIVERGENCES:
+        # second attempt: the other form of the walk, longer warm-up, smaller steps; keep whichever mixed better
+        again, diag2 = run(1 - data["noncentred"], 2 * WARMUP, 0.95)
+        if (diag2["rhat_max"], diag2["divergences"]) < (diag["rhat_max"], diag["divergences"]):
+            fit, diag = again, diag2
+        diag["attempts"] = 2
+    (out_dir / "best.txt").write_text("\n".join(Path(f).name for f in fit.runset.csv_files))          # which run to read back
     theta = fit.stan_variable("theta")
     theta = theta[np.linspace(0, len(theta) - 1, DRAWS).astype(int)]
-    summary = fit.summary().loc[["sigma", "tau_house", "tau_extra"], ["Mean", "R_hat"]]
-    full = fit.summary()
-    worst = full["R_hat"].idxmax()
-    diag = dict(rhat_max=float(full["R_hat"].max()), worst=str(worst), ess_min=float(full["ESS_bulk"].min()), divergences=int(fit.method_variables()["divergent__"].sum()),
-                sigma=float(summary.loc["sigma", "Mean"]), tau_house=float(summary.loc["tau_house", "Mean"]),
-                tau_extra=float(summary.loc["tau_extra", "Mean"]), noncentred=data["noncentred"], readings=len(frame), pollsters=len(houses), weeks=data["T"])
     return cc, party, first, theta, diag
 
 
 def main(history_csv: str, trend_csv: str, work: str, out: str, only: str = "") -> None:
-    """`only` is an optional comma-separated list of countries to fit, leaving the others' fits as they are."""
+    """`only` is an optional comma-separated list of countries or tracks to fit, leaving the others' fits as they are."""
     import cmdstanpy
 
     cmdstanpy.CmdStanModel(stan_file=str(HERE / "party_track.stan"))          # compile once, before the workers start
     allpolls, sc = polls(history_csv), scores(trend_csv)
-    if only:
-        allpolls = allpolls[allpolls["country"].isin(only.split(","))]
+    if only:          # "NL,AT" for whole countries, "FR/PS" for a single track
+        keep = only.split(",")
+        allpolls = allpolls[allpolls["country"].isin(keep) | (allpolls["country"] + "/" + allpolls["party"]).isin(keep)]
     jobs, origins = [], {}
     for cc, g in allpolls.groupby("country"):
         origins[cc] = g["date"].min().normalize()
@@ -194,6 +207,8 @@ def main(history_csv: str, trend_csv: str, work: str, out: str, only: str = "") 
     result = dict(series={}, diagnostics={})
     for cc in origins:
         mine = [r for r in results if r[0] == cc]
+        if not mine:
+            continue
         total = max(r[2] + r[3].shape[1] for r in mine)
         dates = origins[cc] + pd.to_timedelta(np.arange(total) * 7, unit="D")
         when = dates.year + (dates.dayofyear - 1) / 365.25

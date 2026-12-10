@@ -37,7 +37,10 @@ def draws(fits: Path, cc: str, party: str) -> np.ndarray:
     import cmdstanpy
 
     folder = fits / f"{cc}-{party.replace('/', '_')}"
-    files = sorted(folder.glob("*.csv"), key=lambda p: p.stat().st_mtime)[-CHAINS:]      # the latest run only
+    if (folder / "best.txt").exists():          # the run the fitting step kept
+        files = [folder / name for name in (folder / "best.txt").read_text().split()]
+    else:
+        files = sorted(folder.glob("*.csv"), key=lambda p: p.stat().st_mtime)[-CHAINS:]      # the latest run only
     theta = cmdstanpy.from_csv([str(f) for f in files]).stan_variable("theta")
     return np.clip(theta[np.linspace(0, len(theta) - 1, F.DRAWS).astype(int)], 0, None)
 
