@@ -135,6 +135,54 @@ def spectrum_strip(rows: pd.DataFrame, unit: str = "pct") -> go.Figure:
     return _base(fig, 64, barmode="stack", bargap=0.05, uniformtext=dict(minsize=11, mode="hide"))
 
 
+def swingometer(now: float, election: float | None, lo: float = 0, hi: float = 10) -> go.Figure:
+    """The centre of gravity as a needle on the whole left-right scale, with the last election marked.
+
+    The scale is the same for every country, so two tabs can be compared by eye. One position is
+    drawn, not two sides: nothing here adds parties into a left or a right total.
+    """
+    fig = go.Figure()
+    fig.add_trace(go.Scatter(x=[lo, hi], y=[0, 0], mode="lines", line=dict(color=GRID, width=6), hoverinfo="skip"))
+    if election is not None and not pd.isna(election):
+        fig.add_trace(go.Scatter(
+            x=[election], y=[0], mode="markers", name="Last election",
+            marker=dict(symbol="circle-open", size=15, color=MUTED, line=dict(width=2, color=MUTED)),
+            hovertemplate="Last election: %{x:.2f}<extra></extra>"))
+        fig.add_annotation(x=election, y=0, yshift=-22, text=f"Election {election:.2f}", showarrow=False,
+                           font=dict(color=MUTED, size=12))
+    fig.add_trace(go.Scatter(
+        x=[now, now], y=[-0.55, 0.55], mode="lines", line=dict(color=INK, width=3), hoverinfo="skip"))
+    fig.add_trace(go.Scatter(
+        x=[now], y=[0], mode="markers", name="Now", marker=dict(symbol="diamond", size=13, color=INK),
+        hovertemplate="Now: %{x:.2f}<extra></extra>"))
+    fig.add_annotation(x=now, y=0, yshift=24, text=f"<b>Now {now:.2f}</b>", showarrow=False, font=dict(color=INK, size=13))
+    mid = (lo + hi) / 2
+    fig.update_xaxes(range=[lo - 0.3, hi + 0.3], tickmode="array", tickvals=[lo, mid, hi],
+                     ticktext=[f"Left · {lo:g}", f"{mid:g}", f"{hi:g} · Right"], tickfont=dict(color=MUTED),
+                     showgrid=False, zeroline=False, fixedrange=True, ticks="outside", tickcolor=GRID)
+    fig.update_yaxes(visible=False, range=[-1.6, 1.6], fixedrange=True)
+    return _base(fig, 120)
+
+
+def centre_trend(line: pd.DataFrame, election: float | None) -> go.Figure:
+    """The centre of gravity through the cycle. line: date, centre. The dashed line is the last election."""
+    fig = go.Figure()
+    line = line.set_index("date")["centre"].astype(float).asfreq("D").rename("centre").reset_index()
+    fig.add_trace(go.Scatter(x=line["date"], y=line["centre"], mode="lines", line=dict(color=INK, width=2),
+                             connectgaps=False, hovertemplate="%{y:.2f}<extra></extra>"))
+    values = list(line["centre"].dropna())
+    if election is not None and not pd.isna(election):
+        values.append(election)
+        fig.add_hline(y=election, line=dict(color=MUTED, width=1, dash="dash"),
+                      annotation_text="Last election", annotation_position="bottom right",
+                      annotation_font=dict(color=MUTED, size=12))
+    pad = max(0.15, (max(values) - min(values)) * 0.25)
+    fig.update_xaxes(showgrid=False, tickfont=dict(color=MUTED), linecolor=GRID, hoverformat="%-d %b %Y")
+    fig.update_yaxes(showgrid=True, gridcolor=GRID, zeroline=False, tickfont=dict(color=MUTED), tickformat=".1f",
+                     range=[min(values) - pad, max(values) + pad], title=dict(text="← left   right →", font=dict(color=MUTED, size=12)))
+    return _base(fig, 200, hovermode="x unified")
+
+
 def matchups(rows: pd.DataFrame) -> go.Figure:
     """Second-round match-ups: one bar per pairing, split between its two candidates.
 

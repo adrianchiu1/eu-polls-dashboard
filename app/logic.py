@@ -181,3 +181,46 @@ def matchup_rows(contest: dict, averages: pd.DataFrame, as_of: dt.date) -> pd.Da
         rows.append({"label": f"{a['short']} v {b['short']}", "n_polls": int(latest["n_polls"].iloc[0]),
                      **{f"a_{k}": v for k, v in a.items()}, **{f"b_{k}": v for k, v in b.items()}})
     return pd.DataFrame(rows).sort_values(["n_polls", "label"], ascending=[False, True]) if rows else pd.DataFrame()
+
+
+def _centre(values: pd.Series, scores: dict) -> tuple[float | None, float]:
+    """Support-weighted mean left-right score of the rated parties, and the share of support they hold (0-100)."""
+    values = values[values > 0]
+    rated = values[[p for p in values.index if scores.get(p) is not None]]
+    total = float(values.sum())
+    if rated.empty or total <= 0:
+        return None, 0.0
+    return float(sum(v * scores[p] for p, v in rated.items()) / rated.sum()), 100 * float(rated.sum()) / total
+
+
+def centre_of_gravity(cc: str, series: pd.DataFrame, last: pd.Series) -> dict | None:
+    """Where support sits on the left-right scale: the mean score of the rated parties, weighted by support.
+
+    series: date, party_id, average (one contest, first round). last: the previous result by party id.
+    Only parties with a survey score count; a party placed beside a neighbour has no number and is left
+    out, as is Others. Nothing is summed into a left or a right side. A day counts only when rated
+    parties hold the configured minimum share of support, and so does the election marker.
+    Returns now, coverage, date, line (date, centre), election, election_coverage, change; None when
+    the latest day falls short.
+    """
+    if series.empty:
+        return None
+    minimum = config.settings()["spectrum"]["centre_min_coverage_pct"]
+    ids = set(series["party_id"]) | set(last.index)
+    scores = {p: parties.display(cc, p)["lr_score"] for p in ids if p != model.OTHERS}
+    wide = series[series["average"] > 0].pivot_table(index="date", columns="party_id", values="average", aggfunc="first")
+    rated = wide[[p for p in wide.columns if scores.get(p) is not None]]
+    weight = rated.sum(axis=1)
+    cover = 100 * weight / wide.sum(axis=1)
+    centre = rated.mul(pd.Series({p: scores[p] for p in rated.columns}), axis=1).sum(axis=1) / weight
+    line = pd.DataFrame({"date": wide.index, "centre": centre.where(cover >= minimum).values,
+                         "coverage": cover.values}).sort_values("date")
+    latest = line.iloc[-1]
+    if latest["centre"] is None or pd.isna(latest["centre"]):
+        return None
+    election, election_cover = _centre(last, scores) if len(last) else (None, 0.0)
+    if election_cover < minimum:
+        election = None
+    return dict(now=float(latest["centre"]), coverage=float(latest["coverage"]), date=latest["date"].date(),
+                line=line[["date", "centre"]], election=election, election_coverage=election_cover,
+                change=float(latest["centre"]) - election if election is not None else None)
