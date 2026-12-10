@@ -3,6 +3,7 @@ import datetime as dt
 from html import escape
 from pathlib import Path
 
+import pandas as pd
 import pytest
 
 from app import blocks, components
@@ -113,3 +114,30 @@ def test_calendar_marks_group_contests_sharing_a_day_and_split_rounds():
     assert not greece["firm"].iloc[0] and "at the latest" in greece["detail"].iloc[0]   # a deadline is hollow
     fig = overview.charts.election_calendar(marks, today, dt.date(2028, 5, 25))
     assert sum(len(t.x) for t in fig.data) == len(marks)
+
+
+def test_matchups_put_the_candidate_further_left_on_the_left(monkeypatch):
+    from app import logic
+    from pipeline import parties
+    look = {"xx-right": dict(short="Right", name="Right", colour="#000000", lr_score=8.0),
+            "xx-left": dict(short="Left", name="Left", colour="#ffffff", lr_score=2.0)}
+    monkeypatch.setattr(parties, "display", lambda cc, pid: dict(look[pid]))
+    avg = pd.DataFrame([dict(contest_id="xx-pres-1", lineup_id="r2", round=2, date=pd.Timestamp("2026-12-01"),
+                             party_id=p, average=v, n_polls=3) for p, v in (("xx-right", 55.0), ("xx-left", 45.0))])
+    rows = logic.matchup_rows({"contest_id": "xx-pres-1", "country": "XX"}, avg, dt.date(2026, 12, 1))
+    assert (rows["a_short"].iloc[0], rows["b_short"].iloc[0]) == ("Left", "Right")
+
+
+def test_spectrum_order_keeps_others_last_even_when_it_is_the_largest_unscored():
+    from app import logic
+    rows = [dict(party_id="others", lr_score=None), dict(party_id="b", lr_score=None), dict(party_id="a", lr_score=5.0)]
+    assert [r["party_id"] for r in logic.spectrum_order(rows)] == ["a", "b", "others"]
+
+
+def test_a_party_placed_beside_a_neighbour_sits_there_and_gets_no_score():
+    from app import logic
+
+    rows = [dict(party_id="a", lr_score=8.8, lr_place=8.8), dict(party_id="b", lr_score=None, lr_place=7.731),
+            dict(party_id="c", lr_score=7.73, lr_place=7.73), dict(party_id="d", lr_score=None, lr_place=None)]
+    assert [r["party_id"] for r in logic.spectrum_order(rows)] == ["c", "b", "a", "d"]
+    assert rows[1]["lr_score"] is None

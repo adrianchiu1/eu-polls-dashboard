@@ -120,7 +120,10 @@ def spectrum_strip(rows: pd.DataFrame, unit: str = "pct") -> go.Figure:
     for _, r in rows.iterrows():
         wide = r["average"] / total > 0.055
         score = r.get("lr_score")
-        placed = f"Left-right score: {score:.1f}" if score is not None and pd.notna(score) else "Left-right score: pending"
+        place = r.get("lr_place")
+        placed = (f"Left-right score: {score:.1f}" if score is not None and pd.notna(score)
+                  else "No survey score; placed by the source's table order" if place is not None and pd.notna(place)
+                  else "Left-right score: pending")
         fig.add_trace(go.Bar(
             x=[r["average"]], y=[""], orientation="h", name=r["short"],
             marker=dict(color=r["colour"], line=dict(color=SURFACE, width=2)),

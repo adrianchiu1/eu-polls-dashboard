@@ -145,6 +145,19 @@ def main() -> int:
             problems.append(f"parties/{path.name}: unknown country {doc.get('country')}")
         for d in duplicates(p.get("party_id") for p in doc.get("parties", [])):
             problems.append(f"parties/{path.name}: duplicate party_id {d}")
+        rows = {p.get("party_id"): p for p in doc.get("parties", [])}
+        for p in rows.values():                      # a neighbour placement must end at a party with a score
+            if not (p.get("lr_after") or p.get("lr_before")):
+                continue
+            where = f"parties/{path.name}: {p['party_id']}"
+            if p.get("lr_score") is not None or (p.get("lr_after") and p.get("lr_before")):
+                problems.append(f"{where}: lr_after or lr_before is for a party with no score, one of them only")
+            seen, q = set(), p
+            while q is not None and q.get("lr_score") is None and q["party_id"] not in seen:
+                seen.add(q["party_id"])
+                q = rows.get(q.get("lr_after") or q.get("lr_before"))
+            if q is None or q.get("lr_score") is None:
+                problems.append(f"{where}: its placement does not lead to a party with a score")
 
     # ---- report
     statuses = Counter(j.get("status") for j in jlist)

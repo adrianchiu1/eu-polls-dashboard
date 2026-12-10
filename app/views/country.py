@@ -170,8 +170,12 @@ def contest_panel(contest: dict, country: dict, bundle: dict, today: dt.date, or
         small_n = "1 party" if meta["folded"] == 1 else f'{meta["folded"]} parties'
         notes += f'<p class="rg-muted">{small_n} under {limit} {"is" if meta["folded"] == 1 else "are"} summed into Others.</p>'
 
-    party_ids = list(rows["party_id"])
-    shown = [dict(party_id=r.party_id, short=r.short, name=r.name, colour=r.colour) for r in rows.itertuples()
+    # Anything that lines parties up side by side runs left to right by left-right score: the trend
+    # legend, the recent-polls columns and the spectrum strip. Unscored parties follow, then Others.
+    # The ranked bars stack top to bottom, so they keep the order the reader chose (support by default).
+    across = pd.DataFrame(logic.spectrum_order(rows.to_dict("records")))
+    party_ids = list(pd.DataFrame(logic.spectrum_order(rows.head(9).to_dict("records")))["party_id"])
+    shown = [dict(party_id=r.party_id, short=r.short, name=r.name, colour=r.colour) for r in across.itertuples()
              if r.party_id != model.OTHERS]
     head = polls[(polls["round"] == 1) & polls["is_headline_lineup"].astype(bool)]
     points = head[head["party_id"].isin([p["party_id"] for p in shown])].rename(columns={"fieldwork_end": "date"})
@@ -202,13 +206,17 @@ def contest_panel(contest: dict, country: dict, bundle: dict, today: dt.date, or
 
     own = rows[rows["party_id"] != model.OTHERS]
     n_scored = int(own["lr_score"].notna().sum())
-    strip = pd.DataFrame(logic.spectrum_order(rows.to_dict("records"))) if n_scored else rows
+    strip = across
     blocks.append(Figure(charts.spectrum_strip(strip, unit), f"strip-{key}"))
     if n_scored == 0:
         note = "Spectrum strip in order of support: none of these has a left-right score yet."
     else:
-        note = "Ordered left to right by Chapel Hill Expert Survey score; hover a segment for the score."
-        unplaced = [r.short for r in own.itertuples() if pd.isna(r.lr_score)]
+        note = ("Parties run left to right by Chapel Hill Expert Survey score here, in the trend legend and in the "
+                "recent-polls columns; hover a segment for the score.")
+        beside = [r.short for r in own.itertuples() if pd.isna(r.lr_score) and pd.notna(r.lr_place)]
+        unplaced = [r.short for r in own.itertuples() if pd.isna(r.lr_score) and pd.isna(r.lr_place)]
+        if beside:
+            note += (f" No survey score, placed where the source's own tables put them: {', '.join(beside)}.")
         if unplaced:
             note += f" Not yet placed, shown at the end: {', '.join(unplaced)}."
     blocks.append(_rg(f'<p class="rg-muted">{escape(note)}</p>'))
@@ -220,7 +228,7 @@ def contest_panel(contest: dict, country: dict, bundle: dict, today: dt.date, or
                           "Pairings without a poll in the window are left out.</p>"))
         blocks.append(Figure(charts.matchups(pairs), f"pairs-{key}"))
 
-    blocks.append(_rg(f"<h4>Recent polls</h4>{_recent_polls_html(polls, cc, party_ids[:9], unit)}"))
+    blocks.append(_rg(f"<h4>Recent polls</h4>{_recent_polls_html(polls, cc, party_ids, unit)}"))
     show = polls.drop(columns=["poll_id", "retrieved_at"]).copy()
     for col in ("fieldwork_start", "fieldwork_end"):
         show[col] = show[col].dt.strftime("%Y-%m-%d")

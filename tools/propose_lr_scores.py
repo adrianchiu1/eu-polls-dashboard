@@ -39,9 +39,23 @@ from pipeline.parties import Resolver, norm_label  # noqa: E402
 
 WAVE = "ches2024"
 # CHES numeric country codes, checked against the 2024 file's party lists.
-CHES_COUNTRY = {1: "BE", 2: "DK", 3: "DE", 5: "ES", 6: "FR", 8: "IT", 11: "UK", 16: "SE", 35: "NO"}
+CHES_COUNTRY = {1: "BE", 2: "DK", 3: "DE", 4: "GR", 5: "ES", 6: "FR", 7: "IE", 8: "IT", 10: "NL", 11: "UK",
+                12: "PT", 13: "AT", 14: "FI", 16: "SE", 21: "CZ", 23: "HU", 26: "PL", 35: "NO"}
 # CHES labels that differ from the label the polling tables use for the same party.
-LABELS = {("UK", "REF UK"): "uk-ref", ("FR", "LE/EELV"): "fr-le"}
+LABELS = {
+    ("UK", "REF UK"): "uk-ref", ("FR", "LE/EELV"): "fr-le",
+    ("BE", "Open Vld"): "be-anders",          # renamed Anders; Wikipedia: "formerly known as the Open VLD"
+    ("BE", "DeFl"): "be-defi", ("BE", "PVDA-PTB"): "be-pvda",
+    ("GR", "Spartans"): "gr-sp", ("IE", "S-PBP"): "ie-pbp-s", ("FI", "SFP/RKP"): "fi-sfp", ("SE", "SAP"): "se-s",
+    ("PL", "PO"): "pl-ko",                    # KO is the party PO became in Oct 2025 (a renamed, enlarged PO)
+    ("PL", "Nowa Lewica"): "pl-lewica", ("HU", "MHM"): "hu-mh",
+    ("CZ", "MOTO"): "cz-motorists-for-themselves", ("CZ", "ANO2011"): "cz-ano", ("CZ", "Pirates"): "cz-pirati",
+    ("DK", "S"): "dk-social-democrats", ("DK", "RV"): "dk-danish-social-liberal-party",
+    ("DK", "DKF"): "dk-conservative-peoples-party", ("DK", "SF"): "dk-green-left", ("DK", "V"): "dk-venstre",
+    ("DK", "EL"): "dk-red-green-alliance", ("DK", "DPP"): "dk-danish-peoples-party",
+    ("DK", "LA"): "dk-liberal-alliance", ("DK", "ALT"): "dk-the-alternative", ("DK", "M"): "dk-moderates",
+    ("DK", "DD"): "dk-denmark-democrats",
+}
 
 
 def ches_labels(ches_csv: Path) -> dict[str, dict[str, tuple[float, str]]]:
@@ -89,6 +103,14 @@ def propose(cc: str, scores: dict, results: pd.DataFrame, labels: dict | None = 
                "why": why or ("Party Facts id has no CHES 2024 rating" if p.get("partyfacts_id") else "no Party Facts id")}
         out.append(row)
         by_id[p["party_id"]] = row
+    # The same party under another abbreviation in another table (Brussels prints Groen as 'Grn').
+    named = {p["name"]: by_id[p["party_id"]] for p in parties
+             if p["type"] == "party" and by_id[p["party_id"]]["score"] is not None}
+    for p in parties:
+        row = by_id.get(p["party_id"])
+        twin = named.get(p["name"])
+        if p["type"] == "party" and row["score"] is None and twin is not None:
+            row.update(score=twin["score"], source=WAVE, why=f"same party as {twin['party_id']} (same name in the tables)")
     share = results.groupby("party_id")["vote_share"].max() if not results.empty else pd.Series(dtype=float)
     for p in parties:
         if p["type"] != "alliance":

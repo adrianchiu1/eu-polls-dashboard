@@ -80,12 +80,36 @@ class Resolver:
 def display(country: str, party_id: str) -> dict:
     """Short name and colour for a party id, with a neutral fallback for "others"."""
     if party_id == OTHERS:
-        return {"short": "Others", "name": "Others", "colour": OTHERS_COLOUR, "lr_score": None}
+        return {"short": "Others", "name": "Others", "colour": OTHERS_COLOUR, "lr_score": None, "lr_place": None}
     p = by_id(country).get(party_id)
     if p is None:
-        return {"short": party_id, "name": party_id, "colour": OTHERS_COLOUR, "lr_score": None}
+        return {"short": party_id, "name": party_id, "colour": OTHERS_COLOUR, "lr_score": None, "lr_place": None}
     return {"short": p["short"], "name": p.get("name_en") or p["name"], "colour": p["colour"],
-            "lr_score": p.get("lr_score")}
+            "lr_score": p.get("lr_score"), "lr_place": lr_place(country, party_id)}
+
+
+PLACE_STEP = 0.001     # how far a neighbour-placed party sits from its anchor; far below any gap between scores
+
+
+def lr_place(country: str, party_id: str) -> float | None:
+    """Where a party sits left to right: its score, or just beside the party it is placed next to.
+
+    A party with no score may name a neighbour (`lr_after` or `lr_before`), taken from the order of the
+    columns in the source's own tables. It gets a position, never a score: nothing here is shown as a number.
+    """
+    rows, offset, seen = by_id(country), 0.0, set()
+    p = rows.get(party_id)
+    while p is not None and p["party_id"] not in seen:
+        if p.get("lr_score") is not None:
+            return float(p["lr_score"]) + offset
+        seen.add(p["party_id"])
+        if p.get("lr_after"):
+            offset, p = offset + PLACE_STEP, rows.get(p["lr_after"])
+        elif p.get("lr_before"):
+            offset, p = offset - PLACE_STEP, rows.get(p["lr_before"])
+        else:
+            return None
+    return None
 
 
 def coalitions(country: str) -> list[dict]:
