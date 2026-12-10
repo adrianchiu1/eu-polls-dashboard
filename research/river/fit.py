@@ -27,7 +27,11 @@ LIVE = {"DE": ("de-parl-2029", {"de-union": "CDU/CSU", "de-spd": "SPD", "de-fdp"
         "UK": ("uk-parl-next", {"uk-con": "CONS", "uk-lab": "LAB", "uk-ld": "LIBDEM", "uk-snp": "SNP", "uk-pc": "PLAID",
                                  "uk-grn": "GREEN", "uk-ref": "BREXIT"})}
 MIN_READINGS = 40
+MIN_POLLS_PER_HOUSE = 8
 DRAWS = 200
+CHAINS, WARMUP, SAMPLING = 4, 800, 300
+ALIASES = {"mori": "ipsos", "ipsos mori": "ipsos", "savanta comres": "savanta", "comres": "savanta", "kantar public": "kantar",
+           "tns-bmrb": "kantar", "tns": "kantar", "redfield and wilton": "redfield & wilton", "bmg research": "bmg"}
 
 
 def polls(history_csv: str) -> pd.DataFrame:
@@ -40,7 +44,12 @@ def polls(history_csv: str) -> pd.DataFrame:
                                       sample=p["sample_size"], party=p["party_id"].map(names), value=p["value"])))
     out = pd.concat([h] + live, ignore_index=True)
     out["sample"] = pd.to_numeric(out["sample"], errors="coerce").fillna(1000).clip(300, 5000)
-    out["pollster"] = out["pollster"].str.strip().str.lower()
+    name = out["pollster"].str.lower().str.replace(r"\s+archived .*$", "", regex=True).str.replace(r"\(.*?\)", "", regex=True)
+    out["pollster"] = name.str.replace(r"\s+", " ", regex=True).str.strip().replace(ALIASES)
+    polls_by = out.drop_duplicates("poll").groupby(["country", "pollster"])["poll"].transform("size")
+    counts = out.drop_duplicates("poll").assign(n=polls_by).set_index(["country", "pollster"])["n"].groupby(level=[0, 1]).first()
+    few = out.set_index(["country", "pollster"]).index.map(counts) < MIN_POLLS_PER_HOUSE
+    out.loc[few, "pollster"] = "other pollsters"           # too few polls to estimate a house effect of their own
     return out
 
 
@@ -80,11 +89,14 @@ def fit_track(args) -> tuple:
     model = cmdstanpy.CmdStanModel(stan_file=str(HERE / "party_track.stan"))
     out_dir = Path(work) / f"{cc}-{party.replace('/', '_')}"
     out_dir.mkdir(parents=True, exist_ok=True)
-    fit = model.sample(data=data, chains=2, parallel_chains=1, iter_warmup=400, iter_sampling=DRAWS // 2, seed=20261210,
-                       output_dir=str(out_dir), show_progress=False, show_console=False, max_treedepth=10)
+    fit = model.sample(data=data, chains=CHAINS, parallel_chains=1, iter_warmup=WARMUP, iter_sampling=SAMPLING, seed=20261210,
+                       output_dir=str(out_dir), show_progress=False, show_console=False, max_treedepth=11)
     theta = fit.stan_variable("theta")
+    theta = theta[np.linspace(0, len(theta) - 1, DRAWS).astype(int)]
     summary = fit.summary().loc[["sigma", "tau_house", "tau_extra"], ["Mean", "R_hat"]]
-    diag = dict(rhat_max=float(fit.summary()["R_hat"].max()), divergences=int(fit.method_variables()["divergent__"].sum()),
+    full = fit.summary()
+    worst = full["R_hat"].idxmax()
+    diag = dict(rhat_max=float(full["R_hat"].max()), worst=str(worst), ess_min=float(full["ESS_bulk"].min()), divergences=int(fit.method_variables()["divergent__"].sum()),
                 sigma=float(summary.loc["sigma", "Mean"]), tau_house=float(summary.loc["tau_house", "Mean"]),
                 tau_extra=float(summary.loc["tau_extra", "Mean"]), readings=len(frame), pollsters=len(houses), weeks=data["T"])
     return cc, party, first, theta, diag
