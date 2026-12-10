@@ -13,8 +13,8 @@ parties:
     name_en: Social Democrats
     colour: '#ED1B34'
     partyfacts_id: 487
-    lr_score: null
-    lr_source: pending
+    lr_score: 3.74
+    lr_source: ches2024
   - party_id: se-m
     type: party
     short: M
@@ -22,8 +22,8 @@ parties:
     name_en: Moderates
     colour: '#019CDB'
     partyfacts_id: 690
-    lr_score: null
-    lr_source: pending
+    lr_score: 7.58
+    lr_source: ches2024
   - party_id: se-sd
     type: party
     short: SD
@@ -31,8 +31,8 @@ parties:
     name_en: Sweden Democrats
     colour: '#FEDF09'
     partyfacts_id: 409
-    lr_score: null
-    lr_source: pending
+    lr_score: 8.53
+    lr_source: ches2024
   - party_id: se-c
     type: party
     short: C
@@ -40,8 +40,8 @@ parties:
     name_en: Centre Party
     colour: '#114838'
     partyfacts_id: 199
-    lr_score: null
-    lr_source: pending
+    lr_score: 5.95
+    lr_source: ches2024
   - party_id: se-v
     type: party
     short: V
@@ -49,8 +49,8 @@ parties:
     name_en: Left Party
     colour: '#B00000'
     partyfacts_id: 830
-    lr_score: null
-    lr_source: pending
+    lr_score: 1.58
+    lr_source: ches2024
   - party_id: se-kd
     type: party
     short: KD
@@ -58,8 +58,8 @@ parties:
     name_en: Christian Democrats
     colour: '#231977'
     partyfacts_id: 651
-    lr_score: null
-    lr_source: pending
+    lr_score: 8.0
+    lr_source: ches2024
   - party_id: se-l
     type: party
     short: L
@@ -67,8 +67,8 @@ parties:
     name_en: Liberals
     colour: '#006AB3'
     partyfacts_id: 1274
-    lr_score: null
-    lr_source: pending
+    lr_score: 6.74
+    lr_source: ches2024
   - party_id: se-mp
     type: party
     short: MP
@@ -76,5 +76,5 @@ parties:
     name_en: Green Party
     colour: '#2B912C'
     partyfacts_id: 456
-    lr_score: null
-    lr_source: pending
+    lr_score: 2.74
+    lr_source: ches2024

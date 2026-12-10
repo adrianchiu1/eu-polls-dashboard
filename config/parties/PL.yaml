@@ -13,56 +13,56 @@ parties:
     name: Law and Justice
     colour: '#263778'
     partyfacts_id: 1565
-    lr_score: null
-    lr_source: pending
+    lr_score: 7.64
+    lr_source: ches2024
   - party_id: pl-ko
     type: party
     short: KO
     name: Civic Coalition
     colour: '#F68F2D'
     partyfacts_id: 9122
-    lr_score: null
-    lr_source: pending
+    lr_score: 4.93
+    lr_source: ches2024
   - party_id: pl-polska-2050
     type: party
     short: Polska 2050
     name: Poland 2050
     colour: '#FAC300'
     partyfacts_id: 9027
-    lr_score: null
-    lr_source: pending
+    lr_score: 5.59
+    lr_source: ches2024
   - party_id: pl-psl
     type: party
     short: PSL
     name: Polish People's Party
     colour: '#2ED397'
     partyfacts_id: 602
-    lr_score: null
-    lr_source: pending
+    lr_score: 6.54
+    lr_source: ches2024
   - party_id: pl-lewica
     type: party
     short: Lewica
     name: The Left
     colour: '#AC145A'
     partyfacts_id: 3999
-    lr_score: null
-    lr_source: pending
+    lr_score: 2.41
+    lr_source: ches2024
   - party_id: pl-razem
     type: party
     short: Razem
     name: Left Together
     colour: '#870F57'
     partyfacts_id: 4871
-    lr_score: null
-    lr_source: pending
+    lr_score: 1.04
+    lr_source: ches2024
   - party_id: pl-konfederacja
     type: party
     short: Konfederacja
     name: Confederation Liberty and Independence
     colour: '#122746'
     partyfacts_id: 9026
-    lr_score: null
-    lr_source: pending
+    lr_score: 9.39
+    lr_source: ches2024
   - party_id: pl-kkp
     type: party
     short: KKP
@@ -85,8 +85,8 @@ parties:
     name: Third Way
     colour: '#3DB53A'
     partyfacts_id: 602
-    lr_score: null
-    lr_source: pending
+    lr_score: 6.54
+    lr_source: ches2024
   - party_id: pl-pjj
     type: party
     short: PJJ

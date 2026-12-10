@@ -13,8 +13,8 @@ parties:
     name: Social Democrats
     colour: '#C82518'
     partyfacts_id: null
-    lr_score: null
-    lr_source: pending
+    lr_score: 4.0
+    lr_source: ches2024
     aliases:
     - Social Democrats (Denmark)
   - party_id: dk-danish-social-liberal-party
@@ -23,16 +23,16 @@ parties:
     name: Danish Social Liberal Party
     colour: '#733280'
     partyfacts_id: null
-    lr_score: null
-    lr_source: pending
+    lr_score: 4.91
+    lr_source: ches2024
   - party_id: dk-conservative-peoples-party
     type: party
     short: Conservative People's Party
     name: Conservative People's Party
     colour: '#6B9249'
     partyfacts_id: null
-    lr_score: null
-    lr_source: pending
+    lr_score: 7.0
+    lr_source: ches2024
     aliases:
     - Conservative People's Party (Denmark)
   - party_id: dk-green-left
@@ -41,8 +41,8 @@ parties:
     name: Green Left
     colour: '#EB94D1'
     partyfacts_id: null
-    lr_score: null
-    lr_source: pending
+    lr_score: 2.73
+    lr_source: ches2024
     aliases:
     - Green Left (Denmark)
   - party_id: dk-citizens-party
@@ -61,8 +61,8 @@ parties:
     name: Liberal Alliance
     colour: '#3FB2BE'
     partyfacts_id: null
-    lr_score: null
-    lr_source: pending
+    lr_score: 7.82
+    lr_source: ches2024
     aliases:
     - Liberal Alliance (Denmark)
   - party_id: dk-moderates
@@ -71,8 +71,8 @@ parties:
     name: Moderates
     colour: '#B48CD2'
     partyfacts_id: null
-    lr_score: null
-    lr_source: pending
+    lr_score: 5.55
+    lr_source: ches2024
     aliases:
     - Moderates (Denmark)
   - party_id: dk-danish-peoples-party
@@ -81,16 +81,16 @@ parties:
     name: Danish People's Party
     colour: '#FCD03B'
     partyfacts_id: null
-    lr_score: null
-    lr_source: pending
+    lr_score: 8.0
+    lr_source: ches2024
   - party_id: dk-venstre
     type: party
     short: Venstre
     name: Venstre
     colour: '#01438E'
     partyfacts_id: null
-    lr_score: null
-    lr_source: pending
+    lr_score: 6.64
+    lr_source: ches2024
     aliases:
     - Venstre (Denmark)
   - party_id: dk-denmark-democrats
@@ -99,16 +99,16 @@ parties:
     name: Denmark Democrats
     colour: '#668DD1'
     partyfacts_id: null
-    lr_score: null
-    lr_source: pending
+    lr_score: 7.55
+    lr_source: ches2024
   - party_id: dk-red-green-alliance
     type: party
     short: Red–Green Alliance
     name: Red–Green Alliance
     colour: '#F7660D'
     partyfacts_id: null
-    lr_score: null
-    lr_source: pending
+    lr_score: 1.27
+    lr_source: ches2024
     aliases:
     - Red–Green Alliance (Denmark)
   - party_id: dk-the-alternative
@@ -117,7 +117,7 @@ parties:
     name: The Alternative
     colour: '#18942D'
     partyfacts_id: null
-    lr_score: null
-    lr_source: pending
+    lr_score: 2.0
+    lr_source: ches2024
     aliases:
     - The Alternative (Denmark)
