@@ -127,8 +127,7 @@ countries:
     headline_kind: parliamentary
     parliament: Riksdag
     subnational_tier: Regions
-    special: government_formation
-    notes: Government-formation banner while no government is in place. Remove `special` once one is.
+    notes: A government took office on 4 Dec 2026; the formation banner was removed then.
   - code: FI
     name: Finland
     tab_order: 16
