@@ -121,10 +121,11 @@ def standings(contest: dict, averages: pd.DataFrame, results: pd.DataFrame, as_o
 
 
 def spectrum_order(rows: list[dict]) -> list[dict]:
-    """Left to right by score. Parties without a score keep their order of support and go last."""
+    """Left to right by score. Parties without a score keep their order of support and follow; Others is last."""
     scored = sorted((r for r in rows if r.get("lr_score") is not None and not pd.isna(r["lr_score"])),
                     key=lambda r: r["lr_score"])
-    return scored + [r for r in rows if r not in scored]
+    rest = [r for r in rows if r not in scored]
+    return scored + [r for r in rest if r.get("party_id") != model.OTHERS] + [r for r in rest if r.get("party_id") == model.OTHERS]
 
 
 def coalition_totals(contest: dict, averages: pd.DataFrame, as_of: dt.date) -> list[dict]:
@@ -143,10 +144,14 @@ def coalition_totals(contest: dict, averages: pd.DataFrame, as_of: dt.date) -> l
     for c in parties.coalitions(cc):
         members = c.get("members") or []
         have = [m for m in members if m in now.index]
+        shown = spectrum_order([dict(parties.display(cc, m), party_id=m) for m in have])
+        scores = [m["lr_score"] for m in shown if m["lr_score"] is not None]
         out.append({"short": c["short"], "name": c.get("name_en") or c["name"], "colour": c["colour"],
-                    "total": float(now[have].sum()), "members": [parties.display(cc, m)["short"] for m in have],
-                    "missing": [parties.display(cc, m)["short"] for m in members if m not in have]})
-    return out
+                    "total": float(now[have].sum()), "members": [m["short"] for m in shown],
+                    "missing": [parties.display(cc, m)["short"] for m in members if m not in have],
+                    # used only to place the coalitions side by side; it is not shown and sums nothing
+                    "lr_score": sum(scores) / len(scores) if scores else None, "party_id": c["party_id"]})
+    return spectrum_order(out)
 
 
 def matchup_rows(contest: dict, averages: pd.DataFrame, as_of: dt.date) -> pd.DataFrame:
@@ -162,7 +167,9 @@ def matchup_rows(contest: dict, averages: pd.DataFrame, as_of: dt.date) -> pd.Da
         latest = g[g["date"] == day].sort_values("party_id")
         if len(latest) != 2:
             continue
-        a, b = (dict(parties.display(cc, r.party_id), average=float(r.average)) for r in latest.itertuples())
+        pair = [dict(parties.display(cc, r.party_id), party_id=r.party_id, average=float(r.average))
+                for r in latest.itertuples()]
+        a, b = spectrum_order(pair)                          # the candidate further left sits on the left
         rows.append({"label": f"{a['short']} v {b['short']}", "n_polls": int(latest["n_polls"].iloc[0]),
                      **{f"a_{k}": v for k, v in a.items()}, **{f"b_{k}": v for k, v in b.items()}})
     return pd.DataFrame(rows).sort_values(["n_polls", "label"], ascending=[False, True]) if rows else pd.DataFrame()
