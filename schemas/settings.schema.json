@@ -4,7 +4,7 @@
   "type": "object",
   "required": [
     "schema_version", "average", "thin_polling", "parties", "contests", "validation", "staleness",
-    "review", "spectrum", "river"
+    "review", "charts", "spectrum", "river"
   ],
   "additionalProperties": false,
   "$defs": {
@@ -111,6 +111,15 @@
         "pollster_silent_days": { "$ref": "#/$defs/posint" },
         "event_trigger_days": { "$ref": "#/$defs/posint" },
         "review_due_notice_days": { "$ref": "#/$defs/posint" }
+      }
+    },
+    "charts": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["trend_leaders", "trend_window_days"],
+      "properties": {
+        "trend_leaders": { "$ref": "#/$defs/posint" },
+        "trend_window_days": { "$ref": "#/$defs/posint" }
       }
     },
     "spectrum": {

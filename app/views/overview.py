@@ -95,7 +95,8 @@ def _plural(n: int, word: str) -> str:
 def next_card_html(event: dict) -> str:
     top = sorted((r for r in event["rows"] if not r["others"]), key=lambda r: -r["value"])[:glance.TOP_PARTIES]
     when = ("" if event["firm"] else "by ") + components.fmt_date(event["date"])
-    return (f'<div class="rg gl-card"><div><b>{components.tab_link(event["country"], glance.title(event))}</b>'
+    return (f'<div class="rg gl-card"><div><div class="gl-cardhead"><b>{escape(glance.title(event))}</b>'
+            f'{components.tab_link(event["country"], "Open page →")}</div>'
             f'<div class="rg-muted gl-small">{when} · {event["days"]} days</div></div>{bars_html(event, top)}</div>')
 
 
@@ -223,7 +224,7 @@ def _choose(key: str | None) -> None:
 
 
 def _open_tab(country: str) -> None:
-    """The tab strip is bound to the `tab` key (app/streamlit_app.py); setting it opens that country."""
+    """The open page is the `tab` key (app/streamlit_app.py); setting it opens that country."""
     import streamlit as st
 
     st.session_state[TAB] = country
@@ -279,7 +280,7 @@ def render() -> None:
             st.html(next_head_html())
             for e in glance.next_up(events):
                 st.html(next_card_html(e))
-                st.button(f"Full polling: {glance.title(e)}", key=f"glance-next-{e['id']}", on_click=_choose, args=(e["id"],))
+                st.button("Show full polling", key=f"glance-next-{e['id']}", on_click=_choose, args=(e["id"],))
         else:
             st.button("← Next up", key="glance-back", type="tertiary", on_click=_choose, args=(None,))
             if event is None:
@@ -291,7 +292,7 @@ def render() -> None:
                 if len(row["items"]) > 1:
                     st.button(f"← {row['label']}", key="glance-up", type="tertiary", on_click=_choose, args=(row["key"],))
                 st.html(detail_html(event, now.get(event["cc"])))
-                label = (f"Open the {event['country']} tab →" if event["meta"]
+                label = (f"Open the {event['country']} page →" if event["meta"]
                          else f"See {event['country']}’s national polling →")
                 st.button(label, key="glance-open", on_click=_open_tab, args=(event["country"],))
     with middle:

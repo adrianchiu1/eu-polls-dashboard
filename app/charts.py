@@ -10,6 +10,7 @@ import pandas as pd
 import plotly.graph_objects as go
 
 INK = "#1b2330"
+QUIET_LINE = "#b6bdc9"
 MUTED = "#5a6577"
 GRID = "#e4e8ee"
 SURFACE = "#ffffff"
@@ -41,11 +42,13 @@ def _text_on(colour: str) -> str:
     return "#000000" if 0.2126 * lin[0] + 0.7152 * lin[1] + 0.0722 * lin[2] > 0.3 else "#ffffff"
 
 
-def ranked_bars(rows: pd.DataFrame, unit: str = "pct", compare_label: str | None = None) -> go.Figure:
+def ranked_bars(rows: pd.DataFrame, unit: str = "pct", compare_label: str | None = None,
+                delta_label: str | None = None) -> go.Figure:
     """Current average per party as ranked horizontal bars.
 
     rows: short, name, colour, average, and optionally compare (a second value per party, drawn as a
     thin marker: the election result in the post-election view), delta_election, delta_window.
+    `delta_label` heads a column on the right that prints delta_election for every row that has one.
     """
     rows = rows.iloc[::-1]                                  # Plotly draws the first row at the bottom
     has_delta = "delta_election" in rows or "delta_window" in rows
@@ -72,17 +75,47 @@ def ranked_bars(rows: pd.DataFrame, unit: str = "pct", compare_label: str | None
     fig.update_xaxes(range=[0, top * 1.22], showgrid=True, gridcolor=GRID, zeroline=False,
                      tickfont=dict(color=MUTED), ticksuffix="" if unit == "seats" else "%", fixedrange=True)
     fig.update_yaxes(showgrid=False, tickfont=dict(color=INK, size=13), fixedrange=True, ticksuffix="  ")
-    return _base(fig, max(170, 34 * len(rows) + 46), bargap=0.3)
+    _base(fig, max(170, 34 * len(rows) + 46), bargap=0.3)
+    if delta_label and "delta_election" in rows and rows["delta_election"].notna().any():
+        for _, r in rows.iterrows():
+            if pd.notna(r["delta_election"]):
+                fig.add_annotation(x=1, xref="paper", y=r["short"], yref="y", text=_signed(r["delta_election"], unit),
+                                   showarrow=False, xanchor="right", xshift=DELTA_COLUMN_PX, font=dict(color=MUTED, size=13))
+        fig.add_annotation(x=1, xref="paper", y=1, yref="paper", text=delta_label, showarrow=False, xanchor="right",
+                           yanchor="bottom", xshift=DELTA_COLUMN_PX, font=dict(color=MUTED, size=11))
+        fig.update_layout(margin=dict(l=8, r=8 + DELTA_COLUMN_PX, t=22, b=8), height=fig.layout.height + 14)
+    return fig
 
 
-def trend(points: pd.DataFrame, lines: pd.DataFrame, parties: list[dict], unit: str = "pct") -> go.Figure:
-    """One dot per poll and one average line per party.
+DELTA_COLUMN_PX = 58
+TREND = {"height": 380, "label_px": 15, "right_px": 134, "plot_px": 340}
+
+
+def trend(points: pd.DataFrame, lines: pd.DataFrame, parties: list[dict], unit: str = "pct",
+          leaders: list[str] | None = None, start=None) -> go.Figure:
+    """One dot per poll and one average line per party, each line named where it ends.
 
     points: date, party_id, value, pollster.   lines: date, party_id, average.
-    parties: dicts with party_id, short, name, colour, in legend order.
+    parties: dicts with party_id, short, name, colour.
+    `leaders` are the party ids drawn in colour with their polls and a name; the others are thin grey
+    lines, named on hover only. None draws every party in colour. `start` drops everything before it.
     """
     fig = go.Figure()
     suffix = "" if unit == "seats" else "%"
+    if start is not None:
+        points = points[points["date"] >= pd.Timestamp(start)]
+        lines = lines[lines["date"] >= pd.Timestamp(start)]
+    lead = [p for p in parties if leaders is None or p["party_id"] in leaders]
+    quiet = [p for p in parties if p not in lead]
+    for p in quiet:
+        line = lines[lines["party_id"] == p["party_id"]]
+        if not line.empty:
+            line = line.set_index("date")["average"].asfreq("D").rename("average").reset_index()
+            fig.add_trace(go.Scatter(
+                x=line["date"], y=line["average"], mode="lines", name=p["short"], line=dict(color=QUIET_LINE, width=1.1),
+                connectgaps=False, hovertemplate=f"{p['short']} %{{y:.1f}}{suffix}<extra></extra>"))
+    parties = lead
+    ends = []
     for p in parties:
         dots = points[points["party_id"] == p["party_id"]]
         if not dots.empty:
@@ -94,18 +127,41 @@ def trend(points: pd.DataFrame, lines: pd.DataFrame, parties: list[dict], unit: 
         line = lines[lines["party_id"] == p["party_id"]]
         if not line.empty:
             # a day without a value breaks the line instead of being bridged
+            last = line.iloc[-1]
+            ends.append(dict(p=p, x=last["date"], y=float(last["average"])))
             line = line.set_index("date")["average"].asfreq("D").rename("average").reset_index()
             fig.add_trace(go.Scatter(
                 x=line["date"], y=line["average"], mode="lines", name=p["short"], legendgroup=p["party_id"],
                 line=dict(color=p["colour"], width=2), connectgaps=False,
                 hovertemplate=f"{p['short']} %{{y:.1f}}{suffix}<extra></extra>"))
+    tops = [float(v) for v in (points["value"].max(), lines["average"].max()) if pd.notna(v)]
+    top = max(tops, default=1.0) * 1.06
+    # Names sit at the line ends; where two ends are close the names are spread until none overlap.
+    gap = TREND["label_px"] / TREND["plot_px"] * top
+    ends.sort(key=lambda e: -e["y"])
+    at = None
+    for e in ends:
+        e["label_y"] = e["y"] if at is None else min(e["y"], at - gap)
+        at = e["label_y"]
+    floor = gap / 2                                          # then back up from the bottom, so none leaves the plot
+    for e in reversed(ends):
+        e["label_y"] = max(e["label_y"], floor)
+        floor = e["label_y"] + gap
+    if ends:
+        fig.add_trace(go.Scatter(
+            x=[e["x"] for e in ends], y=[e["y"] for e in ends], mode="markers", hoverinfo="skip",
+            marker=dict(color=[e["p"]["colour"] for e in ends], size=8, line=dict(color=SURFACE, width=2))))
+    for e in ends:
+        fig.add_annotation(x=e["x"], y=e["label_y"], text=f"<b>{e['p']['short']}</b> {_unit(e['y'], unit).replace('.0%', '%')}",
+                           showarrow=False, xanchor="left", yanchor="middle", xshift=9, font=dict(color=INK, size=12))
     fig.update_xaxes(showgrid=False, tickfont=dict(color=MUTED), linecolor=GRID, hoverformat="%-d %b %Y")
+    days = [d for d in (points["date"].min(), points["date"].max(), lines["date"].min(), lines["date"].max()) if pd.notna(d)]
+    if days:                                                 # end the axis at the last value, where the names begin
+        fig.update_xaxes(range=[min(days) - pd.Timedelta(days=3), max(days) + pd.Timedelta(days=3)])
     fig.update_yaxes(showgrid=True, gridcolor=GRID, zeroline=False, tickfont=dict(color=MUTED),
-                     ticksuffix=suffix, rangemode="tozero")
-    _base(fig, 380, hovermode="x unified")
-    fig.update_layout(showlegend=True, legend=dict(orientation="h", yanchor="bottom", y=1.0, x=0,
-                                                   font=dict(color=INK, size=12), itemsizing="constant"),
-                      margin=dict(l=8, r=8, t=34, b=8))
+                     ticksuffix=suffix, range=[0, top])
+    _base(fig, TREND["height"], hovermode="x unified")
+    fig.update_layout(margin=dict(l=8, r=TREND["right_px"], t=10, b=8))
     return fig
 
 
@@ -211,7 +267,7 @@ RIVER = "#8a97ab"
 QUIET = "#b9c1cd"
 ACCENT = "#2a78d6"
 TINT = "#eef4fc"
-TIMELINE = {"river_px": 400, "gap_px": 32, "row_px": 20, "top_px": 76, "bottom_px": 28, "left_px": 50, "right_px": 16}
+TIMELINE = {"river_px": 400, "gap_px": 32, "row_px": 20, "top_px": 96, "bottom_px": 28, "left_px": 50, "right_px": 16}
 TIMELINE_START = 1999
 
 
@@ -284,7 +340,7 @@ def europe_timeline(river: pd.DataFrame, lines: dict[str, list[tuple]], rows: li
             xanchor=anchor, yanchor="middle", xshift=shift, font=dict(color=INK if ink or bold else MUTED, size=size),
             bgcolor=SURFACE if halo else None, borderpad=1)
 
-    # The scale's header: a two-headed arrow naming both ends, the numbers beneath, then the key.
+    # The scale's header: its name, a two-headed arrow naming both ends, the numbers beneath, then the key.
     arrow = above(56)
     fig.add_shape(type="line", xref="x", yref="paper", x0=-4.9, x1=4.9, y0=arrow, y1=arrow, line=dict(color=INK, width=1.5))
     for tip, tail in ((-5, 28), (5, -28)):
@@ -292,7 +348,7 @@ def europe_timeline(river: pd.DataFrame, lines: dict[str, list[tuple]], rows: li
                            arrowhead=2, arrowsize=1.3, arrowwidth=1.5, arrowcolor=INK)
     text(-5, arrow, f" {scale['low'].upper()} ", yref="paper", shift=20, bold=True, halo=True, size=12.5)
     text(5, arrow, f" {scale['high'].upper()} ", yref="paper", anchor="right", shift=-20, bold=True, halo=True, size=12.5)
-    text(0, arrow, f" {scale['caption']} ", yref="paper", anchor="center", bold=True, halo=True)
+    text(0, above(76), scale["caption"], yref="paper", anchor="center", bold=True)       # its own line: fits a phone
     for v in range(-5, 6):
         text(v, above(34), "0 · centre" if v == 0 else f"{'+' if v > 0 else '−'}{abs(v)}", yref="paper", anchor="center")
     key = (f'<span style="color:{RIVER}">■</span> <b>Europe</b>  <span style="color:{MUTED}">middle half, '

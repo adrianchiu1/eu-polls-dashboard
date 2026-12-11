@@ -13,11 +13,12 @@ from urllib.parse import quote
 import pandas as pd
 
 from app import charts, components, data, logic
-from app.blocks import Columns, Expander, Figure, Html, Table
+from app.blocks import Columns, Expander, Figure, Html, Slot, Table
 from pipeline import config, model, parties
 from pipeline.config import panel_id
 
 RECENT_POLLS = 10
+ORDER_SLOT = "order"
 
 
 def _today() -> dt.date:
@@ -86,7 +87,7 @@ def _recent_polls_html(polls: pd.DataFrame, cc: str, party_ids: list[str], unit:
     out = ['<div class="rg-scroll"><table class="rg-table rg-small"><thead><tr><th>Pollster</th><th>Client</th>'
            "<th>Fieldwork</th><th>Sample</th>"]
     out += [f'<th class="rg-num">{escape(s)}</th>' for s in shorts]
-    out.append("<th>Source</th></tr></thead><tbody>")
+    out.append("</tr></thead><tbody>")
     suffix = "" if unit == "seats" else "%"
     for row in order.itertuples():
         values = head_polls[head_polls["poll_id"] == row.poll_id].set_index("party_id")["value"]
@@ -97,12 +98,12 @@ def _recent_polls_html(polls: pd.DataFrame, cc: str, party_ids: list[str], unit:
         marks = "".join(f' <span class="rg-pill rg-watch">{escape(f.replace("_", " "))}</span>'
                         for f in str(row.flags or "").split(";") if f)
         sample = f"{int(row.sample_size):,}" if pd.notna(row.sample_size) else "–"
-        out.append(f"<tr><td>{escape(row.pollster)}{marks}</td>"
+        out.append(f'<tr><td><a href="{escape(row.source_url, quote=True)}">{escape(row.pollster)}</a>{marks}</td>'
                    f'<td>{escape(row.client) if isinstance(row.client, str) else "–"}</td>'
                    f'<td class="rg-nowrap">{span}</td><td class="rg-num">{sample}</td>')
         out += [f'<td class="rg-num">{values[p]:g}{suffix}</td>' if p in values.index else '<td class="rg-num rg-muted">–</td>'
                 for p in party_ids]
-        out.append(f'<td><a href="{escape(row.source_url, quote=True)}">link</a></td></tr>')
+        out.append("</tr>")
     out.append("</tbody></table></div>")
     return "".join(out)
 
@@ -135,9 +136,11 @@ def contest_panel(contest: dict, country: dict, bundle: dict, today: dt.date, or
     as_of = contest["date"] if ph in ("result_pending", "post_election") else today
     rows, meta = logic.standings(contest, averages, results, as_of, order)
     blocks: list = []
-    if rows.empty or (ph == "upcoming" and (today - meta["date"]).days > 0):
-        latest = polls["fieldwork_end"].max().date()
-        window = config.settings()["average"]["widened_window_days"]
+    latest = polls["fieldwork_end"].max().date()
+    window = config.settings()["average"]["widened_window_days"]
+    # An average dated before today is still current while a poll falls inside the widened window:
+    # the data is simply a day or two old, and the caption below gives the average's own date.
+    if rows.empty or (ph == "upcoming" and (today - meta["date"]).days > 0 and (today - latest).days > window):
         blocks.append(_rg(f'<p class="rg-muted">No current average: no poll in the last {window} days. '
                           f"Latest poll {components.fmt_date(latest)}; {polls['poll_id'].nunique()} polls this cycle.</p>"))
         rows, meta = logic.standings(contest, averages, results, latest, order)
@@ -183,14 +186,19 @@ def contest_panel(contest: dict, country: dict, bundle: dict, today: dt.date, or
     if ph != "upcoming":
         series = series[series["date"] <= pd.Timestamp(as_of)]
     has_delta = rows["delta_election"].notna().any()
-    deltas = ("Hover a bar for the change since the last election and over 30 days."
-              if has_delta else "Hover a bar for the change over 30 days. No previous result is in the data for this contest.")
-    left = [Figure(charts.ranked_bars(rows, unit, compare_label), f"bars-{key}"),
-            _rg(f'<p class="rg-muted">{deltas}</p>')]
+    caption += (" Right-hand column: change since the last election. Hover a bar for the change over 30 days."
+                if has_delta else " Hover a bar for the change over 30 days. No previous result is in the data for this contest.")
+    # The trend names the leading parties in colour and keeps the rest as grey lines, and opens on the
+    # last year unless the whole cycle is asked for. Both numbers are settings.
+    view, cs = bundle.get("view", {}), config.settings()["charts"]
+    ranked = rows[rows["party_id"] != model.OTHERS].sort_values("average", ascending=False)["party_id"]
+    leaders = None if view.get("all") else list(ranked.head(cs["trend_leaders"]))
+    start = None if view.get("whole") else pd.Timestamp(as_of) - pd.Timedelta(days=cs["trend_window_days"])
+    left = [Figure(charts.ranked_bars(rows, unit, compare_label, "Since election" if has_delta else None), f"bars-{key}")]
     right = [Figure(charts.trend(points[["date", "party_id", "value", "pollster"]],
-                                 series[["date", "party_id", "average"]], shown, unit), f"trend-{key}")]
-    blocks.append(_rg(f"<p>{escape(caption)}</p>{notes}"))
+                                 series[["date", "party_id", "average"]], shown, unit, leaders, start), f"trend-{key}")]
     blocks.append(Columns([left, right], [2, 3]) if not small else Columns([left, right], [1, 1]))
+    blocks.append(_rg(f'<p class="rg-muted rg-small">{escape(caption)}</p>{notes}'))
 
     totals = logic.coalition_totals(contest, averages, as_of)
     if totals:
@@ -211,7 +219,7 @@ def contest_panel(contest: dict, country: dict, bundle: dict, today: dt.date, or
     if n_scored == 0:
         note = "Spectrum strip in order of support: none of these has a left-right score yet."
     else:
-        note = ("Parties run left to right by Chapel Hill Expert Survey score here, in the trend legend and in the "
+        note = ("Parties run left to right by Chapel Hill Expert Survey score here and in the "
                 "recent-polls columns; hover a segment for the score.")
         beside = [r.short for r in own.itertuples() if pd.isna(r.lr_score) and pd.notna(r.lr_place)]
         unplaced = [r.short for r in own.itertuples() if pd.isna(r.lr_score) and pd.isna(r.lr_place)]
@@ -228,7 +236,8 @@ def contest_panel(contest: dict, country: dict, bundle: dict, today: dt.date, or
                           "Pairings without a poll in the window are left out.</p>"))
         blocks.append(Figure(charts.matchups(pairs), f"pairs-{key}"))
 
-    blocks.append(_rg(f"<h4>Recent polls</h4>{_recent_polls_html(polls, cc, party_ids, unit)}"))
+    blocks.append(_rg("<h4>Recent polls</h4>"
+                      f'{_recent_polls_html(polls, cc, party_ids, unit)}<p class="rg-muted rg-small">Each pollster name links to its source.</p>'))
     show = polls.drop(columns=["poll_id", "retrieved_at"]).copy()
     for col in ("fieldwork_start", "fieldwork_end"):
         show[col] = show[col].dt.strftime("%Y-%m-%d")
@@ -286,12 +295,14 @@ def definitions(country: dict, contests: list[dict], bundle: dict) -> list:
 
 
 # ----------------------------------------------------------------------------- the page
-def build(code: str, today: dt.date | None = None, order: str = "support", data_dir: Path = data.DATA) -> list:
+def build(code: str, today: dt.date | None = None, order: str = "support", data_dir: Path = data.DATA,
+          all_lines: bool = False, whole_cycle: bool = False) -> list:
+    """`all_lines` draws every party's trend in colour; `whole_cycle` starts the trend at the first poll."""
     today = today or _today()
     country = config.country(code)
     contests = config.contests(code)
     bundle = {"polls": data.polls(code, data_dir), "averages": data.averages(code, data_dir),
-              "results": data.results(data_dir)}
+              "results": data.results(data_dir), "view": {"all": all_lines, "whole": whole_cycle}}
     quality = data.quality(data_dir)
     blocks: list = [_rg(f"<h2>{escape(country['name'])}</h2>")]
     blocks += status_strip(country, contests, quality, bundle["results"], today)
@@ -342,10 +353,43 @@ def build(code: str, today: dt.date | None = None, order: str = "support", data_
         names = ", ".join(f"{k['territory']} ({components.contest_when(k)})" for k, _ in unpolled)
         blocks.append(_rg(f'<p class="rg-muted">Not yet polled: {escape(names)}.</p>'))
     blocks += definitions(country, contests, bundle)
+    _slot_before_first_bars(blocks)
     return blocks
 
 
-def render(code: str, order: str = "support") -> None:
-    from app.blocks import to_streamlit
+def _slot_before_first_bars(blocks: list) -> bool:
+    """Mark where the chart controls go: directly above the first standings on the page."""
+    for i, b in enumerate(blocks):
+        if isinstance(b, Columns):
+            blocks.insert(i, Slot(ORDER_SLOT))
+            return True
+        if isinstance(b, Expander) and _slot_before_first_bars(b.blocks):
+            return True
+    return False
 
-    to_streamlit(build(code, order=order))
+
+def render(code: str) -> None:
+    """The control that orders the bars sits above them, so its value is read from session state before
+    the page is built and the control itself is drawn in its slot."""
+    import streamlit as st
+
+    from app.blocks import to_streamlit
+    key, lines_key, span_key = f"order-{code}", f"lines-{code}", f"span-{code}"
+    cs = config.settings()["charts"]
+    days = cs["trend_window_days"]
+    top, year = f"Top {cs['trend_leaders']}", "Last 12 months" if days == 365 else f"Last {days} days"
+    scored = any(p.get("lr_score") is not None for p in parties.load(code))
+    order = "lr" if scored and st.session_state.get(key) == "Left to right" else "support"
+
+    def control() -> None:
+        a, b, c = st.columns([2, 3, 3])
+        with a:
+            st.segmented_control("Order bars by", ["Support", "Left to right"], default="Support", key=key,
+                                 disabled=not scored, help=None if scored else "Left-right scores are not loaded yet.")
+        with b:
+            st.segmented_control("Trend lines in colour", [top, "All"], default=top, key=lines_key)
+        with c:
+            st.segmented_control("Trend period", [year, "Whole cycle"], default=year, key=span_key)
+
+    to_streamlit(build(code, order=order, all_lines=st.session_state.get(lines_key) == "All",
+                       whole_cycle=st.session_state.get(span_key) == "Whole cycle"), {ORDER_SLOT: control})

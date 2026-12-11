@@ -52,6 +52,10 @@ review:
   event_trigger_days: 14                # how long a one-off event (new pollster, section opened) stays in the review queue
   review_due_notice_days: 14            # a judgement joins the queue this many days before its review_by
 
+charts:
+  trend_leaders: 5                      # parties drawn in colour and named on the trend chart; the rest are grey
+  trend_window_days: 365                # the trend chart opens on this many days; the app can show the whole cycle
+
 spectrum:
   scale_min: 0
   scale_max: 10

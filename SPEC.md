@@ -204,13 +204,15 @@ records access details and what was and was not verified.
 
 ## 5. Dashboard layout
 
-The Streamlit app opens on one tab strip: Overview, the 18 countries, Method, then Appendix. Every country tab
+The Streamlit app opens on one navigation row: the title, a country picker listing the 18 countries
+(type to find one), and Overview and Method. The Appendix is linked from the foot of every page. The
+open page is the `tab` query parameter, so `?tab=France` opens France. Every country tab
 reads top-down in the same six zones.
 
 | Zone | Shows | Variants |
 | --- | --- | --- |
 | 1. Status strip | Next national contests with dates or deadlines, days to go, status badge, "data as of" stamp, date of the latest poll | A banner for exceptional states: election called, result pending, government formation |
-| 2. Headline panel | Current average per party or candidate as ranked bars, with change since the last election and over 30 days. Beside it, a trend chart: one dot per poll, one average line each. Under both, the spectrum strip: one horizontal bar ordered left to right, each segment as wide as its average | Presidential-first tabs: candidate bars plus second-round match-ups, or a "not yet polled" line. Belgium: three regional panels. Netherlands: seats |
+| 2. Headline panel | Current average per party or candidate as ranked bars, with change since the last election and over 30 days. Beside it, a trend chart: one dot per poll, one average line each; the leading parties are in colour and named at the line ends, the rest are grey lines, and the chart opens on the last year (both from `charts` in `config/settings.yaml`; the app can show all parties and the whole cycle). Under both, a caption with what the average rests on, then the spectrum strip: one horizontal bar ordered left to right, each segment as wide as its average | Presidential-first tabs: candidate bars plus second-round match-ups, or a "not yet polled" line. Belgium: three regional panels. Netherlands: seats |
 | 3. Recent polls | The last 10 polls: pollster, client, fieldwork dates, sample size, one column per party or candidate, link to the publication. A switch orders bars and columns by support or left to right | Flags for party-commissioned polls and small samples |
 | 4. Parliamentary subsection | On presidential-first tabs only: the parliamentary contest as the first foldable section, open by default, repeating zones 2 and 3 | Absent on the eleven parliamentary-headline tabs |
 | 5. Sub-national | One foldable section per contest, closed by default, sorted by election date. The closed header shows name, date, poll count and latest poll date. Open, it repeats zones 2 and 3 at smaller size | Contests without recent polls collapse into one "not yet polled" line |
