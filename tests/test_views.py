@@ -252,6 +252,9 @@ def test_overview_page_has_the_river_calendar_and_no_sides_summed():
                    "Review queue", "Monthly review list", "Show the calendar as a table", "Chapel Hill Expert Survey"):
         assert needle in html, needle
     assert 'id="calendar"' not in html                                  # the old chart is the fallback only
+    # housekeeping sits in a folded appendix after the review list
+    assert html.index("Monthly review list") < html.index("<h2>Appendix</h2>") < html.index("Data freshness")
+    assert "Data freshness and review queue" in html
     # the register on the Method page quotes the rule itself (G-013), so only the river section is checked there
     for page in (html, blocks.to_html(method.river_blocks()), overview.detail_html(overview.glance.events(TODAY)[3], 0.4)):
         assert not any(p in page.lower() for p in FORBIDDEN)

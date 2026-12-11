@@ -236,7 +236,7 @@ RIVER_CREDIT = ('<p class="rg-muted gl-small">Positions: Chapel Hill Expert Surv
 
 def lower_blocks(today: dt.date, data_dir: Path, *, river: bool) -> list:
     """Everything under the landing section: the calendar (as a chart when there is no river, and as a
-    table), data freshness, the review queue and the monthly review list."""
+    table), the monthly review list, then an appendix holding data freshness and the review queue."""
     ahead, horizon, months = glance.upcoming(today)
     countries = config.countries()
     due = [j for j in config.judgements() if j["review_by"] <= _add_months(today, 1)]
@@ -255,12 +255,18 @@ def lower_blocks(today: dt.date, data_dir: Path, *, river: bool) -> list:
     blocks.append(Expander(f"Show the calendar as a table ({len(ahead)} contests)",
                            [Html(components.calendar_html(ahead, countries))]))
     blocks.append(Html(
-        freshness_html(data_dir, today) + queue_html(data_dir)
-        + '<div class="rg"><h2>Monthly review list</h2>'
+        '<div class="rg"><h2>Monthly review list</h2>'
         f"<h3>Due for review within a month ({len(due)})</h3>" + components.judgement_list_html(due)
         + f"<h3>On watch ({len(watch)})</h3>"
         '<p class="rg-muted">On-watch entries are reviewed every month whether or not anything fired.</p>'
         + components.judgement_list_html(watch) + "</div>"))
+    # housekeeping, kept out of the reader's way
+    parts = [(name, html) for name, html in (("Data freshness", freshness_html(data_dir, today)),
+                                             ("review queue", queue_html(data_dir))) if html]
+    if parts:
+        label = " and ".join(name for name, _ in parts)
+        blocks.append(Html('<div class="rg"><h2>Appendix</h2></div>'))
+        blocks.append(Expander(label[0].upper() + label[1:], [Html("".join(html for _, html in parts))]))
     return blocks
 
 

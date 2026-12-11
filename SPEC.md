@@ -223,8 +223,9 @@ The two extra tabs carry what does not belong to one country:
   countries, with each country's line behind it), a rule for today, and beneath it the contests of
   the next 18 months, each placed at its country's current position. Issue tiles switch the scale
   between overall left-right, economy, social values, immigration and EU integration. Choosing a
-  contest shows its latest polling beside the chart. Below: the calendar as a table, a freshness grid
-  (latest poll, polls in 90 days, parser status per country), and judgement entries due for review.
+  contest shows its latest polling beside the chart. Below: the calendar as a table and judgement entries due for review,
+  then a folded appendix holding the freshness grid (latest poll, polls in 90 days, parser status
+  per country) and the review queue.
   The river positions parties and never sums them into sides. Its method is on the Method tab; its
   lines are refitted weekly by `.github/workflows/river.yml`.
 - **Method.** The averaging and inclusion rules, the full judgement register and its change log.
