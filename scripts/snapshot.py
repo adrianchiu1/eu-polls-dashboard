@@ -6,7 +6,8 @@ Usage:  python scripts/snapshot.py method                 # the register and cal
         python scripts/snapshot.py --out snapshots/phase0.html method
 
 Each page is built by the same view code the Streamlit app runs, so the file is a picture of the
-app. Nothing is fetched: charts carry their data and the Plotly library is inlined.
+app. Charts carry their data and the Plotly library is inlined; the only thing fetched is MathJax,
+and only on a page with equations (the Method page).
 """
 from __future__ import annotations
 
@@ -23,7 +24,7 @@ sys.path.insert(0, str(ROOT))
 from plotly.offline import get_plotlyjs  # noqa: E402
 
 from app import components, data  # noqa: E402
-from app.blocks import Html, has_figure, to_html  # noqa: E402
+from app.blocks import has_figure, has_math, to_html  # noqa: E402
 from app.views import country, method, overview  # noqa: E402
 from pipeline import config  # noqa: E402
 
@@ -33,8 +34,10 @@ body { background: var(--rg-bg); color: var(--rg-fg); font-family: var(--rg-sans
   padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
 .snap > header h1 { font-size: 1.6rem; margin: 0; text-wrap: balance; }
 .snap > header p { margin: 0.3rem 0 0; color: var(--rg-muted); font-size: 0.85rem; }
+.snap .gl-layout { width: min(86rem, 100vw - 32px); margin-left: calc((100% - min(86rem, 100vw - 32px)) / 2); }
 .snap > section { margin-top: 1.5rem; padding-top: 0.5rem; border-top: 2px solid var(--rg-line); }
 """
+MATHJAX = "https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.min.js"
 
 
 def commit() -> str:
@@ -51,7 +54,7 @@ def page_blocks(name: str, today: dt.date, data_dir: Path) -> list:
     if name == "overview":
         return overview.build(today, data_dir)
     if name == "method":
-        return [Html(method.page_html(data_dir))]
+        return method.build(data_dir)
     codes = {c["code"] for c in config.countries()}
     if name.upper() in codes:
         return country.build(name.upper(), today, data_dir=data_dir)
@@ -68,6 +71,8 @@ def build(pages: list[str], title: str, today: dt.date | None = None, data_dir: 
     # Plotly's source holds one literal U+FFFD inside a regular expression; the escape is equivalent
     # and keeps the file free of a character that publishing tools read as text damage.
     script = "<script>" + get_plotlyjs().replace("\ufffd", "\\uFFFD") + "</script>\n" if charts else ""
+    if any(has_math(b) for b in built):                   # the one thing a snapshot fetches: the equation renderer
+        script += f'<script async src="{MATHJAX}"></script>\n'
     as_of = data.quality(data_dir).get("data_as_of")
     stamp = f"data as of {as_of[:16].replace('T', ' ')} UTC" if as_of else "configuration only, no polling data"
     # Charts are drawn for a light surface, as in the app, so a page with charts stays light.

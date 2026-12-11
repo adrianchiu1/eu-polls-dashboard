@@ -8,3 +8,10 @@ venv/
 .DS_Store
 # rendered review snapshots are artefacts of a run, not source
 snapshots/
+
+# river: compiled Stan program
+pipeline/river/party_track
+pipeline/river/*.hpp
+
+# river: extract of the Chapel Hill trend file, fetched at run time (not redistributed here)
+config/ches_trend.csv

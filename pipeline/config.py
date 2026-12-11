@@ -116,3 +116,8 @@ def panels(contest_id: str) -> list[str]:
             if key.strip() == "panels":
                 return [v.strip() for v in value.split("|") if v.strip()]
     return []
+
+
+def river() -> dict:
+    """The river of opinion's views (label and the two ends of each scale) and population weights."""
+    return _load("river.yaml")

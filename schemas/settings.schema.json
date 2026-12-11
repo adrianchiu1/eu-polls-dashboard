@@ -4,7 +4,7 @@
   "type": "object",
   "required": [
     "schema_version", "average", "thin_polling", "parties", "contests", "validation", "staleness",
-    "review", "spectrum"
+    "review", "spectrum", "river"
   ],
   "additionalProperties": false,
   "$defs": {
@@ -122,6 +122,50 @@
         "scale_max": { "type": "number" },
         "preferred_source": { "enum": ["ches"] },
         "bloc_totals": { "const": false }
+      }
+    },
+    "river": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "min_readings", "min_polls_per_house", "sample_default", "sample_min", "sample_max",
+        "small_share_pct", "thin_readings_per_week", "chains", "warmup", "sampling", "adapt_delta",
+        "max_treedepth", "retry_rhat", "retry_divergences", "retry_warmup_multiple", "retry_adapt_delta",
+        "draws_kept", "seed", "workers", "interval_low_pct", "interval_high_pct", "score_lead_years",
+        "coverage_min_pct", "hole_fraction", "hole_window_weeks", "wave_coverage_min_pct",
+        "fail_build_if_weeks_below_previous_pct", "min_countries", "max_gap_years", "thin_below_polls"
+      ],
+      "properties": {
+        "min_readings": { "$ref": "#/$defs/posint" },
+        "min_polls_per_house": { "$ref": "#/$defs/posint" },
+        "sample_default": { "$ref": "#/$defs/posint" },
+        "sample_min": { "$ref": "#/$defs/posint" },
+        "sample_max": { "$ref": "#/$defs/posint" },
+        "small_share_pct": { "$ref": "#/$defs/posnum" },
+        "thin_readings_per_week": { "$ref": "#/$defs/posnum" },
+        "chains": { "$ref": "#/$defs/posint" },
+        "warmup": { "$ref": "#/$defs/posint" },
+        "sampling": { "$ref": "#/$defs/posint" },
+        "adapt_delta": { "type": "number", "exclusiveMinimum": 0, "exclusiveMaximum": 1 },
+        "max_treedepth": { "$ref": "#/$defs/posint" },
+        "retry_rhat": { "$ref": "#/$defs/posnum" },
+        "retry_divergences": { "type": "integer", "minimum": 0 },
+        "retry_warmup_multiple": { "$ref": "#/$defs/posint" },
+        "retry_adapt_delta": { "type": "number", "exclusiveMinimum": 0, "exclusiveMaximum": 1 },
+        "draws_kept": { "$ref": "#/$defs/posint" },
+        "seed": { "$ref": "#/$defs/posint" },
+        "workers": { "$ref": "#/$defs/posint" },
+        "interval_low_pct": { "type": "number", "minimum": 0, "maximum": 100 },
+        "interval_high_pct": { "type": "number", "minimum": 0, "maximum": 100 },
+        "score_lead_years": { "type": "number", "minimum": 0 },
+        "coverage_min_pct": { "type": "number", "minimum": 0, "maximum": 100 },
+        "hole_fraction": { "type": "number", "minimum": 0, "maximum": 1 },
+        "hole_window_weeks": { "$ref": "#/$defs/posint" },
+        "wave_coverage_min_pct": { "type": "number", "minimum": 0, "maximum": 100 },
+        "fail_build_if_weeks_below_previous_pct": { "type": "number", "minimum": 0, "maximum": 100 },
+        "min_countries": { "$ref": "#/$defs/posint" },
+        "max_gap_years": { "$ref": "#/$defs/posnum" },
+        "thin_below_polls": { "$ref": "#/$defs/posint" }
       }
     }
   }

@@ -58,12 +58,14 @@ def main() -> int:
     contests = load("contests.yaml")
     judgements = load("judgements.yaml")
     sources = load("sources.yaml")
+    river = load("river.yaml")
 
     check_schema(settings, "settings.schema.json", "settings.yaml", problems)
     check_schema(countries, "countries.schema.json", "countries.yaml", problems)
     check_schema(contests, "contests.schema.json", "contests.yaml", problems)
     check_schema(judgements, "judgements.schema.json", "judgements.yaml", problems)
     check_schema(sources, "sources.schema.json", "sources.yaml", problems)
+    check_schema(river, "river.schema.json", "river.yaml", problems)
 
     # ---- countries
     clist = countries.get("countries", [])
@@ -159,6 +161,45 @@ def main() -> int:
             if q is None or q.get("lr_score") is None:
                 problems.append(f"{where}: its placement does not lead to a party with a score")
 
+    # ---- river of opinion
+    contest_country = {k.get("contest_id"): k.get("country") for k in klist}
+    ches = river.get("ches", {})
+    scored = river.get("score_names", {})
+    for key in ("population_millions", "score_names", "live", "seats", "history"):
+        for cc in river.get(key, {}):
+            if cc not in code_set:
+                problems.append(f"river.yaml: {key}: unknown country {cc}")
+    for key, d in river.get("dimensions", {}).items():
+        if d.get("column") not in ches.get("columns", []):
+            problems.append(f"river.yaml: dimensions/{key}: column {d.get('column')} is not in ches/columns")
+    for cc in scored:
+        if cc not in ches.get("countries", {}):
+            problems.append(f"river.yaml: score_names/{cc}: no survey country code in ches/countries")
+    for cc, live in river.get("live", {}).items():
+        if contest_country.get(live.get("contest")) != cc:
+            problems.append(f"river.yaml: live/{cc}: {live.get('contest')} is not a contest of {cc}")
+        for track in sorted(set((live.get("parties") or live.get("nominating") or {}).values()) - set(scored.get(cc, {}))):
+            problems.append(f"river.yaml: live/{cc}: track {track} has no entry in score_names")
+        if not river.get("history", {}).get(cc, {}).get("cycles"):
+            problems.append(f"river.yaml: live/{cc}: no past cycle in history")
+    river_cycles = 0
+    for cc, h in river.get("history", {}).items():
+        cycles = h.get("cycles", [])
+        river_cycles += len(cycles)
+        for name in ("key", "revision"):
+            for d in duplicates(c.get(name) for c in cycles):
+                problems.append(f"river.yaml: history/{cc}: duplicate cycle {name} {d}")
+        for c in cycles:
+            if str(c.get("previous")) >= str(c.get("election")):
+                problems.append(f"river.yaml: history/{cc}/{c.get('key')}: previous is not before election")
+        for track in sorted(set(h.get("labels", {}).values()) - set(scored.get(cc, {}))):
+            problems.append(f"river.yaml: history/{cc}: label target {track} has no entry in score_names")
+        if cycles and cc not in river.get("live", {}):
+            problems.append(f"river.yaml: history/{cc}: past cycles but no live contest")
+    low, high = settings.get("river", {}).get("interval_low_pct", 0), settings.get("river", {}).get("interval_high_pct", 100)
+    if not low < 50 < high:
+        problems.append("settings.yaml: river: interval_low_pct and interval_high_pct must lie either side of 50")
+
     # ---- report
     statuses = Counter(j.get("status") for j in jlist)
     unverified_sources = sum(1 for s in sources.get("sources", []) if not s.get("verified"))
@@ -168,6 +209,7 @@ def main() -> int:
     print(f"judgements: {len(jlist)}  ({statuses.get('on_watch', 0)} on watch)")
     print(f"sources:    {len(sources.get('sources', []))}  ({unverified_sources} with verified: false)")
     print(f"party files: {len(party_files)}")
+    print(f"river:      {len(river.get('live', {}))} countries, {river_cycles} past cycles")
 
     if problems:
         print(f"\n{len(problems)} problem(s):")

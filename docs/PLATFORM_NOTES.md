@@ -34,6 +34,8 @@ Sources: [Manage your app](https://docs.streamlit.io/deploy/streamlit-community-
   defaults to Python 3.12 and supports only releases still receiving security updates. The Python
   version is chosen in the deploy dialog, not in a file: choose 3.12. CI runs on 3.12 as well.
   `requirements.txt` pins the app's packages; `requirements-dev.txt` adds the pipeline and test ones.
+  `requirements-river.txt` adds Stan for the weekly river fit; it is installed only in `river.yml`, never
+  on Community Cloud.
 - **Custom HTML.** `st.html` sanitises its input. A stylesheet passed as a `.css` path is applied to
   the app, but a stylesheet containing an angle bracket anywhere, a comment included, is dropped
   whole and silently. A test guards this.

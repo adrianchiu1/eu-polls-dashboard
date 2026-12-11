@@ -202,3 +202,190 @@ def election_calendar(marks: pd.DataFrame, start, end) -> go.Figure:
                       hoverlabel=dict(align="left", bgcolor=SURFACE, bordercolor=GRID,
                                       font=dict(family=FONT, size=13, color=INK)))
     return fig
+
+
+# The Overview timeline is drawn in ink and greys: the band, the lines and the marks are one series
+# each, and the single accent marks what the reader chose. Positions are read from the scale, so no
+# colour stands for a side of it.
+RIVER = "#8a97ab"
+QUIET = "#b9c1cd"
+ACCENT = "#2a78d6"
+TINT = "#eef4fc"
+TIMELINE = {"river_px": 400, "gap_px": 32, "row_px": 20, "top_px": 76, "bottom_px": 28, "left_px": 50, "right_px": 16}
+TIMELINE_START = 1999
+
+
+def _lean(v: float) -> str:
+    return ("+" if v > 0 else "−" if v < 0 else "") + f"{abs(v):.1f}"
+
+
+def _short_day(day, year: bool = True) -> str:
+    return f"{day.day} {day:%b}" + (f" ’{day:%y}" if year else "")
+
+
+def europe_timeline(river: pd.DataFrame, lines: dict[str, list[tuple]], rows: list[dict], today, scale: dict,
+                    highlight: str | None = None, selected: str | None = None, plot_px: int = 640) -> go.Figure:
+    """One timeline running down the page: the river of opinion from 1999 to today, a Today rule, then
+    the election calendar on the same horizontal scale (-5 to +5).
+
+    river: t (decimal year) and q10, q25, q50, q75, q90. lines: country name -> [(t, value, ...)], drawn
+    faint behind the band; `highlight` names the one drawn in the accent.
+    rows: calendar rows in date order, each with key, date, firm (False draws a hollow mark), national
+    (a larger mark), label, note, days (from today), count (contests sharing the row) and x (the
+    country's position today, or None for "no position").
+    scale: caption, low, high (the names of the two ends). `selected` is the key of the chosen row.
+    Marks and the row strip behind them carry the row key as customdata, so a click names its row.
+    `plot_px` is the plot width the labels are laid out for; the figure itself stretches.
+    """
+    g = TIMELINE
+    rh, row_h = g["river_px"], g["row_px"]
+    now = pd.Timestamp(today)
+    t_now = now.year + (now.day_of_year - 1) / (365 + now.is_leap_year)
+    cal_top = rh + g["gap_px"]
+    bottom = cal_top + len(rows) * row_h
+    height = g["top_px"] + bottom + g["bottom_px"]
+
+    def y(t):
+        return (t - TIMELINE_START) / (t_now - TIMELINE_START) * rh
+
+    def above(px):                                           # paper y of a point `px` above the plot
+        return 1 + px / bottom
+
+    fig = go.Figure()
+    if not river.empty:
+        ys = [y(t) for t in river["t"]]
+        for lo, hi, opacity in (("q10", "q90", 0.18), ("q25", "q75", 0.32)):
+            fig.add_trace(go.Scatter(
+                x=list(river[lo]) + list(river[hi])[::-1], y=ys + ys[::-1], mode="lines", fill="toself",
+                line=dict(width=0), fillcolor=f"rgba(138,151,171,{opacity})", hoverinfo="skip", name=f"band {lo}-{hi}"))
+    xs, yy = [], []
+    for name, pts in lines.items():
+        if name == highlight or len(pts) < 2:
+            continue
+        xs += [p[1] for p in pts] + [None]
+        yy += [y(p[0]) for p in pts] + [None]
+    fig.add_trace(go.Scatter(x=xs, y=yy, mode="lines", line=dict(color=QUIET, width=1), opacity=0.45,
+                             hoverinfo="skip", name="countries"))
+    if not river.empty:
+        fig.add_trace(go.Scatter(
+            x=river["q50"], y=ys, mode="lines", line=dict(color=INK, width=2), name="median",
+            customdata=[[f"{int(t)}", _lean(v)] for t, v in zip(river["t"], river["q50"])],
+            hovertemplate="Europe’s median, %{customdata[0]}: %{customdata[1]}<extra></extra>"))
+    if highlight and len(lines.get(highlight, [])) > 1:
+        pts = lines[highlight]
+        fig.add_trace(go.Scatter(
+            x=[p[1] for p in pts], y=[y(p[0]) for p in pts], mode="lines", line=dict(color=ACCENT, width=2.2),
+            name="selected country", customdata=[[f"{int(p[0])}", _lean(p[1])] for p in pts],
+            hovertemplate=f"{highlight}, %{{customdata[0]}}: %{{customdata[1]}}<extra></extra>"))
+
+    def text(x, yv, label, *, xref="x", yref="y", anchor="left", shift=0, bold=False, ink=False, size=12, halo=False):
+        fig.add_annotation(
+            x=x, y=yv, xref=xref, yref=yref, text=f"<b>{label}</b>" if bold else label, showarrow=False,
+            xanchor=anchor, yanchor="middle", xshift=shift, font=dict(color=INK if ink or bold else MUTED, size=size),
+            bgcolor=SURFACE if halo else None, borderpad=1)
+
+    # The scale's header: a two-headed arrow naming both ends, the numbers beneath, then the key.
+    arrow = above(56)
+    fig.add_shape(type="line", xref="x", yref="paper", x0=-4.9, x1=4.9, y0=arrow, y1=arrow, line=dict(color=INK, width=1.5))
+    for tip, tail in ((-5, 28), (5, -28)):
+        fig.add_annotation(x=tip, y=arrow, xref="x", yref="paper", ax=tail, ay=0, text="", showarrow=True,
+                           arrowhead=2, arrowsize=1.3, arrowwidth=1.5, arrowcolor=INK)
+    text(-5, arrow, f" {scale['low'].upper()} ", yref="paper", shift=20, bold=True, halo=True, size=12.5)
+    text(5, arrow, f" {scale['high'].upper()} ", yref="paper", anchor="right", shift=-20, bold=True, halo=True, size=12.5)
+    text(0, arrow, f" {scale['caption']} ", yref="paper", anchor="center", bold=True, halo=True)
+    for v in range(-5, 6):
+        text(v, above(34), "0 · centre" if v == 0 else f"{'+' if v > 0 else '−'}{abs(v)}", yref="paper", anchor="center")
+    key = (f'<span style="color:{RIVER}">■</span> <b>Europe</b>  <span style="color:{MUTED}">middle half, '
+           "middle four fifths, median</span>")
+    if highlight and len(lines.get(highlight, [])) > 1:
+        key += f'   <span style="color:{ACCENT}">●</span> <b>{highlight}</b>'
+    fig.add_annotation(x=0, y=above(12), xref="paper", yref="paper", text=key, showarrow=False, xanchor="left",
+                       yanchor="middle", font=dict(color=INK, size=12))
+
+    # Today: the rule, the next election, and the median carried on as a fading dashed line.
+    left_edge = -g["left_px"] / plot_px + 0.01
+    fig.add_shape(type="line", xref="paper", yref="y", x0=left_edge, x1=1, y0=rh, y1=rh, line=dict(color=INK, width=1.5),
+                  name="today")
+    text(0, rh + 17, f"Today, {now.day} {now:%b %Y}", xref="paper", shift=-g["left_px"] + 6, bold=True, halo=True)
+    if rows:
+        first = rows[0]
+        text(0, rh + 17, f"Next: {first['label']}, {_short_day(first['date'], year=False)}, in {first['days']} days ↓",
+             xref="paper", shift=84, halo=True)
+    if not river.empty:
+        med, reach = float(river["q50"].iloc[-1]), min(bottom - rh, 300)
+        for k in range(int(reach // 10)):
+            fig.add_shape(type="line", xref="x", yref="y", x0=med, x1=med, y0=rh + 10 * k, y1=rh + 10 * k + 6,
+                          line=dict(color=INK, width=2), opacity=round(0.9 * (1 - 10 * k / reach), 3), layer="below")
+
+    # The calendar. Names take whichever side of the scale the marks leave free; the note takes the other.
+    width = g["left_px"] + plot_px + g["right_px"]
+
+    def px(v):                                               # horizontal pixel of a scale value
+        return g["left_px"] + (v + 5) / 10 * plot_px
+
+    placed = [px(r["x"]) for r in rows if r.get("x") is not None] or [px(0)]
+    lo, hi = min(placed), max(placed)
+    names_left = lo - 96 >= width - 8 - hi - 104
+    start = 8 if names_left else hi + 16
+    cap = max(14, min(36, int(((lo - 14 if names_left else width - 8) - (start + 88)) / 6.5)))
+    mx, my, msym, msize, mfill, mline, mdata = [], [], [], [], [], [], []
+    hx, hy, hdata = [], [], []
+    for i, r in enumerate(rows):
+        cy = cal_top + i * row_h + row_h / 2
+        on = r["key"] == selected
+        if on:
+            fig.add_shape(type="rect", xref="paper", yref="y", x0=left_edge, x1=1, y0=cy - row_h / 2, y1=cy + row_h / 2,
+                          fillcolor=TINT, line=dict(width=0), layer="below")
+        when = ("" if r["firm"] else "by ") + _short_day(r["date"])
+        room = cap if not r["national"] else int(cap * 0.9)   # bold runs wider
+        label = r["label"] if len(r["label"]) <= room else r["label"][:room - 1] + "…"
+        note, v = r["note"], r.get("x")
+        hover = f"<b>{r['label']}</b><br>{when} · {note}<br>Click for its polling"
+        text(0, cy, when, xref="paper", shift=start - g["left_px"])
+        text(0, cy, f"<b>{label}</b>" if r["national"] else label, xref="paper", shift=start + 88 - g["left_px"], ink=True,
+             size=12.5)
+        if v is None:
+            if names_left:
+                text(0, cy, f"no position · {note}", shift=12, halo=True)
+            else:
+                text(0, cy, f"no position · {note}", xref="paper", anchor="right", shift=start - 16 - g["left_px"], halo=True)
+        else:
+            x0 = (min(px(-0.9), lo - 8) if names_left else start - 8)
+            fig.add_shape(type="line", xref="x", yref="y", x0=(x0 - g["left_px"]) / plot_px * 10 - 5, x1=v, y0=cy, y1=cy,
+                          line=dict(color=GRID, width=1), layer="below")
+            if not names_left and r.get("count", 1) > 1 and px(v) - 12 - len(note) * 6.6 < 4:
+                note = f"{note.split(', ')[0]} of {r['count']}"
+            brief = f"{note.split(', ')[0]} of {r['count']}" if r.get("count", 1) > 1 and ", " in note else note
+            fits = [n for n in (note, brief) if names_left and px(v) + 12 + len(n) * 6.6 < width - 4]
+            if fits:
+                text(v, cy, fits[0], shift=12, halo=True)
+            else:
+                text(v, cy, note, anchor="right", shift=-12, halo=True)
+            colour = ACCENT if on else INK
+            mx.append(v), my.append(cy), msym.append("circle"), msize.append(12 if r["national"] else 9)
+            mfill.append(colour if r["firm"] else SURFACE), mline.append(colour), mdata.append([r["key"], hover])
+        for step in range(21):                               # the strip that makes the whole row a target
+            hx.append(-5 + step / 2), hy.append(cy), hdata.append([r["key"], hover])
+    still = dict(marker=dict(opacity=1))
+    fig.add_trace(go.Scatter(
+        x=hx, y=hy, mode="markers", marker=dict(size=row_h - 2, color=SURFACE, opacity=0), name="calendar rows",
+        selected=dict(marker=dict(opacity=0)), unselected=dict(marker=dict(opacity=0)),
+        customdata=hdata, hovertemplate="%{customdata[1]}<extra></extra>"))
+    fig.add_trace(go.Scatter(
+        x=mx, y=my, mode="markers", name="elections", cliponaxis=False, selected=still, unselected=still,
+        marker=dict(symbol=msym, size=msize, color=mfill, opacity=1, line=dict(color=mline, width=1.8)),
+        customdata=mdata, hovertemplate="%{customdata[1]}<extra></extra>"))
+
+    years = [yr for yr in range(2000, int(t_now) + 1, 5)]
+    fig.update_xaxes(range=[-5, 5], tickvals=list(range(-5, 6)),
+                     ticktext=["0" if v == 0 else f"{'+' if v > 0 else '−'}{abs(v)}" for v in range(-5, 6)],
+                     showgrid=True, gridcolor=GRID, zeroline=True, zerolinecolor=GRID, zerolinewidth=1.5,
+                     tickfont=dict(color=MUTED, size=12), fixedrange=True, showline=False)
+    fig.update_yaxes(range=[bottom, 0], tickvals=[y(yr) for yr in years], ticktext=[str(yr) for yr in years],
+                     showgrid=True, gridcolor=GRID, griddash="dot", zeroline=False, tickfont=dict(color=MUTED, size=12),
+                     fixedrange=True, showline=False, ticksuffix=" ")
+    _base(fig, height, hovermode="closest", dragmode=False)
+    fig.update_layout(margin=dict(l=g["left_px"], r=g["right_px"], t=g["top_px"], b=g["bottom_px"]),
+                      hoverdistance=row_h, hoverlabel=dict(align="left", bgcolor=SURFACE, bordercolor=GRID,
+                                                           font=dict(family=FONT, size=13, color=INK)))
+    return fig

@@ -1,0 +1,162 @@
+name: river
+
+# Weekly refit of the river of opinion: one Stan fit per country, then one commit prefixed "data:".
+# A country whose fit fails or looks wrong keeps its last published rows and is marked stale in
+# data/river_meta.json; the run then ends red, after committing the countries that did succeed.
+# On a pull request only one small country is fitted and nothing is committed.
+on:
+  schedule:
+    - cron: "43 2 * * 0"
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - "pipeline/river/**"
+      - "config/river.yaml"
+      - ".github/workflows/river.yml"
+      - "requirements-river.txt"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: river-${{ github.event_name == 'pull_request' && github.ref || 'main' }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+env:
+  CMDSTAN_VERSION: "2.36.0"
+
+jobs:
+  fit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        # the countries with a river line (pipeline.river.conf.countries(); a test keeps the two in step)
+        country: ${{ fromJSON(github.event_name == 'pull_request' && '["DK"]' || '["AT","DE","DK","ES","FI","FR","GR","HU","IE","IT","NL","PL","PT","SE","UK"]') }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: |
+            requirements-river.txt
+            requirements-dev.txt
+            requirements.txt
+      - run: pip install -r requirements-river.txt
+      - name: Cache CmdStan
+        uses: actions/cache@v4
+        with:
+          path: ~/.cmdstan
+          key: cmdstan-${{ env.CMDSTAN_VERSION }}-${{ runner.os }}-${{ runner.arch }}
+      - name: Install CmdStan
+        run: python -c "import cmdstanpy, sys; sys.exit(0 if cmdstanpy.install_cmdstan(version='${{ env.CMDSTAN_VERSION }}', cores=4) else 1)"
+      - name: Cache the survey file
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/ches
+          key: ches-${{ hashFiles('config/river.yaml') }}
+      - name: Fetch the survey extract
+        run: python tools/fetch_ches_trend.py --cache ~/.cache/ches
+      - name: Fit ${{ matrix.country }}
+        run: python -m pipeline.river.fit --country ${{ matrix.country }} --out fits
+      - uses: actions/upload-artifact@v4
+        with:
+          name: fit-${{ matrix.country }}
+          path: fits/${{ matrix.country }}.json
+          if-no-files-found: error
+          retention-days: 14
+
+  build:
+    needs: fit
+    if: ${{ !cancelled() }}          # also after a failed fit: that country is kept back, the others go out
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    outputs:
+      written: ${{ steps.pack.outcome == 'success' }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements-dev.txt
+      - run: pip install -r requirements-dev.txt
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: fit-*
+          path: fits
+          merge-multiple: true
+      - name: Cache the survey file
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/ches
+          key: ches-${{ hashFiles('config/river.yaml') }}
+      - name: Fetch the survey extract
+        run: python tools/fetch_ches_trend.py --cache ~/.cache/ches
+      - name: Build (dry run, the fitted country only)
+        if: github.event_name == 'pull_request'
+        run: |
+          mkdir -p fits
+          python -m pipeline.river.build fits --countries DK --dry-run
+      - name: Build
+        id: build
+        if: github.event_name != 'pull_request'
+        continue-on-error: true
+        run: |
+          mkdir -p fits
+          python -m pipeline.river.build fits
+      - name: Validate configuration
+        run: python tools/validate_config.py
+      - name: Hand the data files to the commit job
+        id: pack
+        if: github.event_name != 'pull_request'
+        uses: actions/upload-artifact@v4
+        with:
+          name: river-data
+          path: |
+            data/river_weekly.csv
+            data/river_waves.csv
+            data/river_meta.json
+          if-no-files-found: error
+          retention-days: 14
+      - name: Fail if any country was kept back
+        if: steps.build.outcome == 'failure'
+        run: |
+          echo "At least one country was kept back. See data/river_meta.json for the stale countries."
+          exit 1
+
+  commit:
+    needs: build
+    # after a red build too: the countries that did succeed are published, as in the daily fetch
+    if: ${{ !cancelled() && github.event_name != 'pull_request' && needs.build.outputs.written == 'true' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: river-data
+          path: data
+      - name: Commit changed data files
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/river_weekly.csv data/river_waves.csv data/river_meta.json
+          if git diff --cached --quiet; then
+            echo "No data change."
+            exit 0
+          fi
+          git commit -m "data: river weekly estimates $(date -u +%Y-%m-%d)"
+          # the daily fetch also pushes to this branch: take its commits first, and try again if it wins the race
+          for attempt in 1 2 3 4; do
+            if git pull --rebase origin "${{ github.ref_name }}" && git push origin "HEAD:${{ github.ref_name }}"; then
+              exit 0
+            fi
+            sleep $((attempt * 15))
+          done
+          echo "Could not push after 4 attempts."
+          exit 1

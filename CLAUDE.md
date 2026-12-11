@@ -28,6 +28,10 @@ Sub-national sections cover the German Länder (DAWUM) and, from Wikipedia, Nort
 Norwegian counties, Sicily and Åland have no article yet and read "not yet polled".
 The daily run also scans for review triggers (`pipeline/triggers.py`) and writes
 `data/review_queue.json`; Overview shows the queue and the monthly review list.
+The Overview is the landing page: the river of opinion (`pipeline/river/`, refitted weekly by
+`river.yml` with Stan, outputs in `data/river_weekly.csv` and `data/river_waves.csv`) running into the
+election calendar, with the chosen contest's polling beside it. Belgium, Czechia and Norway have no
+weekly line.
 Not built yet: seat figures, a second source for any contest (so no source-disagreement trigger), and
 a source for any presidential contest other than France's.
 
@@ -39,7 +43,7 @@ a source for any presidential contest other than France's.
 - **Presidential-first.** In FR, AT, PT, IE, FI, CZ and PL the presidential contest headlines the tab.
   The parliamentary contest is the first foldable subsection, open by default. With fewer than three
   presidential polls the headline shows the next date and "not yet polled".
-- **Open data only.** Wikipedia (CC BY-SA 4.0), DAWUM (ODbL), SwedishPolls. Do not add Europe Elects,
+- **Open data only.** Wikipedia (CC BY-SA 4.0), DAWUM (ODbL), SwedishPolls; Chapel Hill scores by citation. Do not add Europe Elects,
   PolitPro or scraped aggregator data. Keep `NOTICE-DATA.md` and the app's attribution lines current.
 - **Fail closed.** Never commit an empty or partially parsed dataset. On a failed pull, keep the last
   good file and mark the contest stale in `data/quality.json`.

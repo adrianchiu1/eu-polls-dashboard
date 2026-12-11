@@ -69,3 +69,32 @@ def review_queue(data_dir: Path = DATA) -> list[dict]:
 def quality(data_dir: Path = DATA) -> dict:
     path = data_dir / "quality.json"
     return _quality(str(path), _mtime(path))
+
+
+@lru_cache(maxsize=4)
+def _plain_csv(path: str, mtime: float) -> pd.DataFrame:
+    p = Path(path)
+    return pd.read_csv(p) if p.exists() else pd.DataFrame()
+
+
+def river_weekly(data_dir: Path = DATA) -> pd.DataFrame:
+    """Each country's weekly position on every view of the river; empty when the file is missing."""
+    path = data_dir / "river_weekly.csv"
+    return _plain_csv(str(path), _mtime(path))
+
+
+def river_waves(data_dir: Path = DATA) -> pd.DataFrame:
+    """Each country's position at each survey wave; empty when the file is missing."""
+    path = data_dir / "river_waves.csv"
+    return _plain_csv(str(path), _mtime(path))
+
+
+def averages_uncached(country: str, data_dir: Path = DATA) -> pd.DataFrame:
+    """One country's averages read straight from disk, leaving the open country's cached files alone.
+    For callers that keep their own cache over several countries (the Overview's standings table)."""
+    return _csv.__wrapped__(str(data_dir / f"averages_{country}.csv"), 0.0, "averages")
+
+
+def mtimes(data_dir: Path, names: list[str]) -> tuple:
+    """Modification times of the named files in data/, as a cache key."""
+    return tuple(_mtime(data_dir / n) for n in names)
