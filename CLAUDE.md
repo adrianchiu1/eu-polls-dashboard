@@ -29,6 +29,8 @@ Norwegian counties, Sicily and Åland have no article yet and read "not yet poll
 The daily run also scans for review triggers (`pipeline/triggers.py`) and writes
 `data/review_queue.json`; the Appendix tab (last in the strip) shows the queue, data freshness and the
 monthly review list.
+Navigation is a country picker plus Overview and Method, bound to the `tab` query parameter; the
+Appendix is linked from the page foot. Country trends colour the leading parties (`charts` settings).
 The Overview is the landing page: the river of opinion (`pipeline/river/`, refitted weekly by
 `river.yml` with Stan, outputs in `data/river_weekly.csv` and `data/river_waves.csv`) running into the
 election calendar, with the chosen contest's polling beside it. Belgium, Czechia and Norway have no

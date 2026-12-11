@@ -186,14 +186,19 @@ def contest_panel(contest: dict, country: dict, bundle: dict, today: dt.date, or
     if ph != "upcoming":
         series = series[series["date"] <= pd.Timestamp(as_of)]
     has_delta = rows["delta_election"].notna().any()
-    deltas = ("Hover a bar for the change since the last election and over 30 days."
-              if has_delta else "Hover a bar for the change over 30 days. No previous result is in the data for this contest.")
-    left = [Figure(charts.ranked_bars(rows, unit, compare_label), f"bars-{key}"),
-            _rg(f'<p class="rg-muted">{deltas}</p>')]
+    caption += (" Right-hand column: change since the last election. Hover a bar for the change over 30 days."
+                if has_delta else " Hover a bar for the change over 30 days. No previous result is in the data for this contest.")
+    # The trend names the leading parties in colour and keeps the rest as grey lines, and opens on the
+    # last year unless the whole cycle is asked for. Both numbers are settings.
+    view, cs = bundle.get("view", {}), config.settings()["charts"]
+    ranked = rows[rows["party_id"] != model.OTHERS].sort_values("average", ascending=False)["party_id"]
+    leaders = None if view.get("all") else list(ranked.head(cs["trend_leaders"]))
+    start = None if view.get("whole") else pd.Timestamp(as_of) - pd.Timedelta(days=cs["trend_window_days"])
+    left = [Figure(charts.ranked_bars(rows, unit, compare_label, "Since election" if has_delta else None), f"bars-{key}")]
     right = [Figure(charts.trend(points[["date", "party_id", "value", "pollster"]],
-                                 series[["date", "party_id", "average"]], shown, unit), f"trend-{key}")]
-    blocks.append(_rg(f"<p>{escape(caption)}</p>{notes}"))
+                                 series[["date", "party_id", "average"]], shown, unit, leaders, start), f"trend-{key}")]
     blocks.append(Columns([left, right], [2, 3]) if not small else Columns([left, right], [1, 1]))
+    blocks.append(_rg(f'<p class="rg-muted rg-small">{escape(caption)}</p>{notes}'))
 
     totals = logic.coalition_totals(contest, averages, as_of)
     if totals:
@@ -214,7 +219,7 @@ def contest_panel(contest: dict, country: dict, bundle: dict, today: dt.date, or
     if n_scored == 0:
         note = "Spectrum strip in order of support: none of these has a left-right score yet."
     else:
-        note = ("Parties run left to right by Chapel Hill Expert Survey score here, in the trend legend and in the "
+        note = ("Parties run left to right by Chapel Hill Expert Survey score here and in the "
                 "recent-polls columns; hover a segment for the score.")
         beside = [r.short for r in own.itertuples() if pd.isna(r.lr_score) and pd.notna(r.lr_place)]
         unplaced = [r.short for r in own.itertuples() if pd.isna(r.lr_score) and pd.isna(r.lr_place)]
@@ -290,12 +295,14 @@ def definitions(country: dict, contests: list[dict], bundle: dict) -> list:
 
 
 # ----------------------------------------------------------------------------- the page
-def build(code: str, today: dt.date | None = None, order: str = "support", data_dir: Path = data.DATA) -> list:
+def build(code: str, today: dt.date | None = None, order: str = "support", data_dir: Path = data.DATA,
+          all_lines: bool = False, whole_cycle: bool = False) -> list:
+    """`all_lines` draws every party's trend in colour; `whole_cycle` starts the trend at the first poll."""
     today = today or _today()
     country = config.country(code)
     contests = config.contests(code)
     bundle = {"polls": data.polls(code, data_dir), "averages": data.averages(code, data_dir),
-              "results": data.results(data_dir)}
+              "results": data.results(data_dir), "view": {"all": all_lines, "whole": whole_cycle}}
     quality = data.quality(data_dir)
     blocks: list = [_rg(f"<h2>{escape(country['name'])}</h2>")]
     blocks += status_strip(country, contests, quality, bundle["results"], today)
@@ -351,7 +358,7 @@ def build(code: str, today: dt.date | None = None, order: str = "support", data_
 
 
 def _slot_before_first_bars(blocks: list) -> bool:
-    """Mark where the party-order control goes: directly above the first standings on the page."""
+    """Mark where the chart controls go: directly above the first standings on the page."""
     for i, b in enumerate(blocks):
         if isinstance(b, Columns):
             blocks.insert(i, Slot(ORDER_SLOT))
@@ -367,12 +374,22 @@ def render(code: str) -> None:
     import streamlit as st
 
     from app.blocks import to_streamlit
-    key = f"order-{code}"
+    key, lines_key, span_key = f"order-{code}", f"lines-{code}", f"span-{code}"
+    cs = config.settings()["charts"]
+    days = cs["trend_window_days"]
+    top, year = f"Top {cs['trend_leaders']}", "Last 12 months" if days == 365 else f"Last {days} days"
     scored = any(p.get("lr_score") is not None for p in parties.load(code))
     order = "lr" if scored and st.session_state.get(key) == "Left to right" else "support"
 
     def control() -> None:
-        st.segmented_control("Order bars by", ["Support", "Left to right"], default="Support", key=key,
-                             disabled=not scored, help=None if scored else "Left-right scores are not loaded yet.")
+        a, b, c = st.columns([2, 3, 3])
+        with a:
+            st.segmented_control("Order bars by", ["Support", "Left to right"], default="Support", key=key,
+                                 disabled=not scored, help=None if scored else "Left-right scores are not loaded yet.")
+        with b:
+            st.segmented_control("Trend lines in colour", [top, "All"], default=top, key=lines_key)
+        with c:
+            st.segmented_control("Trend period", [year, "Whole cycle"], default=year, key=span_key)
 
-    to_streamlit(build(code, order=order), {ORDER_SLOT: control})
+    to_streamlit(build(code, order=order, all_lines=st.session_state.get(lines_key) == "All",
+                       whole_cycle=st.session_state.get(span_key) == "Whole cycle"), {ORDER_SLOT: control})

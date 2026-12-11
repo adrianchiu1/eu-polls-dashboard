@@ -298,3 +298,32 @@ def test_country_names_link_to_their_tabs_and_the_snapshot_drops_the_links():
     assert 'class="rg-tab" href="?tab=' in html
     page = snapshot.build(["overview"], "t", TODAY)
     assert 'class="rg-tab"' not in page and "?tab=" not in page
+
+
+def test_trend_names_the_leaders_and_greys_the_rest():
+    from app import charts
+    days = pd.date_range("2025-01-01", "2026-12-01", freq="D")
+    parties = [dict(party_id=p, short=p.upper(), name=p, colour=c) for p, c in (("a", "#aa0000"), ("b", "#0000aa"), ("c", "#00aa00"))]
+    lines = pd.concat([pd.DataFrame({"date": days, "party_id": p, "average": v}) for p, v in (("a", 30.0), ("b", 29.5), ("c", 4.0))])
+    points = pd.DataFrame({"date": [days[-5]], "party_id": ["a"], "value": [31.0], "pollster": ["X"]})
+    fig = charts.trend(points, lines, parties, "pct", leaders=["a", "b"], start="2026-01-01")
+    named = [a.text for a in fig.layout.annotations]
+    assert len(named) == 2 and "<b>A</b> 30%" in named[0] and not any("C" in t for t in named)   # c is a grey line
+    grey = [t for t in fig.data if t.mode == "lines" and t.line.color == charts.QUIET_LINE]
+    assert [t.name for t in grey] == ["C"]
+    assert min(min(t.x) for t in fig.data if t.mode == "lines") >= pd.Timestamp("2026-01-01")    # the window starts it
+    ys = sorted(a.y for a in fig.layout.annotations)
+    assert ys[1] - ys[0] >= charts.TREND["label_px"] / charts.TREND["plot_px"] * fig.layout.yaxis.range[1] - 1e-9  # no overlap
+    assert len(charts.trend(points, lines, parties).layout.annotations) == 3                     # no leaders given: all named
+
+
+def test_bars_print_the_change_since_the_election_and_the_caption_follows_the_charts():
+    from app import charts
+    rows = pd.DataFrame({"short": ["A", "B"], "name": ["A", "B"], "colour": ["#aa0000", "#0000aa"], "average": [30.0, 20.0],
+                         "delta_election": [2.5, None], "delta_window": [0.1, 0.2]})
+    texts = [a.text for a in charts.ranked_bars(rows, "pct", None, "Since election").layout.annotations]
+    assert texts == ["+2.5", "Since election"]
+    assert not charts.ranked_bars(rows, "pct").layout.annotations
+    html = blocks.to_html(country.build("DE", TODAY))
+    assert html.index('id="bars-') < html.index("Hover a bar for the change over 30 days")
+    assert "Hover a bar for the change since the last election" not in html

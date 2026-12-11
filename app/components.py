@@ -47,7 +47,7 @@ def css(*, dark: bool = False) -> str:
 
 
 def tab_link(tab: str, text: str | None = None) -> str:
-    """A link that opens one of the app's tabs. The tab strip is bound to the `tab` query parameter
+    """A link that opens one of the app's pages. The open page is the `tab` query parameter
     (app/streamlit_app.py), so the address alone picks the tab; the snapshot turns these back into text."""
     return f'<a class="rg-tab" href="?tab={quote(tab)}" target="_self">{escape(text or tab)}</a>'
 
