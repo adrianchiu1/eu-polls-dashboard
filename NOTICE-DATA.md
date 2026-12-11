@@ -19,6 +19,8 @@ licence asks for as read on 23 Nov 2026. It is not legal advice.
 | DAWUM, dawum.de | German federal and state polls | ODC Open Database License (ODbL) 1.0 | Name and link dawum.de and the licence; a published derived database is itself under ODbL |
 | SwedishPolls, github.com/MansMeg/SwedishPolls | Swedish polls | MIT and CC0 badges in its README | Credit as good practice |
 | Chapel Hill Expert Survey 2024, chesdata.eu | Left-right scores (`lr_score` in `config/parties/`) | None stated on its page (read 23 Nov 2026); it asks for a citation | Owner's decision, 23 Nov 2026: republish the general left-right score per party with the citation. Cite Rovny et al. (2025), Electoral Studies 97, doi:10.1016/j.electstud.2025.102981, wherever scores are shown. The survey's file is not stored here |
+| Chapel Hill Expert Survey trend file 1999 to 2024, chesdata.eu | Party positions by survey wave behind the river of opinion on the Overview | None stated on its page (read 11 Dec 2026); it asks for a citation | Cite Rovny et al. (2025), Electoral Studies 97, doi:10.1016/j.electstud.2025.102981, where the river is shown. The file and its party scores are not stored here; only each country's computed position is |
+| English Wikipedia, opinion-polling articles for past election cycles | Party support back to 1999 behind the river of opinion | CC BY-SA 4.0 | As for the other Wikipedia rows: each reading in `data/history/` carries its pinned revision |
 
 ## What this repository does about it
 
@@ -31,6 +33,12 @@ licence asks for as read on 23 Nov 2026. It is not legal advice.
 - The individual poll figures were produced by the polling organisations named in each row.
 
 ## Still to decide
+
+- The river files (`data/river_weekly.csv`, `data/river_waves.csv`) are computed from Wikipedia rows
+  (CC BY-SA 4.0), the survey's party positions and, for Germany's and Sweden's recent weeks, DAWUM
+  (ODbL 1.0) and SwedishPolls rows. Germany's line therefore rests on both CC BY-SA and ODbL inputs in
+  one file. The figures are country-level summaries, not poll rows. Whether that file should be split
+  by licence, or carry both notices, is the owner's call; until then the Overview credits all three.
 
 - Decided: the code is MIT-licensed (`LICENSE`), chosen by the owner on 10 Dec 2026. The data files keep
   their sources' licences, as set out above.

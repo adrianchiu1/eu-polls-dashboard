@@ -109,6 +109,44 @@ Researched on 23 Nov 2026. Re-check anything marked unverified before relying on
   party when the survey prints the same label for it in the same country. Scores reach the party
   files only through a judgement-proposal pull request.
 
+### Chapel Hill Expert Survey trend file, 1999 to 2024 (river of opinion)
+
+- **Checked on 11 Dec 2026:** https://www.chesdata.eu/ches-europe links the trend file as
+  `1999-2024_CHES_dataset_meansV2.csv`, a GitHub release asset of `chesdata/chesdata.github.io`. It has
+  one row per party and survey wave (1999, 2002, 2006, 2010, 2014, 2019, 2024) with vote share and the
+  positions used here: `lrgen`, `lrecon`, `galtan`, `immigrate_policy`, `eu_position`. Norway is not in
+  it. The immigration item starts later than the others.
+- **Terms of use.** The page asks users of the trend file to cite Rovny et al. (2025), Electoral
+  Studies 97, doi:10.1016/j.electstud.2025.102981, the same article as the 2024 wave, and states no
+  licence.
+- **What is stored.** Nothing from the file. `tools/fetch_ches_trend.py` downloads it at run time,
+  checks its SHA-256 against `config/river.yaml` and writes a trimmed extract to
+  `config/ches_trend.csv`, which is git-ignored. The repository holds only what is computed from it:
+  each country's position per wave (`data/river_waves.csv`) and per week (`data/river_weekly.csv`).
+  This follows the owner's 23 Nov 2026 decision not to store the survey's file. Storing the extract
+  (1,019 party-wave rows, five scores each) would make the weekly job independent of the download; it
+  needs the owner's decision.
+- **Which party carries which score** is listed in `config/river.yaml` and changes by pull request.
+
+### Wikipedia poll tables for past election cycles (river of opinion)
+
+- **What:** the opinion-polling articles for earlier national elections in 15 countries, 74 cycles,
+  each at a pinned revision listed in `config/river.yaml`. Same source and licence as the backbone
+  above; these articles are closed cycles, so the revisions do not move.
+- **Coverage, as parsed on 10 Dec 2026:** 186,296 party readings. Earliest cycle per country: France
+  2002 (presidential first round), Spain 2004, UK 2005, Portugal 2005, Greece 2007, Poland 2007, Italy
+  2008, Ireland 2011, Germany 2013, Finland 2015, Denmark 2015, Sweden 2014, Netherlands 2017, Austria
+  2017, Hungary 2018. No article exists for the cycles before those.
+- **Not covered:** Belgium (polls are regional), Czechia (the recent articles' main table did not
+  parse; only 2017 and 2021 did) and Norway (no survey scores).
+- **Known gaps:** the Dutch tables stop between July and November 2023; France uses presidential
+  first-round polls with each candidate read as their nominating party, and candidates without a
+  rated party are left out.
+- **Stored as** `data/history/polls_<CC>.csv.gz`, one row per reading with its `revision`.
+  `python -m pipeline.river.history` rebuilds them from the pinned revisions.
+- **Not yet verified:** the population weights in `config/river.yaml` are approximate 2024 figures
+  typed from memory, not read from Eurostat or the ONS.
+
 ## Considered and not used
 
 | Source | Why not |
