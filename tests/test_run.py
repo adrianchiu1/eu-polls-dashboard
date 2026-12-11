@@ -202,3 +202,22 @@ def test_a_contest_whose_cycle_has_not_begun_is_not_fetched(tmp_path, monkeypatc
         [dict(real_sources("es-parl-2026")[0], contest_id="es-parl-next")] if cid == "es-parl-next" else real_sources(cid)))
     out = run(["ES"], tmp_path, now=NOW, offline=FIX, log=lambda *_: None)
     assert out["failures"] == [] and "es-parl-next" not in out["quality"]["contests"]
+
+
+def test_data_a_few_days_old_is_not_called_a_missing_average(data_dir):
+    """An average dated before today is current while a poll sits inside the widened window."""
+    pres = html("FR", data_dir, TODAY + dt.timedelta(days=2)).split("<summary>National Assembly")[0]
+    assert "No current average" not in pres and "Average for" in pres
+    window = config.settings()["average"]["widened_window_days"]
+    late = html("FR", data_dir, TODAY + dt.timedelta(days=window + 30)).split("<summary>National Assembly")[0]
+    assert "No current average" in late or "Not yet polled" in late
+
+
+def test_recent_polls_link_the_pollster_and_the_order_control_sits_above_the_bars(data_dir):
+    from app.blocks import Columns, Slot
+    page = html("ES", data_dir)
+    assert ">link</a>" not in page and "<th>Source</th>" not in page
+    assert "Each pollster name links to its source" in page
+    built = country.build("ES", TODAY, data_dir=data_dir)
+    at = next(i for i, b in enumerate(built) if isinstance(b, Slot))
+    assert isinstance(built[at + 1], Columns) and sum(isinstance(b, Slot) for b in built) == 1

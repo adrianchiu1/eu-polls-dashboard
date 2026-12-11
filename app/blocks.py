@@ -48,14 +48,23 @@ class Table:
 
 
 @dataclass
+class Slot:
+    """A place for a control the app draws itself (the snapshot has none, so it draws nothing)."""
+    name: str
+
+
+@dataclass
 class Expander:
     title: str
     blocks: list
     open: bool = False
 
 
-def to_streamlit(blocks: list) -> None:
+def to_streamlit(blocks: list, slots: dict | None = None) -> None:
+    """`slots` maps a Slot's name to a function that draws its control; each is drawn once."""
     import streamlit as st
+
+    slots = slots if slots is not None else {}
 
     for b in blocks:
         if isinstance(b, Html):
@@ -65,7 +74,7 @@ def to_streamlit(blocks: list) -> None:
         elif isinstance(b, Columns):
             for col, inner in zip(st.columns(b.widths), b.columns):
                 with col:
-                    to_streamlit(inner)
+                    to_streamlit(inner, slots)
         elif isinstance(b, Math):
             st.latex(b.latex)
         elif isinstance(b, Table):
@@ -74,7 +83,9 @@ def to_streamlit(blocks: list) -> None:
                                mime="text/csv", key=b.key + "-csv")
         elif isinstance(b, Expander):
             with st.expander(b.title, expanded=b.open):
-                to_streamlit(b.blocks)
+                to_streamlit(b.blocks, slots)
+        elif isinstance(b, Slot) and b.name in slots:
+            slots.pop(b.name)()
 
 
 def to_html(blocks: list) -> str:
