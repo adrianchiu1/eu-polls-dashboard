@@ -1,0 +1,121 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "config/river.yaml",
+  "type": "object",
+  "required": [
+    "schema_version", "dimensions", "population_millions", "ches", "score_names", "live", "seats",
+    "pollster_aliases", "history"
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "code": { "type": "string", "pattern": "^[A-Z]{2}$" },
+    "name": { "type": "string", "minLength": 1 },
+    "date": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+    "names": { "type": "object", "minProperties": 1, "additionalProperties": { "$ref": "#/$defs/name" } }
+  },
+  "properties": {
+    "schema_version": { "const": 1 },
+    "dimensions": {
+      "type": "object",
+      "minProperties": 1,
+      "propertyNames": { "pattern": "^[a-z_]+$" },
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["label", "column", "low", "high", "transform"],
+        "properties": {
+          "label": { "$ref": "#/$defs/name" },
+          "column": { "$ref": "#/$defs/name" },
+          "low": { "$ref": "#/$defs/name" },
+          "high": { "$ref": "#/$defs/name" },
+          "transform": { "enum": ["minus5", "eu"] }
+        }
+      }
+    },
+    "population_millions": {
+      "type": "object",
+      "propertyNames": { "$ref": "#/$defs/code" },
+      "additionalProperties": { "type": "number", "exclusiveMinimum": 0 }
+    },
+    "ches": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["url", "sha256", "columns", "countries"],
+      "properties": {
+        "url": { "type": "string", "pattern": "^https://" },
+        "sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+        "columns": { "type": "array", "items": { "$ref": "#/$defs/name" }, "minItems": 1, "uniqueItems": true },
+        "countries": {
+          "type": "object",
+          "propertyNames": { "$ref": "#/$defs/code" },
+          "additionalProperties": { "type": "integer", "minimum": 1 }
+        }
+      }
+    },
+    "score_names": {
+      "type": "object",
+      "propertyNames": { "$ref": "#/$defs/code" },
+      "additionalProperties": {
+        "type": "object",
+        "minProperties": 1,
+        "additionalProperties": { "type": "array", "items": { "$ref": "#/$defs/name" }, "minItems": 1 }
+      }
+    },
+    "live": {
+      "type": "object",
+      "propertyNames": { "$ref": "#/$defs/code" },
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["contest"],
+        "properties": {
+          "contest": { "type": "string", "pattern": "^[a-z]{2}-(pres|parl)-" },
+          "parties": { "$ref": "#/$defs/names" },
+          "nominating": { "$ref": "#/$defs/names" }
+        },
+        "oneOf": [{ "required": ["parties"] }, { "required": ["nominating"] }]
+      }
+    },
+    "seats": {
+      "type": "object",
+      "propertyNames": { "$ref": "#/$defs/code" },
+      "additionalProperties": { "type": "integer", "minimum": 1 }
+    },
+    "pollster_aliases": {
+      "type": "object",
+      "propertyNames": { "pattern": "^[^A-Z]+$" },
+      "additionalProperties": { "type": "string", "pattern": "^[^A-Z]+$" }
+    },
+    "history": {
+      "type": "object",
+      "propertyNames": { "$ref": "#/$defs/code" },
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["cycles", "labels"],
+        "properties": {
+          "cycles": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["key", "previous", "election", "revision"],
+              "properties": {
+                "key": { "type": "integer", "minimum": 1990 },
+                "previous": { "$ref": "#/$defs/date" },
+                "election": { "$ref": "#/$defs/date" },
+                "revision": { "type": "integer", "minimum": 1 }
+              }
+            }
+          },
+          "labels": {
+            "type": "object",
+            "minProperties": 1,
+            "propertyNames": { "pattern": "^[^A-Z\\s]+$" },
+            "additionalProperties": { "$ref": "#/$defs/name" }
+          }
+        }
+      }
+    }
+  }
+}

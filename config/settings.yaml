@@ -57,3 +57,35 @@ spectrum:
   scale_max: 10
   preferred_source: ches
   bloc_totals: false
+
+river:                                  # the weekly left-right estimate (pipeline/river/)
+  min_readings: 40                      # a party track with fewer readings is not fitted
+  min_polls_per_house: 8                # pollsters with fewer polls share one house effect ("other pollsters")
+  sample_default: 1000                  # sample size assumed when a poll gives none
+  sample_min: 300                       # reported sample sizes are clipped to this range
+  sample_max: 5000
+  small_share_pct: 4.0                  # a track whose median share is below this is sampled as scaled steps
+  thin_readings_per_week: 0.5           # ... as is one with fewer readings per week than this
+  chains: 4
+  warmup: 800
+  sampling: 300
+  adapt_delta: 0.8
+  max_treedepth: 11
+  retry_rhat: 1.08                      # a track above this, or above retry_divergences, is fitted a second time
+  retry_divergences: 20
+  retry_warmup_multiple: 2              # the second attempt's warm-up, as a multiple of the first
+  retry_adapt_delta: 0.95
+  draws_kept: 200                       # posterior draws carried into the centre of gravity
+  seed: 20261210                        # fixed, so a rerun on the same polls gives the same line
+  workers: 4                            # tracks fitted at once
+  interval_low_pct: 10                  # the band around the weekly centre
+  interval_high_pct: 90
+  score_lead_years: 4.0                 # a party counts from this long before its first survey wave
+  coverage_min_pct: 80.0                # a week needs this much of the fitted support to carry a score
+  hole_fraction: 0.85                   # a week is dropped when the tracks present fall below this share ...
+  hole_window_weeks: 105                # ... of their median over this many weeks around it
+  wave_coverage_min_pct: 60.0           # a survey wave needs this much of the vote scored on a dimension
+  fail_build_if_weeks_below_previous_pct: 90.0   # a fit with fewer weeks than this share of the published rows is kept back
+  min_countries: 8                      # countries needed for a point of the Europe-wide band
+  max_gap_years: 1.5                    # a longer hole in a country's weekly line gives no value across it
+  thin_below_polls: 3                   # the panel warns of thin data below this many polls

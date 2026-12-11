@@ -130,7 +130,7 @@ Researched on 23 Nov 2026. Re-check anything marked unverified before relying on
 
 ### Wikipedia poll tables for past election cycles (river of opinion)
 
-- **What:** the opinion-polling articles for earlier national elections in 15 countries, 74 cycles,
+- **What:** the opinion-polling articles for earlier national elections in 15 countries, 75 cycles listed (74 with polls; the Finnish 2011 table does not parse),
   each at a pinned revision listed in `config/river.yaml`. Same source and licence as the backbone
   above; these articles are closed cycles, so the revisions do not move.
 - **Coverage, as parsed on 10 Dec 2026:** 186,296 party readings. Earliest cycle per country: France

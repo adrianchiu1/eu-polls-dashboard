@@ -1,0 +1,455 @@
+# The river of opinion: what goes into each country's left-right line and the Europe-wide band.
+# Changes here alter what a reader sees on the Overview, so they go by pull request like judgements.
+schema_version: 1
+
+# The views the river can be drawn on. Each is a Chapel Hill column re-centred to -5 .. +5.
+# transform: "minus5" is score - 5; "eu" is (4 - score) * 5 / 3 (the EU-position item runs 1..7, 7 = for).
+dimensions:
+  overall:     {label: Overall left-right, column: lrgen,            low: left,                     high: right,               transform: minus5}
+  economy:     {label: Economy,            column: lrecon,           low: state and redistribution, high: market and low tax,  transform: minus5}
+  social:      {label: Social values,      column: galtan,           low: liberal,                  high: traditional,         transform: minus5}
+  immigration: {label: Immigration,        column: immigrate_policy, low: open,                     high: restrictive,         transform: minus5}
+  eu:          {label: EU integration,     column: eu_position,      low: for integration,          high: against integration, transform: eu}
+
+# Weights for the Europe-wide band, in millions of residents. Approximate 2024 figures, not yet
+# checked against Eurostat and the ONS; fixed over the whole period.
+population_millions:
+  DE: 83.5
+  FR: 68.4
+  UK: 68.3
+  IT: 59.0
+  ES: 48.6
+  PL: 36.6
+  NL: 17.9
+  BE: 11.8
+  CZ: 10.9
+  PT: 10.6
+  SE: 10.6
+  GR: 10.4
+  HU: 9.6
+  AT: 9.2
+  DK: 6.0
+  FI: 5.6
+  "NO": 5.6                             # quoted: a bare NO is read as the boolean false
+  IE: 5.3
+
+# The Chapel Hill trend file (1999-2024). It is not redistributed here: tools/fetch_ches_trend.py downloads
+# it from the pinned address, checks the hash and writes the extract the river reads (config/ches_trend.csv).
+ches:
+  url: https://github.com/chesdata/chesdata.github.io/releases/download/ches-trend/1999-2024_CHES_dataset_meansV2.csv
+  sha256: 254384ab9f542bbaa62ec7e0dc36f2d0cc0471629c2c9587d0ecaed34914a033
+  columns: [year, country, party_id, party, vote, electionyear, lrgen, lrecon, galtan, immigrate_policy, eu_position]
+  # our country code -> the survey's numeric country code
+  countries: {AT: 13, BE: 1, CZ: 21, DE: 3, DK: 2, ES: 5, FI: 14, FR: 6, GR: 4, HU: 23, IE: 7, IT: 8, NL: 10, PL: 26, PT: 12, SE: 16,
+      UK: 11}
+
+# Which of the survey's party names carry each track's score, in order of succession. A track listing
+# parties that stood jointly takes their vote-weighted score. A track with no entry here is not fitted.
+score_names:
+  DE:
+    CDU/CSU: [CDU, CSU]
+    SPD: [SPD]
+    FDP: [FDP]
+    GRUNEN: [Grunen]
+    AfD: [AfD]
+    LINKE: [PDS, Linkspartei/PDS, LINKE]
+    BSW: [BSW]
+    FW: [FW]
+    Piraten: [Piraten]
+  UK:
+    CONS: [CONS]
+    LAB: [LAB]
+    LIBDEM: [LibDem]
+    SNP: [SNP]
+    PLAID: [PLAID]
+    GREEN: [GREEN]
+    UKIP: [UKIP]
+    BREXIT: [BREXIT, REF UK]
+    BNP: [BNP]
+  ES:
+    PP: [PP]
+    PSOE: [PSOE]
+    IU: [IU]
+    Podemos: [Podemos]
+    Cs: [Cs]
+    Vox: [Vox]
+    UPyD: [UPyD]
+    Sumar: [Sumar]
+    ERC: [ERC]
+    CiU: [CiU, PdeCat, Junts]
+    PNV: [PNV, EAJ/PNV]
+  IT:
+    PD: [DS, PD]
+    FI: [FI, PDL]
+    LN: [LN, Lega]
+    M5S: [M5S, MS5]
+    FdI: [FdI, FDI]
+    AN: [AN]
+    UDC: [UDC]
+    IdV: [IdV]
+    SI: [SEL, SI, EV]
+    RC: [RC]
+    SC: [SC]
+    A: [A]
+    +E: [+E]
+  FR:
+    PS: [PS]
+    LR: [RPR, UMP, LR]
+    RN: [FN, RN]
+    MODEM: [UDF, MODEM, MoDem]
+    RE: [LREM, RE]
+    FI: [PG, FI]
+    PCF: [PCF]
+    EELV: [VERTS, EELV, LE/EELV]
+    REC: [REC]
+    DLF: [DLF]
+    MPF: [MPF]
+    Horizons: [Horizons]
+  NL:
+    SP: [SP]
+    PvdD: [PVdD, PvdD]
+    VVD: [VVD]
+    PVV: [PVV]
+    CDA: [CDA]
+    D66: [D66]
+    CU: [CU]
+    DENK: [DENK]
+    SGP: [SGP]
+    50PLUS: [50PLUS]
+    FvD: [FvD]
+    Volt: [Volt]
+    BBB: [BBB]
+    PvdA: [PvdA]
+    GL: [GL]
+    GLPvdA: [PvdA, GL]
+    NSC: [NSC]
+  AT:
+    OVP: [OVP]
+    SPO: [SPO]
+    Grune: [Grune]
+    FPO: [FPO]
+    NEOS: [NEOS]
+    BZO: [BZO]
+    LIF: [LIF]
+  PT:
+    PS: [PS]
+    PSD: [PSD, PPD/PSD]
+    CDU: [CDU, PCP]
+    BE: [BE]
+    CDS-PP: [CDS-PP, PP]
+    PAN: [PAN]
+    IL: [IL]
+    Chega: [Chega]
+    L: [L]
+  IE:
+    FG: [FG]
+    FF: [FF]
+    SF: [SF]
+    GP: [GREENS, GP]
+    Lab: [LP, LAB, Lab]
+    Aon: [Aon]
+    SD: [SD]
+    S-PBP: [S-PBP]
+  GR:
+    ND: [ND]
+    PASOK: [PASOK]
+    SYRIZA: [SYN, SYRIZA]
+    KKE: [KKE]
+    XA: [XA]
+    ANEL: [ANEL]
+    LAOS: [LAOS]
+    DIMAR: [DIMAR]
+    EL: [EL]
+    MR25: [MR25]
+    OP: [OP]
+  PL:
+    PiS: [PiS]
+    PO: [PO]
+    PSL: [PSL]
+    SLD: [SLD, Nowa Lewica]
+    Kukiz: [Kukiz]
+    Polska 2050: [Polska 2050]
+    TD: [PSL, Polska 2050]
+    Konfederacja: [Konfederacja]
+    RP: [RP]
+    S: [S]
+    LPR: [LPR]
+    Razem: [Lewica Razem]
+    Wiosnia: [Wiosnia]
+  HU:
+    Fidesz: [Fidesz-M, Fidesz, Fidesz-KDNP]
+    DK: [DK]
+    MKKP: [MKKP]
+    JOBBIK: [JOBBIK]
+    LMP: [LMP, LMP-MZP]
+    Momentum: [MM, Momentum]
+    MSZP: [MSzP, MSZP]
+    MHM: [MHM]
+    Tisza: [Tisza]
+  CZ:
+    CSSD: [CSSD, SOCDEM]
+    ODS: [ODS]
+    TOP09: [TOP09]
+    KSCM: [KSCM]
+    Pirates: [Pirates]
+    ANO2011: [ANO2011]
+    STAN: [STAN]
+    SPD: [SPD]
+    KDU-CSL: [KDU-CSL]
+    SZ: [SZ]
+    Prisaha: [Přísaha]
+    SPOLU: [ODS, KDU-CSL, TOP09]
+    PirSTAN: [Pirates, STAN]
+  SE:
+    SAP: [SAP, S/SAP]
+    M: [M]
+    MP: [MP]
+    C: [C]
+    SD: [SD]
+    V: [V]
+    KD: [KD]
+    L: [FP, L]
+    FI: [FI]
+  FI:
+    KOK: [KOK]
+    SDP: [SDP]
+    PS: [PS]
+    KESK: [KESK]
+    VAS: [VAS]
+    VIHR: [VIHR]
+    SFP: [SFP, RKP/SFP, SFP/RKP]
+    KD: [SKL, KD]
+  DK:
+    SD: [SD, S]
+    V: [V, v]
+    DF: [DF]
+    RV: [RV]
+    EL: [EL]
+    LA: [LA]
+    KF: [KF, DKF]
+    ALT: [A, ALT]
+    SF: [SF]
+    M: [M]
+    DD: [DD]
+    NB: [NB]
+
+# The live contest whose polls continue each country's tracks, and the dashboard party id behind each track.
+# France's line follows first-round presidential polls: `nominating` reads each candidate through the party
+# that nominated them (party_id_nominating in config/parties/FR.yaml).
+live:
+  DE:
+    contest: de-parl-2029
+    parties: {de-union: CDU/CSU, de-spd: SPD, de-fdp: FDP, de-gruene: GRUNEN, de-afd: AfD, de-linke: LINKE, de-bsw: BSW, de-fw: FW}
+  UK:
+    contest: uk-parl-next
+    parties: {uk-con: CONS, uk-lab: LAB, uk-ld: LIBDEM, uk-snp: SNP, uk-pc: PLAID, uk-grn: GREEN, uk-ref: BREXIT}
+  ES:
+    contest: es-parl-2026
+    parties: {es-pp: PP, es-psoe: PSOE, es-vox: Vox, es-sumar: Sumar, es-podemos: Podemos, es-erc: ERC, es-junts: CiU, es-pnv: PNV,
+        es-cs: Cs}
+  IT:
+    contest: it-parl-2027
+    parties: {it-fdi: FdI, it-pd: PD, it-m5s: M5S, it-lega: LN, it-fi: FI, it-a: A, it-avs: SI, it-pluse: +E}
+  FR:
+    contest: fr-pres-2027
+    nominating: {fr-lfi: FI, fr-pcf: PCF, fr-le: EELV, fr-ens: RE, fr-hor: Horizons, fr-lr: LR, fr-dlf: DLF, fr-rn: RN, fr-rec: REC,
+        fr-ps: PS}
+  NL:
+    contest: nl-parl-next
+    parties: {nl-sp: SP, nl-pvdd: PvdD, nl-vvd: VVD, nl-pvv: PVV, nl-cda: CDA, nl-d66: D66, nl-cu: CU, nl-denk: DENK, nl-sgp: SGP,
+        nl-fvd: FvD, nl-volt: Volt, nl-bbb: BBB, nl-pro: GLPvdA, nl-nsc: NSC, nl-50plus: 50PLUS}
+  AT:
+    contest: at-parl-2029
+    parties: {at-ovp: OVP, at-spo: SPO, at-grune: Grune, at-fpo: FPO, at-neos: NEOS}
+  PT:
+    contest: pt-parl-2029
+    parties: {pt-ps: PS, pt-ad: PSD, pt-cdu: CDU, pt-be: BE, pt-pan: PAN, pt-il: IL, pt-ch: Chega, pt-l: L}
+  IE:
+    contest: ie-parl-next
+    parties: {ie-fg: FG, ie-ff: FF, ie-sf: SF, ie-gp: GP, ie-lab: Lab, ie-aon: Aon, ie-sd: SD, ie-pbp-s: S-PBP}
+  GR:
+    contest: gr-parl-2027
+    parties: {gr-nd: ND, gr-pasok: PASOK, gr-syriza: SYRIZA, gr-kke: KKE, gr-el: EL, gr-m25: MR25}
+  PL:
+    contest: pl-parl-2027
+    parties: {pl-pis: PiS, pl-ko: PO, pl-psl: PSL, pl-lewica: SLD, pl-lewica-razem: SLD, pl-razem: Razem, pl-polska-2050: Polska
+        2050, pl-td: TD, pl-polska-2050-psl: TD, pl-konfederacja: Konfederacja, pl-konfederacja-kkp: Konfederacja}
+  HU:
+    contest: hu-parl-2030
+    parties: {hu-fidesz-kdnp: Fidesz, hu-tisza: Tisza, hu-mh: MHM, hu-dk: DK, hu-mkkp: MKKP}
+  SE:
+    contest: se-parl-next
+    parties: {se-s: SAP, se-m: M, se-mp: MP, se-c: C, se-sd: SD, se-v: V, se-kd: KD, se-l: L}
+  FI:
+    contest: fi-parl-2027
+    parties: {fi-kok: KOK, fi-sdp: SDP, fi-ps: PS, fi-kesk: KESK, fi-vas: VAS, fi-vihr: VIHR, fi-sfp: SFP, fi-kd: KD}
+  DK:
+    contest: dk-parl-next
+    parties: {dk-social-democrats: SD, dk-venstre: V, dk-danish-peoples-party: DF, dk-danish-social-liberal-party: RV, dk-red-green-alliance: EL,
+        dk-liberal-alliance: LA, dk-conservative-peoples-party: KF, dk-the-alternative: ALT, dk-green-left: SF, dk-moderates: M,
+        dk-denmark-democrats: DD}
+
+# Countries polled in seats: the chamber size turns a seat figure into a share.
+seats: {NL: 150}
+
+# Pollster names (lower case) that are one house under another name.
+pollster_aliases:
+  mori: ipsos
+  ipsos mori: ipsos
+  savanta comres: savanta
+  comres: savanta
+  kantar public: kantar
+  tns-bmrb: kantar
+  tns: kantar
+  redfield and wilton: redfield & wilton
+  bmg research: bmg
+
+# Past cycles, read from Wikipedia's polling articles at pinned revisions (CC BY-SA 4.0). `key` names the
+# cycle in poll ids (Spain's two 2019 elections are 201904 and 201911); polls count when they end after
+# `previous` and on or before `election`. `labels` maps a normalised column heading (or the page a heading
+# links to) to the track it feeds. France: a candidate named here keeps that party whatever label a table
+# gives them; the rest go by their party link. Czechia has labels but no cycle: its recent articles head
+# the main table with the election result, which the reader cannot use.
+history:
+  DE:
+    cycles:
+      - {key: 2013, previous: 2009-09-27, election: 2013-09-22, revision: 1386071895}
+      - {key: 2017, previous: 2013-09-22, election: 2017-09-24, revision: 1386155945}
+      - {key: 2021, previous: 2017-09-24, election: 2021-09-26, revision: 1389897137}
+      - {key: 2025, previous: 2021-09-26, election: 2025-02-23, revision: 1389147806}
+    labels: {union: CDU/CSU, cducsu: CDU/CSU, spd: SPD, fdp: FDP, grune: GRUNEN, grüne: GRUNEN, grunen: GRUNEN, greens: GRUNEN,
+        linke: LINKE, left: LINKE, dielinke: LINKE, afd: AfD, piraten: Piraten, pirates: Piraten, bsw: BSW, fw: FW, freiewahler: FW}
+  UK:
+    cycles:
+      - {key: 2005, previous: 2001-06-07, election: 2005-05-05, revision: 1360328940}
+      - {key: 2010, previous: 2005-05-05, election: 2010-05-06, revision: 1378009101}
+      - {key: 2015, previous: 2010-05-06, election: 2015-05-07, revision: 1373535755}
+      - {key: 2017, previous: 2015-05-07, election: 2017-06-08, revision: 1369302253}
+      - {key: 2019, previous: 2017-06-08, election: 2019-12-12, revision: 1374586459}
+      - {key: 2024, previous: 2019-12-12, election: 2024-07-04, revision: 1389201805}
+    labels: {con: CONS, lab: LAB, libdem: LIBDEM, ld: LIBDEM, libdems: LIBDEM, snp: SNP, plaid: PLAID, pc: PLAID, plaidcymru: PLAID,
+        ukip: UKIP, green: GREEN, grn: GREEN, greens: GREEN, brexit: BREXIT, brx: BREXIT, bxp: BREXIT, reform: BREXIT, ref: BREXIT,
+        reformuk: BREXIT, bnp: BNP}
+  ES:
+    cycles:
+      - {key: 2004, previous: 2000-03-12, election: 2004-03-14, revision: 1386906141}
+      - {key: 2008, previous: 2004-03-14, election: 2008-03-09, revision: 1390528717}
+      - {key: 2011, previous: 2008-03-09, election: 2011-11-20, revision: 1385690851}
+      - {key: 2015, previous: 2011-11-20, election: 2015-12-20, revision: 1385689111}
+      - {key: 2016, previous: 2015-12-20, election: 2016-06-26, revision: 1388256144}
+      - {key: 201904, previous: 2016-06-26, election: 2019-04-28, revision: 1388256186}
+      - {key: 201911, previous: 2019-04-28, election: 2019-11-10, revision: 1385331535}
+      - {key: 2023, previous: 2019-11-10, election: 2023-07-23, revision: 1387431081}
+    labels: {pp: PP, psoe: PSOE, iu: IU, iulv: IU, iuupec: IU, podemos: Podemos, unidospodemos: Podemos, unidaspodemos: Podemos,
+        cs: Cs, vox: Vox, upyd: UPyD, sumar: Sumar, erc: ERC, erccats: ERC, ercsobiranistes: ERC, ciu: CiU, cdc: CiU, dil: CiU,
+        pdecat: CiU, jxcat: CiU, junts: CiU, pnv: PNV}
+  IT:
+    cycles:
+      - {key: 2008, previous: 2006-04-10, election: 2008-04-14, revision: 1308694548}
+      - {key: 2013, previous: 2008-04-14, election: 2013-02-25, revision: 1337787919}
+      - {key: 2018, previous: 2013-02-25, election: 2018-03-04, revision: 1369313456}
+      - {key: 2022, previous: 2018-03-04, election: 2022-09-25, revision: 1382690771}
+    labels: {pd: PD, ulivo: PD, ulivopd: PD, pdl: FI, fi: FI, pdlfi: FI, ln: LN, lega: LN, m5s: M5S, fdi: FdI, an: AN, udc: UDC,
+        idv: IdV, sel: SI, si: SI, selsi: SI, avs: SI, prc: RC, sc: SC, a: A, e: +E, eu: +E}
+  FR:
+    cycles:
+      - {key: 2002, previous: 1995-05-07, election: 2002-04-21, revision: 1329460026}
+      - {key: 2007, previous: 2002-04-21, election: 2007-04-22, revision: 1341388824}
+      - {key: 2012, previous: 2007-04-22, election: 2012-04-22, revision: 1279812574}
+      - {key: 2017, previous: 2012-04-22, election: 2017-04-23, revision: 1213598918}
+      - {key: 2022, previous: 2017-04-23, election: 2022-04-10, revision: 1363121499}
+    labels: {emmanuelmacron: RE, jeanlucmlenchon: FI, marinelepen: RN, valriepcresse: LR, xavierbertrand: LR, michelbarnier: LR,
+        annehidalgo: PS, yannickjadot: EELV, fabienroussel: PCF, riczemmour: REC, nicolasdupontaignan: DLF, franoisbayrou: MODEM,
+        socialistpartyfrance: PS, rallyfortherepublic: LR, unionforapopularmovement: LR, therepublicansfrance: LR, nationalfrontfrance: RN,
+        nationalrally: RN, unionforfrenchdemocracy: MODEM, democraticmovementfrance: MODEM, enmarche: RE, larpubliqueenmarche: RE,
+        leftfrontfrance: FI, lafranceinsoumise: FI, frenchcommunistparty: PCF, thegreensfrance: EELV, europeecologythegreens: EELV,
+        europeecology: EELV, reconqute: REC, deboutlarpublique: DLF, deboutlafrance: DLF, movementforfrance: MPF}
+  NL:
+    cycles:
+      - {key: 2017, previous: 2012-09-12, election: 2017-03-15, revision: 1319379066}
+      - {key: 2021, previous: 2017-03-15, election: 2021-03-17, revision: 1378337571}
+      - {key: 2023, previous: 2021-03-17, election: 2023-11-22, revision: 1361043944}
+      - {key: 2025, previous: 2023-11-22, election: 2025-10-29, revision: 1381269072}
+    labels: {sp: SP, pvdd: PvdD, vvd: VVD, pvv: PVV, cda: CDA, d66: D66, cu: CU, denk: DENK, sgp: SGP, '50': 50PLUS, 50plus: 50PLUS,
+        fvd: FvD, volt: Volt, bbb: BBB, pvda: PvdA, gl: GL, glpvda: GLPvdA, nsc: NSC}
+  AT:
+    cycles:
+      - {key: 2017, previous: 2013-09-29, election: 2017-10-15, revision: 1335280764}
+      - {key: 2019, previous: 2017-10-15, election: 2019-09-29, revision: 1306341504}
+      - {key: 2024, previous: 2019-09-29, election: 2024-09-29, revision: 1322567643}
+    labels: {vp: OVP, sp: SPO, grune: Grune, fp: FPO, neos: NEOS, bz: BZO, lif: LIF}
+  PT:
+    cycles:
+      - {key: 2005, previous: 2002-03-17, election: 2005-02-20, revision: 1372484263}
+      - {key: 2009, previous: 2005-02-20, election: 2009-09-27, revision: 1375781587}
+      - {key: 2011, previous: 2009-09-27, election: 2011-06-05, revision: 1375781526}
+      - {key: 2015, previous: 2011-06-05, election: 2015-10-04, revision: 1375781326}
+      - {key: 2019, previous: 2015-10-04, election: 2019-10-06, revision: 1375781388}
+      - {key: 2022, previous: 2019-10-06, election: 2022-01-30, revision: 1375781188}
+      - {key: 2024, previous: 2022-01-30, election: 2024-03-10, revision: 1375843928}
+      - {key: 2025, previous: 2024-03-10, election: 2025-05-18, revision: 1384307395}
+    labels: {ps: PS, psd: PSD, ad: PSD, paf: PSD, ppdpsd: PSD, cdu: CDU, be: BE, cdspp: CDS-PP, pan: PAN, il: IL, ch: Chega, l: L}
+  IE:
+    cycles:
+      - {key: 2011, previous: 2007-05-24, election: 2011-02-25, revision: 1328092886}
+      - {key: 2016, previous: 2011-02-25, election: 2016-02-26, revision: 1319811783}
+      - {key: 2020, previous: 2016-02-26, election: 2020-02-08, revision: 1333958146}
+      - {key: 2024, previous: 2020-02-08, election: 2024-11-29, revision: 1364790748}
+    labels: {fg: FG, finegael: FG, ff: FF, fiannafil: FF, sf: SF, sinnfin: SF, gp: GP, greenparty: GP, lab: Lab, labourparty: Lab,
+        aon: Aon, sd: SD, pbps: S-PBP, aaapbp: S-PBP, spbp: S-PBP}
+  GR:
+    cycles:
+      - {key: 2007, previous: 2004-03-07, election: 2007-09-16, revision: 1267595523}
+      - {key: 2009, previous: 2007-09-16, election: 2009-10-04, revision: 1341665500}
+      - {key: 201205, previous: 2009-10-04, election: 2012-05-06, revision: 1344591318}
+      - {key: 201206, previous: 2012-05-06, election: 2012-06-17, revision: 1306504448}
+      - {key: 201501, previous: 2012-06-17, election: 2015-01-25, revision: 1324451261}
+      - {key: 201509, previous: 2015-01-25, election: 2015-09-20, revision: 1306508935}
+      - {key: 2019, previous: 2015-09-20, election: 2019-07-07, revision: 1306348599}
+      - {key: 202305, previous: 2019-07-07, election: 2023-05-21, revision: 1324451274}
+      - {key: 202306, previous: 2023-05-21, election: 2023-06-25, revision: 1267596607}
+    labels: {nd: ND, pasok: PASOK, kinal: PASOK, disi: PASOK, syriza: SYRIZA, kke: KKE, xa: XA, anel: ANEL, laos: LAOS, dimar: DIMAR,
+        el: EL, mera25: MR25, op: OP}
+  PL:
+    cycles:
+      - {key: 2007, previous: 2005-09-25, election: 2007-10-21, revision: 1357240512}
+      - {key: 2011, previous: 2007-10-21, election: 2011-10-09, revision: 1357240456}
+      - {key: 2015, previous: 2011-10-09, election: 2015-10-25, revision: 1381640149}
+      - {key: 2019, previous: 2015-10-25, election: 2019-10-13, revision: 1357240277}
+      - {key: 2023, previous: 2019-10-13, election: 2023-10-15, revision: 1357240189}
+    labels: {pis: PiS, lawandjustice: PiS, unitedright: PiS, po: PO, civicplatform: PO, civiccoalition: PO, psl: PSL, polishpeoplesparty: PSL,
+        polishcoalition: PSL, sld: SLD, democraticleftalliance: SLD, theleft: SLD, kukiz15: Kukiz, poland2050: Polska 2050,
+        thirdway: TD, confederation: Konfederacja, rp: RP, srp: S, lpr: LPR, razem: Razem, spring: Wiosnia}
+  HU:
+    cycles:
+      - {key: 2018, previous: 2014-04-06, election: 2018-04-08, revision: 1372593758}
+      - {key: 2022, previous: 2018-04-08, election: 2022-04-03, revision: 1369327362}
+      - {key: 2026, previous: 2022-04-03, election: 2026-04-12, revision: 1374350543}
+    labels: {fideszkdnp: Fidesz, fidesz: Fidesz, dk: DK, mkkp: MKKP, jobbik: JOBBIK, lmp: LMP, momentum: Momentum, mm: Momentum,
+        mszp: MSZP, hungariansocialistparty: MSZP, mh: MHM, tisza: Tisza}
+  CZ:
+    cycles: []
+    labels: {ssd: CSSD, socdem: CSSD, ods: ODS, top09: TOP09, ksm: KSCM, pirti: Pirates, ano: ANO2011, stan: STAN, spd: SPD, kdusl: KDU-CSL,
+        z: SZ, psaha: Prisaha, spolu: SPOLU, piratistan: PirSTAN, pirtistan: PirSTAN, pirstan: PirSTAN}
+  SE:
+    cycles:
+      - {key: 2014, previous: 2010-09-19, election: 2014-09-14, revision: 1369321751}
+      - {key: 2018, previous: 2014-09-14, election: 2018-09-09, revision: 1373291632}
+      - {key: 2022, previous: 2018-09-09, election: 2022-09-11, revision: 1324451249}
+      - {key: 2026, previous: 2022-09-11, election: 2026-09-13, revision: 1388366533}
+    labels: {s: SAP, m: M, mp: MP, c: C, sd: SD, v: V, kd: KD, l: L, fp: L, fi: FI}
+  FI:
+    cycles:
+      - {key: 2011, previous: 2007-03-18, election: 2011-04-17, revision: 1367022740}
+      - {key: 2015, previous: 2011-04-17, election: 2015-04-19, revision: 1231841854}
+      - {key: 2019, previous: 2015-04-19, election: 2019-04-14, revision: 1306346731}
+      - {key: 2023, previous: 2019-04-14, election: 2023-04-02, revision: 1306405566}
+    labels: {kok: KOK, sdp: SDP, ps: PS, kesk: KESK, vas: VAS, vihr: VIHR, sfp: SFP, kd: KD}
+  DK:
+    cycles:
+      - {key: 2015, previous: 2011-09-15, election: 2015-06-18, revision: 1226393672}
+      - {key: 2019, previous: 2015-06-18, election: 2019-06-05, revision: 1326886832}
+      - {key: 2022, previous: 2019-06-05, election: 2022-11-01, revision: 1324451229}
+      - {key: 2026, previous: 2022-11-01, election: 2026-03-31, revision: 1351589086}
+    labels: {a: SD, v: V, o: DF, b: RV, redgreenalliancedenmark: EL, i: LA, c: KF, thealternativedenmark: ALT, f: SF, m: M, denmarkdemocrats: DD,
+        d: NB}
