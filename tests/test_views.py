@@ -7,7 +7,7 @@ import pandas as pd
 import pytest
 
 from app import blocks, components
-from app.views import country, method, overview
+from app.views import appendix, country, method, overview
 from pipeline import config
 
 CODES = [c["code"] for c in config.countries()]
@@ -51,7 +51,8 @@ def test_presidential_first_listing_order():
 def test_overview_window_comes_from_settings():
     today = dt.date(2026, 11, 23)
     html = overview.page_html(today)
-    assert "Data freshness" not in overview.page_html(today, Path("/nonexistent"))
+    assert "Data freshness" not in appendix.page_html(today, Path("/nonexistent"))
+    assert "Data freshness" in appendix.page_html(today)
     assert "es-parl-2026" in html          # 29 Nov 2026, inside the window
     assert "de-parl-2029" not in html      # spring 2029, outside it
     months = config.settings()["contests"]["subnational_window_months"]
@@ -248,10 +249,12 @@ def test_timeline_figure_has_the_calendar_rows_and_the_today_rule():
 
 def test_overview_page_has_the_river_calendar_and_no_sides_summed():
     html = overview.page_html(TODAY)
-    for needle in ("Europe at a glance", "Next up", "gl-layout", 'id="glance"', "regional elections", "Data freshness",
-                   "Review queue", "Monthly review list", "Show the calendar as a table", "Chapel Hill Expert Survey"):
+    for needle in ("Europe at a glance", "Next up", "gl-layout", 'id="glance"', "regional elections",
+                   "Show the calendar as a table", "Chapel Hill Expert Survey"):
         assert needle in html, needle
     assert 'id="calendar"' not in html                                  # the old chart is the fallback only
+    for upkeep in ("Data freshness", "Review queue", "Monthly review list"):   # those are on the Appendix tab
+        assert upkeep not in html, upkeep
     # the register on the Method page quotes the rule itself (G-013), so only the river section is checked there
     for page in (html, blocks.to_html(method.river_blocks()), overview.detail_html(overview.glance.events(TODAY)[3], 0.4)):
         assert not any(p in page.lower() for p in FORBIDDEN)
@@ -263,7 +266,7 @@ def test_overview_falls_back_when_the_river_file_is_missing(tmp_path):
         shutil.copy(f, tmp_path / f.name)
     html = overview.page_html(TODAY, tmp_path)
     assert "river of opinion is unavailable" in html and 'id="calendar"' in html and "gl-layout" not in html
-    assert "Show the calendar as a table" in html and "Monthly review list" in html
+    assert "Show the calendar as a table" in html
     (tmp_path / "river_weekly.csv").write_text("country,date,overall\n", encoding="utf-8")    # present but empty
     assert "river of opinion is unavailable" in overview.page_html(TODAY, tmp_path)
 
@@ -282,3 +285,16 @@ def test_method_explains_the_river_with_equations():
     assert 'id="river"' in html and html.count('class="rg-eq"') == 4 and "Cited from memory" in html
     assert "Chapel Hill Expert Survey trend file 1999–2024" in html and "CC BY-SA 4.0" in html
     assert blocks.has_math(method.build()) and not blocks.has_math(overview.build(TODAY))
+
+
+def test_country_names_link_to_their_tabs_and_the_snapshot_drops_the_links():
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("snapshot", Path(__file__).resolve().parents[1] / "scripts" / "snapshot.py")
+    snapshot = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(snapshot)
+    assert components.tab_link("Czechia") == '<a class="rg-tab" href="?tab=Czechia" target="_self">Czechia</a>'
+    assert 'href="?tab=United%20Kingdom"' in components.tab_link("United Kingdom")
+    html = overview.page_html(TODAY)
+    assert 'class="rg-tab" href="?tab=' in html
+    page = snapshot.build(["overview"], "t", TODAY)
+    assert 'class="rg-tab"' not in page and "?tab=" not in page

@@ -8,7 +8,7 @@ import pandas as pd
 import pytest
 
 from app import blocks, logic
-from app.views import country, method, overview
+from app.views import appendix, country, method
 from pipeline import config, model
 from pipeline.run import run
 
@@ -68,7 +68,7 @@ def test_failed_pull_keeps_the_last_good_rows_and_marks_the_contest_stale(data_d
     assert entry["parser_status"] == "stale" and entry["last_successful_pull"] == "2026-11-23T09:00:00Z"
     page = html("FR", copy, TODAY + dt.timedelta(days=1))
     assert "<b>Stale.</b>" in page and "President of the Republic" in page
-    assert "Stale: last fetch failed" in overview.page_html(TODAY, copy)
+    assert "Stale: last fetch failed" in appendix.page_html(TODAY, copy)
 
 
 def test_failed_first_pull_publishes_nothing(tmp_path):
