@@ -1,5 +1,6 @@
-"""Method tab: the averaging and inclusion rules, how the river of opinion is made, current pollster
-weights, the full judgement register and the election calendar it rests on."""
+"""Method tab: the averaging and inclusion rules, current pollster weights, the full judgement register
+and the election calendar it rests on. How the river of opinion is made (`river_blocks`) is written
+here and shown on the Appendix."""
 from __future__ import annotations
 
 from html import escape
@@ -83,7 +84,7 @@ def river_blocks() -> list:
     """How the Overview's river of opinion is made: plain words, then the equations."""
     r = logic.river_settings()
     return [
-        _text('<h2 id="river">River of opinion</h2>'
+        _text('<h2 id="river" class="rg-first">How the river of opinion is made</h2>'
               "<p>The Overview shows where party support leans in each country and across Europe, on a scale from "
               "−5 to +5 with 0 at the centre. Each party has a position from an expert survey; a country's position "
               "is the average of its parties' positions, each counted by its share of support. The river is the "
@@ -154,18 +155,23 @@ def river_blocks() -> list:
               "term.</li>"
               "<li>Gross and Sigelman (1984), “Comparing party systems: a multidimensional approach”, <i>Comparative "
               "Politics</i> 16(4). The support-weighted centre of gravity.</li>"
-              "<li>Jolly and others (2022), “Chapel Hill Expert Survey trend file, 1999–2019”, <i>Electoral "
-              "Studies</i> 75, with the 2024 wave. The party scores.</li></ul>"
+              "<li>Rovny and others (2025), “The 2024 Chapel Hill Expert Survey on political party "
+              "positioning in Europe”, <i>Electoral Studies</i> 97, doi:10.1016/j.electstud.2025.102981. The "
+              "party scores.</li></ul>"
               '<p class="rg-muted">Data: party positions from the Chapel Hill Expert Survey trend file 1999–2024; polls '
               "from Wikipedia poll tables, CC BY-SA 4.0.</p>"),
     ]
 
 
 def build(data_dir: Path = data.DATA) -> list:
-    """The Method tab as blocks: rules, the river, weights, the register and the calendar."""
+    """The Method tab as blocks: rules, a pointer to the river's method, weights, the register and the calendar."""
     countries = config.countries()
     return [
-        Html(rules_html()), *river_blocks(),
+        Html(rules_html()),
+        Html('<div class="rg"><h2>River of opinion</h2><p>The Overview\'s river places each country by its parties\' '
+             "expert-survey positions, each counted by its share of support, and shows the spread between countries. "
+             f"The full method, with the model written out, is in the {components.tab_link('Appendix', 'Appendix')} "
+             "under “River of opinion: method”.</p></div>"),
         Html(weights_html(data_dir)
              + '<div class="rg"><h2>Judgement register</h2>'
              "<p>Every classification call the dashboard makes is one entry here. Entries change only by "

@@ -48,6 +48,15 @@ class Table:
 
 
 @dataclass
+class Tabs:
+    """Named panels, one shown at a time in the app; the static page shows them one after another.
+    `key` names the app's container, so a stylesheet can address the panels (`.st-key-<key>`)."""
+    labels: list[str]
+    panels: list[list]
+    key: str = "tabs"
+
+
+@dataclass
 class Slot:
     """A place for a control the app draws itself (the snapshot has none, so it draws nothing)."""
     name: str
@@ -84,6 +93,11 @@ def to_streamlit(blocks: list, slots: dict | None = None) -> None:
         elif isinstance(b, Expander):
             with st.expander(b.title, expanded=b.open):
                 to_streamlit(b.blocks, slots)
+        elif isinstance(b, Tabs):
+            with st.container(key=b.key):
+                for tab, inner in zip(st.tabs(b.labels), b.panels):
+                    with tab:
+                        to_streamlit(inner, slots)
         elif isinstance(b, Slot) and b.name in slots:
             slots.pop(b.name)()
 
@@ -113,17 +127,31 @@ def to_html(blocks: list) -> str:
                     "The app shows them all and offers a CSV download.</p>") if len(b.frame) > SNAPSHOT_TABLE_ROWS else ""
             out.append(f'<div class="rg"><div class="rg-scroll"><table class="rg-table rg-small"><thead><tr>{head}'
                        f"</tr></thead><tbody>{body}</tbody></table></div>{note}</div>")
+        elif isinstance(b, Tabs):
+            for label, inner in zip(b.labels, b.panels):
+                out.append(f'<section class="rg-panel"><p class="rg-panel-name">{escape(label)}</p>{to_html(inner)}</section>')
         elif isinstance(b, Expander):
             out.append(f'<details class="rg-fold"{" open" if b.open else ""}><summary>{escape(b.title)}</summary>'
                        f'<div class="rg-fold-body">{to_html(b.blocks)}</div></details>')
     return "".join(out)
 
 
+def _inner(b) -> list:
+    """The blocks a container block holds."""
+    if isinstance(b, Expander):
+        return b.blocks
+    if isinstance(b, Columns):
+        return [x for col in b.columns for x in col]
+    if isinstance(b, Tabs):
+        return [x for panel in b.panels for x in panel]
+    return []
+
+
 def has_figure(blocks: list) -> bool:
     for b in blocks:
         if isinstance(b, Figure):
             return True
-        inner = b.blocks if isinstance(b, Expander) else [x for col in b.columns for x in col] if isinstance(b, Columns) else []
+        inner = _inner(b)
         if inner and has_figure(inner):
             return True
     return False
@@ -133,7 +161,7 @@ def has_math(blocks: list) -> bool:
     for b in blocks:
         if isinstance(b, Math):
             return True
-        inner = b.blocks if isinstance(b, Expander) else [x for col in b.columns for x in col] if isinstance(b, Columns) else []
+        inner = _inner(b)
         if inner and has_math(inner):
             return True
     return False

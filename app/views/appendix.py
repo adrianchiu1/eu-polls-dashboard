@@ -1,5 +1,6 @@
-"""Appendix tab, the last one: upkeep that a reader of the polling does not need. The monthly review
-list of judgement entries, data freshness per contest, and the review queue from the daily scan."""
+"""Appendix: detail a reader of the polling does not need, in two panels. Upkeep (the monthly review
+list of judgement entries, data freshness per contest, the review queue from the daily scan) and the
+river of opinion's method with its equations."""
 from __future__ import annotations
 
 import datetime as dt
@@ -7,7 +8,8 @@ from html import escape
 from pathlib import Path
 
 from app import components, data, logic
-from app.blocks import Html, to_html, to_streamlit
+from app.blocks import Html, Tabs, to_html, to_streamlit
+from app.views import method
 from pipeline import config
 
 
@@ -88,15 +90,17 @@ def review_list_html(today: dt.date) -> str:
             + components.judgement_list_html(watch) + "</div>")
 
 
-INTRO = ('<div class="rg"><p class="rg-muted">How the dashboard is kept up: the judgement entries due for review, '
-         "how fresh each contest's data is, and what the daily scan has queued. None of it is needed to read the "
-         "polling.</p></div>")
+INTRO = ('<div class="rg"><h2 class="rg-first">Appendix</h2><p class="rg-muted">Two panels of detail that are not '
+         "needed to read the polling. Upkeep: the judgement entries due for review, how fresh each contest's data "
+         "is, and what the daily scan has queued. River method: how the Overview's river of opinion is estimated, "
+         "with the model written out.</p></div>")
+PANELS = ["Upkeep", "River of opinion: method"]
 
 
 def build(today: dt.date | None = None, data_dir: Path = data.DATA) -> list:
     today = today or dt.datetime.now(dt.timezone.utc).date()
-    return [Html(INTRO), Html(review_list_html(today)),
-            Html(freshness_html(data_dir, today) + queue_html(data_dir))]
+    upkeep = [Html(review_list_html(today)), Html(freshness_html(data_dir, today) + queue_html(data_dir))]
+    return [Html(INTRO), Tabs(PANELS, [upkeep, method.river_blocks()], key="appendix")]
 
 
 def page_html(today: dt.date | None = None, data_dir: Path = data.DATA) -> str:
