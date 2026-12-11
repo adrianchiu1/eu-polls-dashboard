@@ -6,7 +6,7 @@ import pandas as pd
 import pytest
 
 from app import logic
-from app.views import overview
+from app.views import appendix, overview
 from pipeline import config, model, triggers
 
 TODAY = dt.date(2026, 11, 24)
@@ -105,11 +105,13 @@ def test_stale_after_the_configured_multiple_of_the_fetch_interval():
     assert logic.is_stale({"parser_status": "stale"}, pulled) and not logic.is_stale(None, pulled)
 
 
-def test_overview_shows_the_queue_and_the_monthly_list(tmp_path):
+def test_appendix_shows_the_queue_and_the_monthly_list(tmp_path):
     queue = scan(tmp_path, {"uk-parl-next": {"parser_status": "stale", "consecutive_failures": 1, "last_error": "no table matches"}})
     (tmp_path / "review_queue.json").write_text(json.dumps(queue))
-    page = overview.page_html(TODAY, tmp_path)
+    page = appendix.page_html(TODAY, tmp_path)
     assert "Review queue (" in page and "Source could not be read" in page and "Monthly review list" in page
     watch = sum(j["status"] == "on_watch" for j in config.judgements())
     assert f"On watch ({watch})" in page or "Due for review within a month" in page
-    assert "Nothing is queued" in overview.page_html(TODAY, tmp_path / "empty")
+    assert "Nothing is queued" in appendix.page_html(TODAY, tmp_path / "empty")
+    for needle in ("Review queue", "Monthly review list", "Data freshness"):      # upkeep stays off the landing page
+        assert needle not in overview.page_html(TODAY, tmp_path)

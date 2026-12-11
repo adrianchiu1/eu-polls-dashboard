@@ -9,6 +9,7 @@ from __future__ import annotations
 import datetime as dt
 from html import escape
 from pathlib import Path
+from urllib.parse import quote
 
 STATIC = Path(__file__).resolve().parent / "static"
 REPO_URL = "https://github.com/adrianchiu1/eu-polls-dashboard"
@@ -43,6 +44,12 @@ def css(*, dark: bool = False) -> str:
         text += (STATIC / "register-dark.css").read_text(encoding="utf-8")
     return text
 
+
+
+def tab_link(tab: str, text: str | None = None) -> str:
+    """A link that opens one of the app's tabs. The tab strip is bound to the `tab` query parameter
+    (app/streamlit_app.py), so the address alone picks the tab; the snapshot turns these back into text."""
+    return f'<a class="rg-tab" href="?tab={quote(tab)}" target="_self">{escape(text or tab)}</a>'
 
 
 def fmt_date(value) -> str:
@@ -179,7 +186,7 @@ def calendar_html(contests: list[dict], countries: list[dict], *, show_country: 
             checked += f' · <a href="{escape(k["source_url"], quote=True)}">source</a>'
         out.append("<tr>")
         if show_country:
-            out.append(f'<td class="rg-nowrap">{escape(names[k["country"]])}</td>')
+            out.append(f'<td class="rg-nowrap">{tab_link(names[k["country"]])}</td>')
         out.append(f'<td>{body}<br><span class="rg-id">{escape(k["contest_id"])}</span></td>')
         out.append(f"<td>{escape(contest_when(k))}</td>")
         out.append(f'<td class="rg-nowrap">{DATE_STATUS_LABEL[k["date_status"]]}</td>')

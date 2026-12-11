@@ -204,7 +204,7 @@ records access details and what was and was not verified.
 
 ## 5. Dashboard layout
 
-The Streamlit app opens on one tab strip: Overview, the 18 countries, then Method. Every country tab
+The Streamlit app opens on one tab strip: Overview, the 18 countries, Method, then Appendix. Every country tab
 reads top-down in the same six zones.
 
 | Zone | Shows | Variants |
@@ -218,14 +218,15 @@ reads top-down in the same six zones.
 
 The two extra tabs carry what does not belong to one country:
 
+- **Appendix.** The last tab, for upkeep a reader does not need: judgement entries due for review,
+  the freshness grid (latest poll, polls in 90 days, parser status per contest) and the review queue.
 - **Overview.** The landing page. One timeline running down the page: the river of opinion (where
   party support has sat on a left-right scale since 1999, as a population-weighted band across the
   countries, with each country's line behind it), a rule for today, and beneath it the contests of
   the next 18 months, each placed at its country's current position. Issue tiles switch the scale
   between overall left-right, economy, social values, immigration and EU integration. Choosing a
-  contest shows its latest polling beside the chart. Below: the calendar as a table and judgement entries due for review,
-  then a folded appendix holding the freshness grid (latest poll, polls in 90 days, parser status
-  per country) and the review queue.
+  contest shows its latest polling beside the chart. Below: the calendar as a table, its country names linking to
+  their tabs (`?tab=<country name>` opens any tab by address).
   The river positions parties and never sums them into sides. Its method is on the Method tab; its
   lines are refitted weekly by `.github/workflows/river.yml`.
 - **Method.** The averaging and inclusion rules, the full judgement register and its change log.

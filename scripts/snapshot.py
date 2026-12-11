@@ -13,6 +13,7 @@ from __future__ import annotations
 
 import argparse
 import datetime as dt
+import re
 import subprocess
 import sys
 from html import escape
@@ -25,7 +26,7 @@ from plotly.offline import get_plotlyjs  # noqa: E402
 
 from app import components, data  # noqa: E402
 from app.blocks import has_figure, has_math, to_html  # noqa: E402
-from app.views import country, method, overview  # noqa: E402
+from app.views import appendix, country, method, overview  # noqa: E402
 from pipeline import config  # noqa: E402
 
 PAGE_CSS = """
@@ -37,6 +38,7 @@ body { background: var(--rg-bg); color: var(--rg-fg); font-family: var(--rg-sans
 .snap .gl-layout { width: min(86rem, 100vw - 32px); margin-left: calc((100% - min(86rem, 100vw - 32px)) / 2); }
 .snap > section { margin-top: 1.5rem; padding-top: 0.5rem; border-top: 2px solid var(--rg-line); }
 """
+TAB_LINK = re.compile(r'<a class="rg-tab"[^>]*>(.*?)</a>', re.S)
 MATHJAX = "https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.min.js"
 
 
@@ -55,10 +57,12 @@ def page_blocks(name: str, today: dt.date, data_dir: Path) -> list:
         return overview.build(today, data_dir)
     if name == "method":
         return method.build(data_dir)
+    if name == "appendix":
+        return appendix.build(today, data_dir)
     codes = {c["code"] for c in config.countries()}
     if name.upper() in codes:
         return country.build(name.upper(), today, data_dir=data_dir)
-    raise SystemExit(f"unknown page '{name}': use overview, method or a country code")
+    raise SystemExit(f"unknown page '{name}': use overview, method, appendix or a country code")
 
 
 def build(pages: list[str], title: str, today: dt.date | None = None, data_dir: Path = data.DATA) -> str:
@@ -67,6 +71,7 @@ def build(pages: list[str], title: str, today: dt.date | None = None, data_dir: 
     today = today or now.date()
     built = [page_blocks(p, today, data_dir) for p in pages]
     sections = "".join(f"<section>{to_html(b)}</section>" for b in built)
+    sections = TAB_LINK.sub(r"\1", sections)             # a snapshot has no tabs to open
     charts = any(has_figure(b) for b in built)
     # Plotly's source holds one literal U+FFFD inside a regular expression; the escape is equivalent
     # and keeps the file free of a character that publishing tools read as text damage.
@@ -90,7 +95,7 @@ def build(pages: list[str], title: str, today: dt.date | None = None, data_dir: 
 
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
-    ap.add_argument("pages", nargs="+", help="overview, method, or country codes")
+    ap.add_argument("pages", nargs="+", help="overview, method, appendix, or country codes")
     ap.add_argument("--out", default="snapshots/snapshot.html")
     ap.add_argument("--title", default="European election polling")
     ap.add_argument("--data-dir", type=Path, default=data.DATA)

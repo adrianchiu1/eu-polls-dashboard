@@ -27,7 +27,8 @@ Sub-national sections cover the German Länder (DAWUM) and, from Wikipedia, Nort
 (two panels), Wales, Tyrol and ten Spanish communities; the Dutch provinces, Upper Austria, the
 Norwegian counties, Sicily and Åland have no article yet and read "not yet polled".
 The daily run also scans for review triggers (`pipeline/triggers.py`) and writes
-`data/review_queue.json`; Overview shows the queue and the monthly review list.
+`data/review_queue.json`; the Appendix tab (last in the strip) shows the queue, data freshness and the
+monthly review list.
 The Overview is the landing page: the river of opinion (`pipeline/river/`, refitted weekly by
 `river.yml` with Stan, outputs in `data/river_weekly.csv` and `data/river_waves.csv`) running into the
 election calendar, with the chosen contest's polling beside it. Belgium, Czechia and Norway have no

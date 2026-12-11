@@ -1,5 +1,5 @@
 """Overview tab, the landing page: Europe at a glance (the river of opinion running into the election
-calendar, with a polling panel beside it), then data freshness, the review queue and the monthly review list."""
+calendar, with a polling panel beside it), then the calendar as a table. Upkeep lists are on the Appendix tab."""
 from __future__ import annotations
 
 import datetime as dt
@@ -11,71 +11,6 @@ import pandas as pd
 from app import charts, components, data, glance, logic
 from app.blocks import PLOTLY_CONFIG, Columns, Expander, Figure, Html, to_html, to_streamlit
 from pipeline import config
-
-
-def _add_months(day: dt.date, months: int) -> dt.date:
-    y, m = divmod(day.month - 1 + months, 12)
-    return dt.date(day.year + y, m + 1, min(day.day, 28))
-
-
-def freshness_html(data_dir: Path, today: dt.date) -> str:
-    """Latest poll, polls in 90 days and fetch status for every contest that has been fetched."""
-    q = data.quality(data_dir)
-    if not q["contests"]:
-        return ""
-    by_id = {k["contest_id"]: k for k in config.contests()}
-    label = {"ok": "OK", "stale": "Stale: last fetch failed", "failed": "Failed: never fetched"}
-    rows = []
-    for cid, e in q["contests"].items():
-        k = by_id.get(cid)
-        if k is None:
-            continue
-        status = label.get(e.get("parser_status"), "Unknown")
-        if e.get("parser_status") == "ok" and logic.is_stale(e, today):
-            status = "Stale: no fetch on schedule"
-        if e.get("parser_status") != "ok" or logic.is_stale(e, today):
-            status = f'<span class="rg-flag">{status}</span>'
-        latest = components.fmt_date(e["latest_poll_date"]) if e.get("latest_poll_date") else "–"
-        rows.append(f'<tr><td class="rg-nowrap">{escape(config.country(k["country"])["name"])}</td>'
-                    f'<td>{escape(k["body"])}' + (f' <span class="rg-muted">· {escape(k["territory"])}</span>' if k["tier"] == "subnational" else "")
-                    + f'</td><td class="rg-nowrap">{latest}</td><td class="rg-num">{e.get("polls_90d", 0)}</td>'
-                    f'<td class="rg-num">{e.get("pollsters_90d", 0)}</td><td>{status}</td>'
-                    f'<td class="rg-num">{len(e.get("validation_warnings", []))}</td></tr>')
-    as_of = q.get("data_as_of") or ""
-    return ('<div class="rg"><h2>Data freshness</h2>'
-            f'<p class="rg-muted">Data as of {escape(as_of[:16].replace("T", " "))} UTC.</p>'
-            '<div class="rg-scroll"><table class="rg-table rg-small"><thead><tr><th>Country</th><th>Contest</th>'
-            '<th>Latest poll</th><th class="rg-num">Polls, 90 days</th><th class="rg-num">Pollsters, 90 days</th>'
-            '<th>Fetch</th><th class="rg-num">Warnings</th></tr></thead><tbody>' + "".join(rows) + "</tbody></table></div></div>")
-
-
-TRIGGER_LABEL = {
-    "new_party": "New party", "pollster_new": "New pollster", "pollster_silent": "Pollster gone quiet",
-    "subnational_in_window": "Section opened", "layout_change": "Source could not be read",
-    "validation_failed": "Validation failing", "source_disagreement": "Sources disagree", "review_due": "Review due",
-}
-
-
-def queue_html(data_dir: Path) -> str:
-    """What the daily scan has queued for the weekly check."""
-    queue = data.review_queue(data_dir)
-    names = {c["code"]: c["name"] for c in config.countries()}
-    if not queue:
-        body = '<p class="rg-muted">Nothing is queued. The daily scan found no trigger firing.</p>'
-    else:
-        rows = "".join(
-            f'<tr><td class="rg-nowrap">{escape(TRIGGER_LABEL.get(e["trigger"], e["trigger"]))}</td>'
-            f'<td class="rg-nowrap">{escape(names.get(e["country"], "Every tab"))}</td>'
-            f'<td>{escape(e["evidence"])}</td>'
-            f'<td class="rg-nowrap">{escape(", ".join(e.get("judgement_ids") or []) or "–")}</td>'
-            f'<td class="rg-nowrap">{components.fmt_date(e["first_seen"])}</td></tr>' for e in queue)
-        body = ('<div class="rg-scroll"><table class="rg-table rg-small"><thead><tr><th>Trigger</th><th>Where</th>'
-                "<th>What fired it</th><th>May reopen</th><th>First seen</th></tr></thead>"
-                f"<tbody>{rows}</tbody></table></div>")
-    return (f'<div class="rg"><h2>Review queue ({len(queue)})</h2>'
-            '<p class="rg-muted">Mechanical triggers from the daily scan. The weekly check reads these and '
-            "opens a proposal where one is warranted; nothing here changes the dashboard by itself.</p>"
-            + body + "</div>")
 
 
 def calendar_marks(ahead: list[dict], today: dt.date) -> pd.DataFrame:
@@ -160,7 +95,7 @@ def _plural(n: int, word: str) -> str:
 def next_card_html(event: dict) -> str:
     top = sorted((r for r in event["rows"] if not r["others"]), key=lambda r: -r["value"])[:glance.TOP_PARTIES]
     when = ("" if event["firm"] else "by ") + components.fmt_date(event["date"])
-    return (f'<div class="rg gl-card"><div><b>{escape(glance.title(event))}</b>'
+    return (f'<div class="rg gl-card"><div><b>{components.tab_link(event["country"], glance.title(event))}</b>'
             f'<div class="rg-muted gl-small">{when} · {event["days"]} days</div></div>{bars_html(event, top)}</div>')
 
 
@@ -236,12 +171,9 @@ RIVER_CREDIT = ('<p class="rg-muted gl-small">Positions: Chapel Hill Expert Surv
 
 def lower_blocks(today: dt.date, data_dir: Path, *, river: bool) -> list:
     """Everything under the landing section: the calendar (as a chart when there is no river, and as a
-    table), the monthly review list, then an appendix holding data freshness and the review queue."""
+    table)."""
     ahead, horizon, months = glance.upcoming(today)
     countries = config.countries()
-    due = [j for j in config.judgements() if j["review_by"] <= _add_months(today, 1)]
-    due.sort(key=lambda j: (j["review_by"], j["id"]))
-    watch = [j for j in config.judgements() if j["status"] == "on_watch" and j not in due]
     hollow = "A hollow mark is a deadline or an expected window, not a fixed date."
     blocks: list = [Html(
         f'<div class="rg"><h2>Election calendar: the next {months} months</h2>'
@@ -254,19 +186,6 @@ def lower_blocks(today: dt.date, data_dir: Path, *, river: bool) -> list:
             blocks.append(Figure(charts.election_calendar(marks, today, horizon), "calendar"))
     blocks.append(Expander(f"Show the calendar as a table ({len(ahead)} contests)",
                            [Html(components.calendar_html(ahead, countries))]))
-    blocks.append(Html(
-        '<div class="rg"><h2>Monthly review list</h2>'
-        f"<h3>Due for review within a month ({len(due)})</h3>" + components.judgement_list_html(due)
-        + f"<h3>On watch ({len(watch)})</h3>"
-        '<p class="rg-muted">On-watch entries are reviewed every month whether or not anything fired.</p>'
-        + components.judgement_list_html(watch) + "</div>"))
-    # housekeeping, kept out of the reader's way
-    parts = [(name, html) for name, html in (("Data freshness", freshness_html(data_dir, today)),
-                                             ("review queue", queue_html(data_dir))) if html]
-    if parts:
-        label = " and ".join(name for name, _ in parts)
-        blocks.append(Html('<div class="rg"><h2>Appendix</h2></div>'))
-        blocks.append(Expander(label[0].upper() + label[1:], [Html("".join(html for _, html in parts))]))
     return blocks
 
 
