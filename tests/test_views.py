@@ -141,3 +141,144 @@ def test_a_party_placed_beside_a_neighbour_sits_there_and_gets_no_score():
             dict(party_id="c", lr_score=7.73, lr_place=7.73), dict(party_id="d", lr_score=None, lr_place=None)]
     assert [r["party_id"] for r in logic.spectrum_order(rows)] == ["c", "b", "a", "d"]
     assert rows[1]["lr_score"] is None
+
+
+# --- Overview: the river of opinion and the calendar under it --------------------------------------
+
+FORBIDDEN = ("left bloc", "right bloc", "centre bloc", "left total", "right total")
+TODAY = dt.date(2026, 12, 11)
+
+
+def test_weighted_quantile_puts_each_country_at_the_midpoint_of_its_weight():
+    from app import logic
+    items = [(0.0, 1.0), (1.0, 1.0), (2.0, 2.0)]            # midpoints at 0.125, 0.375 and 0.75 of the weight
+    assert logic.weighted_quantile(items, 0.375) == pytest.approx(1.0)
+    assert logic.weighted_quantile(items, 0.25) == pytest.approx(0.5)        # halfway between the first two
+    assert logic.weighted_quantile(items, 0.5625) == pytest.approx(1.5)
+    assert logic.weighted_quantile(items, 0.05) == 0.0 and logic.weighted_quantile(items, 0.99) == 2.0   # flat beyond the ends
+    assert logic.weighted_quantile([(5.0, 1.0), (1.0, 100.0)], 0.5) == pytest.approx(1.0, abs=0.05)      # weight decides
+
+
+def test_country_line_falls_back_to_survey_waves_before_its_weekly_values():
+    from app import logic
+    weekly = pd.DataFrame({"country": ["AA", "AA", "AA"], "date": ["2020-01-01", "2020-07-01", "2023-01-01"],
+                           "overall": [1.0, 2.0, 3.0]})
+    waves = pd.DataFrame({"dimension": ["overall"] * 4, "country": ["AA", "AA", "AA", "BB"],
+                          "year": [2010, 2014, 2021, 2014], "centre": [-1.0, 0.0, 9.0, 0.5]})
+    lines = logic.country_lines(weekly, waves, "overall", dt.date(2024, 1, 1))
+    assert [p[2] for p in lines["AA"]] == [False, False, True, True, True]   # the 2021 wave gives way to weekly values
+    assert logic.line_value(lines["AA"], 2012.5, 1.5) == pytest.approx(-0.5)  # straight between two waves
+    assert logic.line_value(lines["AA"], 2020.25, 1.5) == pytest.approx(1.5, abs=0.01)
+    assert logic.line_value(lines["AA"], 2022.0, 1.5) is None                # a weekly gap longer than the limit
+    assert logic.line_value(lines["AA"], 2005.0, 1.5) is None                # before the line starts
+    assert logic.positions_today(lines) == {"AA": 3.0}                        # waves alone give no position today
+    assert logic.line_value(lines["BB"], 2014.5, 1.5) == 0.5
+
+
+def test_river_needs_the_minimum_number_of_countries():
+    from app import logic
+    lines = {f"C{i}": [(1999.5, float(i), False), (2010.5, float(i), False)] for i in range(8)}
+    weights = {c: 1.0 for c in lines}
+    band = logic.river(lines, weights, dt.date(2005, 1, 1), min_countries=8)
+    assert len(band) == 23 and band["t"].iloc[0] == 1999.5 and band["t"].iloc[-1] == pytest.approx(2005.0)
+    assert (band["q50"] == 3.5).all() and (band["q10"] < band["q25"]).all() and (band["q75"] < band["q90"]).all()
+    del lines["C7"]
+    assert logic.river(lines, weights, dt.date(2005, 1, 1), min_countries=8).empty
+    assert logic.river_settings()["min_countries"] >= 1 and logic.river_settings()["max_gap_years"] > 0
+
+
+def test_river_is_smoothed_one_two_one_in_time():
+    from app import logic
+    lines = {"A": [(1999.5, 0.0, False), (1999.75, 4.0, False), (2000.0, 0.0, False)]}
+    band = logic.river(lines, {"A": 1.0}, dt.date(2000, 1, 1), min_countries=1)
+    assert list(band["q50"]) == pytest.approx([1.0, 2.0, 1.0])
+
+
+def _event(cid, cc, day, tier="subnational", lead=None):
+    rows = [dict(short=lead, name=lead, colour="#000000", value=30.0, delta=None, others=False),
+            dict(short="Others", name="Others", colour="#999999", value=40.0, delta=None, others=True)] if lead else []
+    return dict(id=cid, cc=cc, country={"ES": "Spain", "DE": "Germany"}[cc], body="Parliament", territory=cid, kind="regional",
+                tier=tier, date=day, days=10, firm=True, when="", status="Fixed", unit="pct", rows=rows,
+                meta=dict(date=day, n_polls=1, n_pollsters=1, window_days=90) if lead else None)
+
+
+def test_calendar_rows_group_subnational_contests_of_one_country_on_one_day():
+    from app import glance
+    day = dt.date(2027, 5, 23)
+    evts = [_event("es-a", "ES", day, lead="PP"), _event("de-a", "DE", day, lead="CDU"), _event("es-b", "ES", day, lead="PP"),
+            _event("es-c", "ES", day, lead="PSOE"), _event("es-d", "ES", day), _event("es-parl", "ES", day, tier="national", lead="PP"),
+            _event("es-e", "ES", dt.date(2027, 6, 1))]
+    rows = glance.calendar_rows(evts)
+    assert [len(r["items"]) for r in rows] == [4, 1, 1, 1]              # a national contest and another day stand alone
+    assert rows[0]["key"] == "group:ES:2027-05-23" and rows[0]["label"] == "Spain · 4 regional elections"
+    assert rows[0]["note"] == "PP leads 2, PSOE leads 1"               # Others never leads; the unpolled one is not counted
+    assert rows[3]["note"] == "not yet polled"
+    assert glance.find(rows, "es-c")[1]["id"] == "es-c" and glance.find(rows, rows[0]["key"]) == (rows[0], None)
+
+
+def test_real_calendar_rows_and_next_up():
+    from app import glance
+    evts = glance.events(TODAY)
+    assert glance.events(TODAY) is evts                                 # a rerun reuses the table
+    rows = glance.calendar_rows(evts)
+    assert sum(len(r["items"]) for r in rows) == len(evts) == len(glance.upcoming(TODAY)[0])
+    spain = [r for r in rows if r["cc"] == "ES" and len(r["items"]) > 1]
+    assert len(spain) == 1 and len(spain[0]["items"]) == 10
+    nxt = glance.next_up(evts)
+    assert len(nxt) == glance.NEXT_UP and all(e["tier"] == "national" and e["meta"] for e in nxt)
+
+
+def test_timeline_figure_has_the_calendar_rows_and_the_today_rule():
+    from app import glance
+    rows = glance.calendar_rows(glance.events(TODAY))
+    fig = overview.timeline(TODAY, overview.data.DATA, "overall", "fr-pres-2027")
+    by_name = {t.name: t for t in fig.data}
+    assert {c[0] for c in by_name["calendar rows"].customdata} == {r["key"] for r in rows}
+    now = glance.views(TODAY)["overall"]["now"]
+    assert len(by_name["elections"].x) == sum(r["cc"] in now for r in rows)      # no mark without a position
+    assert by_name["selected country"].line.color == overview.charts.ACCENT
+    assert any(s.name == "today" for s in fig.layout.shapes)
+    texts = [a.text for a in fig.layout.annotations]
+    assert any(t.startswith("<b>Today, 11 Dec 2026") for t in texts) and any(t.startswith("Next: ") for t in texts)
+    assert sum("no position" in t for t in texts) == sum(r["cc"] not in now for r in rows)
+    assert any("LEFT" in t for t in texts) and any("RIGHT" in t for t in texts)
+    eu = overview.timeline(TODAY, overview.data.DATA, "eu")
+    assert any("FOR INTEGRATION" in a.text for a in eu.layout.annotations)
+
+
+def test_overview_page_has_the_river_calendar_and_no_sides_summed():
+    html = overview.page_html(TODAY)
+    for needle in ("Europe at a glance", "Next up", "gl-layout", 'id="glance"', "regional elections", "Data freshness",
+                   "Review queue", "Monthly review list", "Show the calendar as a table", "Chapel Hill Expert Survey"):
+        assert needle in html, needle
+    assert 'id="calendar"' not in html                                  # the old chart is the fallback only
+    # the register on the Method page quotes the rule itself (G-013), so only the river section is checked there
+    for page in (html, blocks.to_html(method.river_blocks()), overview.detail_html(overview.glance.events(TODAY)[3], 0.4)):
+        assert not any(p in page.lower() for p in FORBIDDEN)
+
+
+def test_overview_falls_back_when_the_river_file_is_missing(tmp_path):
+    import shutil
+    for f in overview.data.DATA.glob("averages_F*.csv"):
+        shutil.copy(f, tmp_path / f.name)
+    html = overview.page_html(TODAY, tmp_path)
+    assert "river of opinion is unavailable" in html and 'id="calendar"' in html and "gl-layout" not in html
+    assert "Show the calendar as a table" in html and "Monthly review list" in html
+    (tmp_path / "river_weekly.csv").write_text("country,date,overall\n", encoding="utf-8")    # present but empty
+    assert "river of opinion is unavailable" in overview.page_html(TODAY, tmp_path)
+
+
+def test_polling_panel_says_what_the_average_rests_on():
+    evts = overview.glance.events(TODAY)
+    polled = next(e for e in evts if e["meta"] and e["meta"]["n_polls"] < 3)
+    html = overview.detail_html(polled, None)
+    assert "Thin: fewer than 3 polls" in html and "left-to-right order" in html and "has no position" in html
+    unpolled = next(e for e in evts if not e["meta"])
+    assert "Not yet polled" in overview.detail_html(unpolled, 0.5)
+
+
+def test_method_explains_the_river_with_equations():
+    html = method.page_html()
+    assert 'id="river"' in html and html.count('class="rg-eq"') == 4 and "Cited from memory" in html
+    assert "Chapel Hill Expert Survey trend file 1999–2024" in html and "CC BY-SA 4.0" in html
+    assert blocks.has_math(method.build()) and not blocks.has_math(overview.build(TODAY))

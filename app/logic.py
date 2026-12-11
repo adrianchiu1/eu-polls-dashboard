@@ -1,6 +1,7 @@
 """What a country tab shows, worked out from configuration and data. No drawing happens here."""
 from __future__ import annotations
 
+import bisect
 import datetime as dt
 
 import pandas as pd
@@ -181,3 +182,116 @@ def matchup_rows(contest: dict, averages: pd.DataFrame, as_of: dt.date) -> pd.Da
         rows.append({"label": f"{a['short']} v {b['short']}", "n_polls": int(latest["n_polls"].iloc[0]),
                      **{f"a_{k}": v for k, v in a.items()}, **{f"b_{k}": v for k, v in b.items()}})
     return pd.DataFrame(rows).sort_values(["n_polls", "label"], ascending=[False, True]) if rows else pd.DataFrame()
+
+
+# --- The river of opinion (Overview) -------------------------------------------------------------
+# Defaults for config/settings.yaml `river:`; the settings file wins where it sets a key.
+RIVER_DEFAULTS = {
+    "min_countries": 8,        # a quarter with fewer countries than this draws no band
+    "max_gap_years": 1.5,      # a longer gap between two weekly values gives no value in between
+    "thin_below_polls": 3,     # an average of fewer polls than this is marked thin on the Overview
+}
+RIVER_QUANTILES = (10, 25, 50, 75, 90)
+RIVER_START = 1999.5           # the first quarter of the grid: the first survey wave, dated mid-year
+RIVER_STEP = 0.25
+_TRAIL_YEARS = 0.3             # a line still counts this long after its last value
+
+
+def river_settings() -> dict:
+    return {**RIVER_DEFAULTS, **(config.settings().get("river") or {})}
+
+
+def year_fraction(day) -> float:
+    """A date as a decimal year: 1 July 2024 -> about 2024.5."""
+    day = pd.Timestamp(day)
+    start, end = pd.Timestamp(day.year, 1, 1), pd.Timestamp(day.year + 1, 1, 1)
+    return day.year + (day - start) / (end - start)
+
+
+def country_lines(weekly: pd.DataFrame, waves: pd.DataFrame, dimension: str, today: dt.date) -> dict[str, list[tuple]]:
+    """Each country's line on one view: survey waves until its weekly values begin, then weekly.
+    A point is (decimal year, value, is_weekly). Nothing after `today` is used."""
+    now = year_fraction(today)
+    lines: dict[str, list[tuple]] = {}
+    if not weekly.empty and dimension in weekly:
+        w = weekly[["country", "date", dimension]].dropna()
+        w = w[w["date"] <= pd.Timestamp(today).strftime("%Y-%m-%d")]
+        day = pd.to_datetime(w["date"])
+        t = day.dt.year + (day.dt.day_of_year - 1) / (365 + day.dt.is_leap_year)
+        for cc, g in w.assign(t=t).groupby("country"):
+            lines[cc] = [(float(a), float(b), True) for a, b in zip(g["t"], g[dimension])]
+    if not waves.empty:
+        v = waves[(waves["dimension"] == dimension) & (waves["year"] + 0.5 <= now)].dropna(subset=["centre"])
+        for cc, g in v.groupby("country"):
+            first = lines[cc][0][0] if cc in lines else float("inf")
+            early = [(float(y) + 0.5, float(c), False) for y, c in zip(g["year"], g["centre"]) if y + 0.5 < first]
+            lines[cc] = sorted(early) + lines.get(cc, [])
+    return {cc: sorted(p) for cc, p in lines.items() if p}
+
+
+def positions_today(lines: dict[str, list[tuple]]) -> dict[str, float]:
+    """A country's position today: its last weekly value. A country with survey waves only has none."""
+    return {cc: p[-1][1] for cc, p in lines.items() if p[-1][2]}
+
+
+def line_value(points: list[tuple], t: float, max_gap: float, times: list[float] | None = None) -> float | None:
+    """A line's value at decimal year t, straight between its points. None before it starts, after it
+    ends, and inside a gap longer than `max_gap` years between two weekly values. `times` may carry
+    the points' years, so a caller reading one line many times builds that list once."""
+    if not points or t < points[0][0] - 0.01 or t > points[-1][0] + _TRAIL_YEARS:
+        return None
+    if t >= points[-1][0] or len(points) == 1:
+        return points[-1][1]
+    k = max(1, bisect.bisect_left(times if times is not None else [p[0] for p in points], t))
+    (t0, v0, w0), (t1, v1, w1) = points[k - 1], points[k]
+    if w0 and w1 and t1 - t0 > max_gap:
+        return None
+    return v0 + (t - t0) / ((t1 - t0) or 1.0) * (v1 - v0)
+
+
+def weighted_quantile(items: list[tuple[float, float]], q: float) -> float:
+    """The q-quantile (0..1) of (value, weight) pairs. Each item sits at the midpoint of its share of
+    the total weight; the quantile is linear between neighbours and flat beyond the outer two."""
+    s = sorted(items)
+    total = sum(w for _, w in s)
+    acc, mids = 0.0, []
+    for v, w in s:
+        mids.append(((acc + w / 2) / total, v))
+        acc += w
+    if q <= mids[0][0]:
+        return mids[0][1]
+    for (m0, v0), (m1, v1) in zip(mids, mids[1:]):
+        if q <= m1:
+            return v0 + (q - m0) / (m1 - m0) * (v1 - v0)
+    return mids[-1][1]
+
+
+def river(lines: dict[str, list[tuple]], weights: dict[str, float], today: dt.date,
+          min_countries: int | None = None, max_gap: float | None = None) -> pd.DataFrame:
+    """The Europe-wide band on a quarterly grid up to today: columns t, n and q10 .. q90.
+
+    Each quarter takes every country's value from its line, needs at least `min_countries` of them,
+    and reads the population-weighted quantiles; each quantile is then smoothed 1-2-1 in time.
+    The band shows the spread between countries. It sums nothing and has no sides."""
+    s = river_settings()
+    min_countries = s["min_countries"] if min_countries is None else min_countries
+    max_gap = s["max_gap_years"] if max_gap is None else max_gap
+    now = year_fraction(today)
+    cols = [f"q{q}" for q in RIVER_QUANTILES]
+    times = {cc: [x[0] for x in p] for cc, p in lines.items()}
+    rows, t = [], RIVER_START
+    while t < now + RIVER_STEP - 0.01:
+        tt = min(t, now)
+        items = [(v, weights[cc]) for cc, p in lines.items()
+                 if cc in weights and (v := line_value(p, tt, max_gap, times[cc])) is not None]
+        if len(items) >= min_countries:
+            rows.append([tt, len(items)] + [weighted_quantile(items, q / 100) for q in RIVER_QUANTILES])
+        t += RIVER_STEP
+    raw = pd.DataFrame(rows, columns=["t", "n"] + cols)
+    if raw.empty:
+        return raw
+    out = raw.copy()
+    for c in cols:
+        before, after = raw[c].shift(1).fillna(raw[c]), raw[c].shift(-1).fillna(raw[c])
+        out[c] = (before + 2 * raw[c] + after) / 4
+    return out
