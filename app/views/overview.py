@@ -167,7 +167,8 @@ def timeline(today: dt.date, data_dir: Path, dim: str, selected: str | None = No
 
 
 RIVER_CREDIT = ('<p class="rg-muted gl-small">Positions: Chapel Hill Expert Survey trend file 1999–2024. Polls: Wikipedia '
-                "poll tables (CC BY-SA 4.0), DAWUM (ODbL), SwedishPolls. How the river is made is on the Method tab.</p>")
+                "poll tables (CC BY-SA 4.0), DAWUM (ODbL), SwedishPolls. How the river is made is in the "
+                + components.tab_link("Appendix", "Appendix") + ".</p>")
 
 
 def lower_blocks(today: dt.date, data_dir: Path, *, river: bool) -> list:

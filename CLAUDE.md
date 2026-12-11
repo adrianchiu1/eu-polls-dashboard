@@ -27,8 +27,8 @@ Sub-national sections cover the German Länder (DAWUM) and, from Wikipedia, Nort
 (two panels), Wales, Tyrol and ten Spanish communities; the Dutch provinces, Upper Austria, the
 Norwegian counties, Sicily and Åland have no article yet and read "not yet polled".
 The daily run also scans for review triggers (`pipeline/triggers.py`) and writes
-`data/review_queue.json`; the Appendix tab (last in the strip) shows the queue, data freshness and the
-monthly review list.
+`data/review_queue.json`; the Appendix shows the queue, data freshness and the monthly review list in
+one panel and the river of opinion's method, with its equations, in another.
 Navigation is a country picker plus Overview and Method, bound to the `tab` query parameter; the
 Appendix is linked from the page foot. Country trends colour the leading parties (`charts` settings).
 The Overview is the landing page: the river of opinion (`pipeline/river/`, refitted weekly by

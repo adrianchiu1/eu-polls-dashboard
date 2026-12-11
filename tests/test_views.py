@@ -280,11 +280,15 @@ def test_polling_panel_says_what_the_average_rests_on():
     assert "Not yet polled" in overview.detail_html(unpolled, 0.5)
 
 
-def test_method_explains_the_river_with_equations():
-    html = method.page_html()
+def test_appendix_explains_the_river_with_equations_in_its_own_panel():
+    html = appendix.page_html(TODAY)
     assert 'id="river"' in html and html.count('class="rg-eq"') == 4 and "Cited from memory" in html
     assert "Chapel Hill Expert Survey trend file 1999–2024" in html and "CC BY-SA 4.0" in html
-    assert blocks.has_math(method.build()) and not blocks.has_math(overview.build(TODAY))
+    names = [f'<p class="rg-panel-name">{n}</p>' for n in appendix.PANELS]
+    assert html.index(names[0]) < html.index("Monthly review list") < html.index(names[1]) < html.index('id="river"')
+    assert blocks.has_math(appendix.build(TODAY)) and not blocks.has_math(overview.build(TODAY))
+    page = method.page_html()                                   # the Method page points there and carries no equations
+    assert not blocks.has_math(method.build()) and 'class="rg-eq"' not in page and "River of opinion: method" in page
 
 
 def test_country_names_link_to_their_tabs_and_the_snapshot_drops_the_links():

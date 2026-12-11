@@ -108,3 +108,17 @@
   .st-key-lean [role="radiogroup"] [data-testid="stCaptionContainer"] { display: none; }
 }
 .rg p.rg-small { font-size: 13px; }
+
+/* Appendix panels. The river's method reads as one column, with each equation in its own panel. */
+.rg h2.rg-first { margin-top: 0.5rem; }
+.rg-panel { margin-top: 1.5rem; padding-top: 0.25rem; border-top: 1px solid var(--rg-line); }
+.rg-panel-name { font-family: var(--rg-sans); font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--rg-muted); margin: 0.5rem 0 0; }
+.st-key-appendix .katex-display { max-width: 56rem; box-sizing: border-box; margin: 0.25rem 0; padding: 14px 18px; background: var(--rg-surface);
+  border: 1px solid var(--rg-line); border-radius: 8px; overflow-x: auto; overflow-y: hidden; color: var(--rg-fg); }
+.st-key-appendix .katex-display > .katex { text-align: left; }
+.rg-eq { max-width: 56rem; box-sizing: border-box; border: 1px solid var(--rg-line); }
+.st-key-appendix [data-testid="stMarkdownContainer"]:has(> .katex-display), .st-key-appendix [data-testid="stMarkdownContainer"]:has(.katex-display) { text-align: left; }
+.st-key-appendix .katex-display { width: fit-content; margin-left: 0; margin-right: auto; max-width: min(56rem, 100%); }
+.st-key-appendix .rg ul, .rg-panel .rg ul { max-width: 68ch; }
+.rg-eq { width: fit-content; max-width: min(56rem, 100%); }
+.st-key-appendix [data-testid="stMarkdown"] > div:has(.katex-display) { margin-left: 0; margin-right: auto; max-width: 100%; }
