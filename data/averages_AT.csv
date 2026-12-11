@@ -5606,6 +5606,13 @@ at-parl-2029,default,1,2026-12-10,at-neos,5.0,1,1,60,unweighted,low_coverage;unw
 at-parl-2029,default,1,2026-12-10,at-ovp,19.0,1,1,60,unweighted,low_coverage;unweighted_no_volatility
 at-parl-2029,default,1,2026-12-10,at-spo,16.0,1,1,60,unweighted,low_coverage;unweighted_no_volatility
 at-parl-2029,default,1,2026-12-10,others,4.0,1,1,60,unweighted,low_coverage;unweighted_no_volatility
+at-parl-2029,default,1,2026-12-11,at-fpo,40.0,1,1,60,unweighted,low_coverage;unweighted_no_volatility
+at-parl-2029,default,1,2026-12-11,at-grune,13.0,1,1,60,unweighted,low_coverage;unweighted_no_volatility
+at-parl-2029,default,1,2026-12-11,at-kpo,3.0,1,1,60,unweighted,low_coverage;unweighted_no_volatility
+at-parl-2029,default,1,2026-12-11,at-neos,5.0,1,1,60,unweighted,low_coverage;unweighted_no_volatility
+at-parl-2029,default,1,2026-12-11,at-ovp,19.0,1,1,60,unweighted,low_coverage;unweighted_no_volatility
+at-parl-2029,default,1,2026-12-11,at-spo,16.0,1,1,60,unweighted,low_coverage;unweighted_no_volatility
+at-parl-2029,default,1,2026-12-11,others,4.0,1,1,60,unweighted,low_coverage;unweighted_no_volatility
 at-sub-tirol-2027,default,1,2024-12-15,at-fpo,21.0,1,1,90,unweighted,thin_polling
 at-sub-tirol-2027,default,1,2024-12-15,at-fritz,12.0,1,1,90,unweighted,thin_polling
 at-sub-tirol-2027,default,1,2024-12-15,at-grune,9.0,1,1,90,unweighted,thin_polling
@@ -8585,3 +8592,12 @@ at-sub-tirol-2027,default,1,2026-12-10,at-neos,5.0,2,2,90,unweighted,thin_pollin
 at-sub-tirol-2027,default,1,2026-12-10,at-ovp,29.0,2,2,90,unweighted,thin_polling
 at-sub-tirol-2027,default,1,2026-12-10,at-spo,12.0,2,2,90,unweighted,thin_polling
 at-sub-tirol-2027,default,1,2026-12-10,others,2.0,2,2,90,unweighted,thin_polling
+at-sub-tirol-2027,default,1,2026-12-11,at-fpo,28.0,2,2,90,unweighted,thin_polling
+at-sub-tirol-2027,default,1,2026-12-11,at-fritz,8.5,2,2,90,unweighted,thin_polling
+at-sub-tirol-2027,default,1,2026-12-11,at-grune,10.5,2,2,90,unweighted,thin_polling
+at-sub-tirol-2027,default,1,2026-12-11,at-kpo,3.0,2,2,90,unweighted,thin_polling
+at-sub-tirol-2027,default,1,2026-12-11,at-ld,5.0,2,2,90,unweighted,thin_polling
+at-sub-tirol-2027,default,1,2026-12-11,at-neos,5.0,2,2,90,unweighted,thin_polling
+at-sub-tirol-2027,default,1,2026-12-11,at-ovp,29.0,2,2,90,unweighted,thin_polling
+at-sub-tirol-2027,default,1,2026-12-11,at-spo,12.0,2,2,90,unweighted,thin_polling
+at-sub-tirol-2027,default,1,2026-12-11,others,2.0,2,2,90,unweighted,thin_polling

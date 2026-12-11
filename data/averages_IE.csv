@@ -6989,3 +6989,13 @@ ie-parl-next,default,1,2026-12-10,ie-pbp-s,2.5,2,2,60,unweighted,low_coverage;un
 ie-parl-next,default,1,2026-12-10,ie-sd,11.0,2,2,60,unweighted,low_coverage;unweighted_no_volatility
 ie-parl-next,default,1,2026-12-10,ie-sf,20.5,2,2,60,unweighted,low_coverage;unweighted_no_volatility
 ie-parl-next,default,1,2026-12-10,others,11.5,2,2,60,unweighted,low_coverage;unweighted_no_volatility
+ie-parl-next,default,1,2026-12-11,ie-aon,8.0,2,2,60,unweighted,low_coverage;unweighted_no_volatility
+ie-parl-next,default,1,2026-12-11,ie-ff,16.5,2,2,60,unweighted,low_coverage;unweighted_no_volatility
+ie-parl-next,default,1,2026-12-11,ie-fg,17.0,2,2,60,unweighted,low_coverage;unweighted_no_volatility
+ie-parl-next,default,1,2026-12-11,ie-gp,3.0,2,2,60,unweighted,low_coverage;unweighted_no_volatility
+ie-parl-next,default,1,2026-12-11,ie-ii,6.0,2,2,60,unweighted,low_coverage;unweighted_no_volatility
+ie-parl-next,default,1,2026-12-11,ie-lab,3.5,2,2,60,unweighted,low_coverage;unweighted_no_volatility
+ie-parl-next,default,1,2026-12-11,ie-pbp-s,2.5,2,2,60,unweighted,low_coverage;unweighted_no_volatility
+ie-parl-next,default,1,2026-12-11,ie-sd,11.0,2,2,60,unweighted,low_coverage;unweighted_no_volatility
+ie-parl-next,default,1,2026-12-11,ie-sf,20.5,2,2,60,unweighted,low_coverage;unweighted_no_volatility
+ie-parl-next,default,1,2026-12-11,others,11.5,2,2,60,unweighted,low_coverage;unweighted_no_volatility
