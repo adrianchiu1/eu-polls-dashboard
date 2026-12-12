@@ -111,7 +111,8 @@ def lead_note(event: dict) -> str:
 
 def calendar_rows(evts) -> list[dict]:
     """Calendar rows in date order. Sub-national contests in one country on one day share a row;
-    a national contest always has its own."""
+    a national contest always has its own. `lead` is the short form shown beside the mark: the leading
+    party and its figure, or how many of a shared row's contests one party leads; None when unpolled."""
     rows: list[dict] = []
     shared: dict[tuple, dict] = {}
     for e in evts:
@@ -136,8 +137,12 @@ def calendar_rows(evts) -> list[dict]:
                     counts[top["short"]] = counts.get(top["short"], 0) + 1
             row["note"] = ", ".join(f"{k} leads {n}" for k, n in sorted(counts.items(), key=lambda kv: -kv[1])) \
                 or "not yet polled"
+            first = max(counts.items(), key=lambda kv: kv[1], default=None)
+            row["lead"] = f"{first[0]} leads {first[1]} of {len(items)}" if first else None
         else:
             row["label"], row["note"] = title(items[0]), lead_note(items[0])
+            top = lead(items[0])
+            row["lead"] = f"{top['short']} @ {value_text(items[0], top)}" if top else None
     return rows
 
 

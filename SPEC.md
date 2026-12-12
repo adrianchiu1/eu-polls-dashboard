@@ -229,7 +229,7 @@ The two extra tabs carry what does not belong to one country:
 - **Overview.** The landing page. One timeline running down the page: the river of opinion (where
   party support has sat on a left-right scale since 1999, as a population-weighted band across the
   countries, with each country's line behind it), a rule for today, and beneath it the contests of
-  the next 18 months, each placed at its country's current position and labelled with that country and position (who leads its polls is on hover and in the panel). Issue tiles switch the scale
+  the next 18 months, each placed at its country's current position and labelled with that country and position, then who leads its polls in lighter text where there is room (France +0.5 · Le Pen @ 31%). Issue tiles switch the scale
   between overall left-right, economy, social values, immigration and EU integration. Choosing a
   contest shows its latest polling beside the chart. Below: the calendar as a table, its country names linking to
   their tabs (`?tab=<country name>` opens any tab by address).

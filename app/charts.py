@@ -11,6 +11,7 @@ import plotly.graph_objects as go
 
 INK = "#1b2330"
 QUIET_LINE = "#b6bdc9"
+QUIET_TEXT = "#8a93a3"
 MUTED = "#5a6577"
 GRID = "#e4e8ee"
 SURFACE = "#ffffff"
@@ -291,8 +292,9 @@ def europe_timeline(river: pd.DataFrame, lines: dict[str, list[tuple]], rows: li
     `focus` is a country name: its calendar rows are tinted and the other rows recede.
     rows: calendar rows in date order, each with key, country, date, firm (False draws a hollow mark), national
     (a larger mark), label, note (who leads its polls; shown on hover), days (from today), count
-    (contests sharing the row) and x (the country's position today, or None for "no position"). The
-    words beside a mark are the country and that position.
+    (contests sharing the row), lead (the leading party and its figure, or None) and x (the country's
+    position today, or None for "no position"). The words beside a mark are the country and that
+    position, then the lead in lighter ink where it fits.
     scale: caption, low, high (the names of the two ends). `selected` is the key of the chosen row.
     Marks and the row strip behind them carry the row key as customdata, so a click names its row.
     `plot_px` is the plot width the labels are laid out for; the figure itself stretches.
@@ -435,10 +437,22 @@ def europe_timeline(river: pd.DataFrame, lines: dict[str, list[tuple]], rows: li
             x0 = (min(px(-0.9), lo - 8) - g["left_px"]) / plot_px * 10 - 5 if names_left else hi_v
             fig.add_shape(type="line", xref="x", yref="y", x0=x0, x1=v, y0=cy, y1=cy,
                           line=dict(color=GRID, width=1), layer="below")
-            if names_left and px(v) + 12 + len(place) * 6.6 < width - 4:
-                text(v, cy, place, shift=12, halo=True, ink=mine or on)
+            # Beside the mark: the country and its position, then who leads its polls in lighter ink,
+            # where there is room for both.
+            lead = r.get("lead")
+            full = f"{place} · {lead}" if lead else place
+            ink = INK if mine or on else MUTED
+
+            def words(s):
+                return (f'<span style="color:{ink}">{place}</span>'
+                        + (f'<span style="color:{QUIET_TEXT if dim else MUTED}"> · {lead}</span>' if s is full and lead else ""))
+
+            after = [s for s in (full, place) if names_left and px(v) + 12 + len(s) * 6.6 < width - 4]
+            before = [s for s in (full, place) if px(v) - 12 - len(s) * 6.6 > g["left_px"] + 4]
+            if after:
+                text(v, cy, words(after[0]), shift=12, halo=True)
             else:
-                text(v, cy, place, anchor="right", shift=-12, halo=True, ink=mine or on)
+                text(v, cy, words((before or [place])[0]), anchor="right", shift=-12, halo=True)
             colour = ACCENT if on else QUIET if dim else INK
             mx.append(v), my.append(cy), msym.append("circle"), msize.append(12 if r["national"] else 9)
             mfill.append(colour if r["firm"] else SURFACE), mline.append(colour), mdata.append([r["key"], hover])

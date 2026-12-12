@@ -152,7 +152,7 @@ def detail_html(event: dict, position: float | None, has_scale: bool = True) -> 
 def chart_rows(rows: list[dict], now: dict[str, float]) -> list[dict]:
     """Calendar rows as the chart takes them: each with its country's position today on the view."""
     return [dict(key=r["key"], country=r["country"], date=r["date"], days=r["days"], firm=r["firm"], national=r["national"], label=r["label"],
-                 note=r["note"], count=len(r["items"]), x=now.get(r["cc"])) for r in rows]
+                 note=r["note"], lead=r.get("lead"), count=len(r["items"]), x=now.get(r["cc"])) for r in rows]
 
 
 def timeline(today: dt.date, data_dir: Path, dim: str, selected: str | None = None, focus: str | None = None):
