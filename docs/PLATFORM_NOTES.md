@@ -26,8 +26,9 @@ Sources: [Manage your app](https://docs.streamlit.io/deploy/streamlit-community-
 ## Checked in Phase 0 (23 Nov 2026)
 
 - **Navigation (current).** The app no longer uses `st.tabs`: a country `st.selectbox` and an
-  Overview/Method `st.segmented_control` set one `tab` value in session state, which
-  `app/streamlit_app.py` mirrors to `?tab=<label>` and reads back on load. Only the open page's view
+  Overview/Polls/Method `st.segmented_control` set a page and a country in session state, which
+  `app/streamlit_app.py` mirrors to `?tab=<country or page>` (plus `country=` on the Overview) and
+  reads back on load. Only the open page's view
   runs. The paragraph below records the earlier tab strip.
 - **Tabs (earlier).** `st.tabs` in Streamlit 1.67 takes `key`, `default` and `bind="query-params"`. With the
   binding set, each returned tab has an `open` property and the app skips the code of closed tabs.

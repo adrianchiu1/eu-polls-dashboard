@@ -331,3 +331,46 @@ def test_bars_print_the_change_since_the_election_and_the_caption_follows_the_ch
     html = blocks.to_html(country.build("DE", TODAY))
     assert html.index('id="bars-') < html.index("Hover a bar for the change over 30 days")
     assert "Hover a bar for the change since the last election" not in html
+
+
+def test_every_country_line_names_itself_and_a_chosen_country_stands_out():
+    from app import charts
+    plain = overview.timeline(TODAY, overview.data.DATA, "overall")
+    lines = [t for t in plain.data if t.customdata is not None and str(t.customdata[0][0]).startswith("country:")]
+    assert len(lines) >= 10 and all(t.hovertemplate.startswith(t.name + ",") for t in lines)   # grey lines answer a hover
+    spain = overview.timeline(TODAY, overview.data.DATA, "overall", focus="Spain")
+    accent = [t for t in spain.data if t.mode == "lines" and t.line.color == charts.ACCENT]
+    assert len(accent) == 1 and accent[0].customdata[0][0] == "country:Spain"
+    marks = next(t for t in spain.data if t.name == "elections")
+    assert charts.QUIET in marks.marker.line.color and charts.INK in marks.marker.line.color    # others recede, Spain's stay
+    assert charts.QUIET not in next(t for t in plain.data if t.name == "elections").marker.line.color
+    tinted = [s for s in spain.layout.shapes if s.fillcolor == charts.TINT]
+    rows = overview.glance.calendar_rows(overview.glance.events(TODAY))
+    assert len(tinted) == sum(r["country"] == "Spain" for r in rows) > 0
+
+
+def test_calendar_names_on_the_right_hang_from_the_rightmost_mark():
+    """The EU view puts the marks on the left and the names on the right. The names are placed in scale
+    units from the rightmost mark, so a wider chart cannot slide the marks under them."""
+    fig = overview.timeline(TODAY, overview.data.DATA, "eu")
+    marks = next(t for t in fig.data if t.name == "elections")
+    names = [a for a in fig.layout.annotations if a.xref == "x" and a.yref == "y" and a.xanchor == "left" and (a.xshift or 0) >= 16
+             and a.x == max(marks.x)]
+    rows = overview.glance.calendar_rows(overview.glance.events(TODAY))
+    assert len(names) == 2 * len(rows)                      # a date and a name per row, all right of every mark
+
+
+def test_calendar_marks_are_labelled_with_the_country_then_the_poll_leader():
+    """A mark is its country's position, so the words beside it are the country and the position; the
+    chosen country's line says it is all parties combined."""
+    fig = overview.timeline(TODAY, overview.data.DATA, "overall", focus="France")
+    texts = [a.text for a in fig.layout.annotations]
+    france = next(t for t in texts if ">France +" in t or ">France −" in t)
+    assert france.index("France") < france.index(" · ") < france.index(" @ ") and france.rstrip("</span>").endswith("%")
+    polled = [t for t in texts if " @ " in t or " leads " in t]                   # the country always comes first
+    assert polled and all(t.startswith("<span") and t.index("</span>") < t.index(" · ") for t in polled)
+    assert any("all parties, weighted by support" in t for t in texts) and any("all parties combined" in t for t in texts)
+    marks = next(t for t in fig.data if t.name == "elections")
+    assert all("Polls: " in d[1] and "as a whole sits at" in d[1] for d in marks.customdata)
+    event = next(e for e in overview.glance.events(TODAY) if e["country"] == "France")
+    assert "not any one party" in overview.detail_html(event, 0.4) and "not any one party" in overview.country_head_html("France", [], 18)

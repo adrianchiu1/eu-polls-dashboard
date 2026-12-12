@@ -205,8 +205,11 @@ records access details and what was and was not verified.
 ## 5. Dashboard layout
 
 The Streamlit app opens on one navigation row: the title, a country picker listing the 18 countries
-(type to find one), and Overview and Method. The Appendix is linked from the foot of every page. The
-open page is the `tab` query parameter, so `?tab=France` opens France. Every country tab
+(type to find one), and Overview, Polls and Method. The picker chooses the country for every page:
+on the Overview its line in the river and its rows in the calendar are marked and the panel lists its
+elections; Polls is its country tab. The Appendix is linked from the foot of every page. The view is
+in the address: `?tab=France` opens France's polls, `?tab=Overview&country=France` the Overview with
+France marked. Every country line in the river names itself on hover, and a click chooses it. Every country tab
 reads top-down in the same six zones.
 
 | Zone | Shows | Variants |
@@ -226,7 +229,7 @@ The two extra tabs carry what does not belong to one country:
 - **Overview.** The landing page. One timeline running down the page: the river of opinion (where
   party support has sat on a left-right scale since 1999, as a population-weighted band across the
   countries, with each country's line behind it), a rule for today, and beneath it the contests of
-  the next 18 months, each placed at its country's current position. Issue tiles switch the scale
+  the next 18 months, each placed at its country's current position and labelled with that country and position, then who leads its polls in lighter text where there is room (France +0.5 · Le Pen @ 31%). Issue tiles switch the scale
   between overall left-right, economy, social values, immigration and EU integration. Choosing a
   contest shows its latest polling beside the chart. Below: the calendar as a table, its country names linking to
   their tabs (`?tab=<country name>` opens any tab by address).
