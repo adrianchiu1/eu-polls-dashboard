@@ -385,6 +385,16 @@ def europe_timeline(river: pd.DataFrame, lines: dict[str, list[tuple]], rows: li
     lo, hi = min(placed), max(placed)
     names_left = lo - 96 >= width - 8 - hi - 104
     start = 8 if names_left else hi + 16
+    # On the left the names hang from the plot's edge. On the right they hang from the rightmost mark,
+    # in scale units plus a pixel offset, so they stay clear of the marks however wide the chart is drawn.
+    hi_v = max([r["x"] for r in rows if r.get("x") is not None] or [0.0])
+
+    def name(cy, label, offset, **kw):
+        if names_left:
+            text(0, cy, label, xref="paper", shift=8 + offset - g["left_px"], **kw)
+        else:
+            text(hi_v, cy, label, shift=16 + offset, **kw)
+
     cap = max(14, min(36, int(((lo - 14 if names_left else width - 8) - (start + 88)) / 6.5)))
     mx, my, msym, msize, mfill, mline, mdata = [], [], [], [], [], [], []
     hx, hy, hdata = [], [], []
@@ -401,17 +411,16 @@ def europe_timeline(river: pd.DataFrame, lines: dict[str, list[tuple]], rows: li
         label = r["label"] if len(r["label"]) <= room else r["label"][:room - 1] + "…"
         note, v = r["note"], r.get("x")
         hover = f"<b>{r['label']}</b><br>{when} · {note}<br>Click for its polling"
-        text(0, cy, when, xref="paper", shift=start - g["left_px"])
-        text(0, cy, f"<b>{label}</b>" if r["national"] and not dim else label, xref="paper",
-             shift=start + 88 - g["left_px"], ink=not dim, size=12.5)
+        name(cy, when, 0)
+        name(cy, f"<b>{label}</b>" if r["national"] and not dim else label, 88, ink=not dim, size=12.5)
         if v is None:
             if names_left:
                 text(0, cy, f"no position · {note}", shift=12, halo=True)
             else:
-                text(0, cy, f"no position · {note}", xref="paper", anchor="right", shift=start - 16 - g["left_px"], halo=True)
+                text(hi_v, cy, f"no position · {note}", anchor="right", halo=True)
         else:
-            x0 = (min(px(-0.9), lo - 8) if names_left else start - 8)
-            fig.add_shape(type="line", xref="x", yref="y", x0=(x0 - g["left_px"]) / plot_px * 10 - 5, x1=v, y0=cy, y1=cy,
+            x0 = (min(px(-0.9), lo - 8) - g["left_px"]) / plot_px * 10 - 5 if names_left else hi_v
+            fig.add_shape(type="line", xref="x", yref="y", x0=x0, x1=v, y0=cy, y1=cy,
                           line=dict(color=GRID, width=1), layer="below")
             if not names_left and r.get("count", 1) > 1 and px(v) - 12 - len(note) * 6.6 < 4:
                 note = f"{note.split(', ')[0]} of {r['count']}"

@@ -347,3 +347,14 @@ def test_every_country_line_names_itself_and_a_chosen_country_stands_out():
     tinted = [s for s in spain.layout.shapes if s.fillcolor == charts.TINT]
     rows = overview.glance.calendar_rows(overview.glance.events(TODAY))
     assert len(tinted) == sum(r["country"] == "Spain" for r in rows) > 0
+
+
+def test_calendar_names_on_the_right_hang_from_the_rightmost_mark():
+    """The EU view puts the marks on the left and the names on the right. The names are placed in scale
+    units from the rightmost mark, so a wider chart cannot slide the marks under them."""
+    fig = overview.timeline(TODAY, overview.data.DATA, "eu")
+    marks = next(t for t in fig.data if t.name == "elections")
+    names = [a for a in fig.layout.annotations if a.xref == "x" and a.yref == "y" and a.xanchor == "left" and (a.xshift or 0) >= 16
+             and a.x == max(marks.x)]
+    rows = overview.glance.calendar_rows(overview.glance.events(TODAY))
+    assert len(names) == 2 * len(rows)                      # a date and a name per row, all right of every mark
