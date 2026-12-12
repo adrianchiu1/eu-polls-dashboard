@@ -280,13 +280,16 @@ def _short_day(day, year: bool = True) -> str:
 
 
 def europe_timeline(river: pd.DataFrame, lines: dict[str, list[tuple]], rows: list[dict], today, scale: dict,
-                    highlight: str | None = None, selected: str | None = None, plot_px: int = 640) -> go.Figure:
+                    highlight: str | None = None, selected: str | None = None, plot_px: int = 640,
+                    focus: str | None = None) -> go.Figure:
     """One timeline running down the page: the river of opinion from 1999 to today, a Today rule, then
     the election calendar on the same horizontal scale (-5 to +5).
 
     river: t (decimal year) and q10, q25, q50, q75, q90. lines: country name -> [(t, value, ...)], drawn
-    faint behind the band; `highlight` names the one drawn in the accent.
-    rows: calendar rows in date order, each with key, date, firm (False draws a hollow mark), national
+    faint behind the band, each naming itself on hover and carrying "country:<name>" as customdata, so
+    a click names its country; `highlight` names the one drawn in the accent.
+    `focus` is a country name: its calendar rows are tinted and the other rows recede.
+    rows: calendar rows in date order, each with key, country, date, firm (False draws a hollow mark), national
     (a larger mark), label, note, days (from today), count (contests sharing the row) and x (the
     country's position today, or None for "no position").
     scale: caption, low, high (the names of the two ends). `selected` is the key of the chosen row.
@@ -314,14 +317,13 @@ def europe_timeline(river: pd.DataFrame, lines: dict[str, list[tuple]], rows: li
             fig.add_trace(go.Scatter(
                 x=list(river[lo]) + list(river[hi])[::-1], y=ys + ys[::-1], mode="lines", fill="toself",
                 line=dict(width=0), fillcolor=f"rgba(138,151,171,{opacity})", hoverinfo="skip", name=f"band {lo}-{hi}"))
-    xs, yy = [], []
     for name, pts in lines.items():
         if name == highlight or len(pts) < 2:
             continue
-        xs += [p[1] for p in pts] + [None]
-        yy += [y(p[0]) for p in pts] + [None]
-    fig.add_trace(go.Scatter(x=xs, y=yy, mode="lines", line=dict(color=QUIET, width=1), opacity=0.45,
-                             hoverinfo="skip", name="countries"))
+        fig.add_trace(go.Scatter(                            # one trace per country, so each line can name itself
+            x=[p[1] for p in pts], y=[y(p[0]) for p in pts], mode="lines", line=dict(color=QUIET, width=1), opacity=0.45,
+            name=name, customdata=[[f"country:{name}", f"{int(p[0])}", _lean(p[1])] for p in pts],
+            hovertemplate=f"{name}, %{{customdata[1]}}: %{{customdata[2]}}<extra></extra>"))
     if not river.empty:
         fig.add_trace(go.Scatter(
             x=river["q50"], y=ys, mode="lines", line=dict(color=INK, width=2), name="median",
@@ -331,8 +333,8 @@ def europe_timeline(river: pd.DataFrame, lines: dict[str, list[tuple]], rows: li
         pts = lines[highlight]
         fig.add_trace(go.Scatter(
             x=[p[1] for p in pts], y=[y(p[0]) for p in pts], mode="lines", line=dict(color=ACCENT, width=2.2),
-            name="selected country", customdata=[[f"{int(p[0])}", _lean(p[1])] for p in pts],
-            hovertemplate=f"{highlight}, %{{customdata[0]}}: %{{customdata[1]}}<extra></extra>"))
+            name="selected country", customdata=[[f"country:{highlight}", f"{int(p[0])}", _lean(p[1])] for p in pts],
+            hovertemplate=f"{highlight}, %{{customdata[1]}}: %{{customdata[2]}}<extra></extra>"))
 
     def text(x, yv, label, *, xref="x", yref="y", anchor="left", shift=0, bold=False, ink=False, size=12, halo=False):
         fig.add_annotation(
@@ -389,7 +391,9 @@ def europe_timeline(river: pd.DataFrame, lines: dict[str, list[tuple]], rows: li
     for i, r in enumerate(rows):
         cy = cal_top + i * row_h + row_h / 2
         on = r["key"] == selected
-        if on:
+        mine = focus is not None and r.get("country") == focus
+        dim = focus is not None and not mine and not on
+        if on or mine:
             fig.add_shape(type="rect", xref="paper", yref="y", x0=left_edge, x1=1, y0=cy - row_h / 2, y1=cy + row_h / 2,
                           fillcolor=TINT, line=dict(width=0), layer="below")
         when = ("" if r["firm"] else "by ") + _short_day(r["date"])
@@ -398,8 +402,8 @@ def europe_timeline(river: pd.DataFrame, lines: dict[str, list[tuple]], rows: li
         note, v = r["note"], r.get("x")
         hover = f"<b>{r['label']}</b><br>{when} · {note}<br>Click for its polling"
         text(0, cy, when, xref="paper", shift=start - g["left_px"])
-        text(0, cy, f"<b>{label}</b>" if r["national"] else label, xref="paper", shift=start + 88 - g["left_px"], ink=True,
-             size=12.5)
+        text(0, cy, f"<b>{label}</b>" if r["national"] and not dim else label, xref="paper",
+             shift=start + 88 - g["left_px"], ink=not dim, size=12.5)
         if v is None:
             if names_left:
                 text(0, cy, f"no position · {note}", shift=12, halo=True)
@@ -417,7 +421,7 @@ def europe_timeline(river: pd.DataFrame, lines: dict[str, list[tuple]], rows: li
                 text(v, cy, fits[0], shift=12, halo=True)
             else:
                 text(v, cy, note, anchor="right", shift=-12, halo=True)
-            colour = ACCENT if on else INK
+            colour = ACCENT if on else QUIET if dim else INK
             mx.append(v), my.append(cy), msym.append("circle"), msize.append(12 if r["national"] else 9)
             mfill.append(colour if r["firm"] else SURFACE), mline.append(colour), mdata.append([r["key"], hover])
         for step in range(21):                               # the strip that makes the whole row a target

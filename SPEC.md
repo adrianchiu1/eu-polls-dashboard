@@ -205,8 +205,11 @@ records access details and what was and was not verified.
 ## 5. Dashboard layout
 
 The Streamlit app opens on one navigation row: the title, a country picker listing the 18 countries
-(type to find one), and Overview and Method. The Appendix is linked from the foot of every page. The
-open page is the `tab` query parameter, so `?tab=France` opens France. Every country tab
+(type to find one), and Overview, Polls and Method. The picker chooses the country for every page:
+on the Overview its line in the river and its rows in the calendar are marked and the panel lists its
+elections; Polls is its country tab. The Appendix is linked from the foot of every page. The view is
+in the address: `?tab=France` opens France's polls, `?tab=Overview&country=France` the Overview with
+France marked. Every country line in the river names itself on hover, and a click chooses it. Every country tab
 reads top-down in the same six zones.
 
 | Zone | Shows | Variants |

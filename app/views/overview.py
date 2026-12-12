@@ -151,19 +151,21 @@ def detail_html(event: dict, position: float | None, has_scale: bool = True) -> 
 
 def chart_rows(rows: list[dict], now: dict[str, float]) -> list[dict]:
     """Calendar rows as the chart takes them: each with its country's position today on the view."""
-    return [dict(key=r["key"], date=r["date"], days=r["days"], firm=r["firm"], national=r["national"], label=r["label"],
+    return [dict(key=r["key"], country=r["country"], date=r["date"], days=r["days"], firm=r["firm"], national=r["national"], label=r["label"],
                  note=r["note"], count=len(r["items"]), x=now.get(r["cc"])) for r in rows]
 
 
-def timeline(today: dt.date, data_dir: Path, dim: str, selected: str | None = None):
-    """The timeline figure for one view, with the chosen election's row and country marked."""
+def timeline(today: dt.date, data_dir: Path, dim: str, selected: str | None = None, focus: str | None = None):
+    """The timeline figure for one view, with the chosen election's row and country marked. `focus` is
+    a country name: its line is drawn in the accent (unless an election of another country is chosen)
+    and its calendar rows stand out."""
     view = glance.views(today, data_dir)[dim]
     names = {c["code"]: c["name"] for c in config.countries()}
     rows = glance.calendar_rows(glance.events(today, data_dir))
     row, _ = glance.find(rows, selected)
     return charts.europe_timeline(
         view["river"], {names[cc]: pts for cc, pts in view["lines"].items() if cc in names}, chart_rows(rows, view["now"]),
-        today, scale_of(dim), highlight=row["country"] if row else None, selected=row["key"] if row else None)
+        today, scale_of(dim), highlight=row["country"] if row else focus, selected=row["key"] if row else None, focus=focus)
 
 
 RIVER_CREDIT = ('<p class="rg-muted gl-small">Positions: Chapel Hill Expert Survey trend file 1999–2024. Polls: Wikipedia '
@@ -215,7 +217,7 @@ def page_html(today: dt.date | None = None, data_dir: Path = data.DATA) -> str:
 
 
 LAYOUT = [4, 15, 7]            # rail, chart, panel
-SEL, DIM, TAB = "glance_sel", "lean", "tab"
+SEL, DIM, PAGE, COUNTRY = "glance_sel", "lean", "page", "country"
 
 
 def _choose(key: str | None) -> None:
@@ -225,10 +227,17 @@ def _choose(key: str | None) -> None:
 
 
 def _open_tab(country: str) -> None:
-    """The open page is the `tab` key (app/streamlit_app.py); setting it opens that country."""
+    """Open a country's polls: the app's navigation reads these two keys (app/streamlit_app.py)."""
     import streamlit as st
 
-    st.session_state[TAB] = country
+    st.session_state[COUNTRY], st.session_state[PAGE] = country, "Polls"
+
+
+def country_head_html(country: str, rows: list[dict], months: int) -> str:
+    n = sum(len(r["items"]) for r in rows)
+    what = (f"{_plural(n, 'election')} in the next {months} months. Its line is marked in the river and its rows "
+            "in the calendar." if n else f"No election in the next {months} months. Its line is marked in the river.")
+    return f'<div class="rg"><h3 class="gl-h">{escape(country)}</h3><p class="rg-muted gl-small">{what}</p></div>'
 
 
 def _clicked(chart_key: str) -> None:
@@ -239,12 +248,17 @@ def _clicked(chart_key: str) -> None:
     for point in (state.get("selection") or {}).get("points", []):
         tag = point.get("customdata")
         key = tag[0] if isinstance(tag, (list, tuple)) and tag else tag
+        if isinstance(key, str) and key.startswith("country:"):           # a country's line: focus on that country
+            st.session_state[COUNTRY], st.session_state[SEL] = key.split(":", 1)[1], None
+            return
         if isinstance(key, str) and (key.startswith("group:") or "-" in key):
             st.session_state[SEL] = None if st.session_state.get(SEL) == key else key
             return
 
 
-def render() -> None:
+def render(focus: str | None = None) -> None:
+    """`focus` is the country chosen in the app's picker: its line and calendar rows are marked, and the
+    panel lists its elections until one is chosen."""
     import streamlit as st
 
     today = dt.datetime.now(dt.timezone.utc).date()
@@ -277,13 +291,29 @@ def render() -> None:
     with side:
         st.selectbox("Election", list(names), format_func=names.get, key=SEL, index=None,
                      placeholder="Choose an election, or click one under the river")
-        if row is None:
+        if row is None and focus:
+            mine = [r for r in rows if r["country"] == focus]
+            st.html(country_head_html(focus, mine, months))
+            st.button(f"Open {focus}’s polls →", key="glance-polls", on_click=_open_tab, args=(focus,))
+            for r in mine:
+                if len(r["items"]) > 1:
+                    st.button(f"{components.fmt_date(r['date'])} · {len(r['items'])} regional elections · {r['note']}",
+                              key=f"glance-grp-{r['key']}", type="tertiary", on_click=_choose, args=(r["key"],))
+                    continue
+                e = r["items"][0]
+                if e["meta"]:
+                    st.html(next_card_html(e))
+                    st.button("Show full polling", key=f"glance-mine-{e['id']}", on_click=_choose, args=(e["id"],))
+                else:
+                    st.button(f"{components.fmt_date(r['date'])} · {glance.title(e)} · not yet polled",
+                              key=f"glance-mine-{e['id']}", type="tertiary", on_click=_choose, args=(e["id"],))
+        elif row is None:
             st.html(next_head_html())
             for e in glance.next_up(events):
                 st.html(next_card_html(e))
                 st.button("Show full polling", key=f"glance-next-{e['id']}", on_click=_choose, args=(e["id"],))
         else:
-            st.button("← Next up", key="glance-back", type="tertiary", on_click=_choose, args=(None,))
+            st.button(f"← {focus}" if focus else "← Next up", key="glance-back", type="tertiary", on_click=_choose, args=(None,))
             if event is None:
                 st.html(group_head_html(row))
                 for e in row["items"]:
@@ -297,8 +327,8 @@ def render() -> None:
                          else f"See {event['country']}’s national polling →")
                 st.button(label, key="glance-open", on_click=_open_tab, args=(event["country"],))
     with middle:
-        chart_key = f"glance-{dim}-{selected}"               # a new chart per choice, so every click is a fresh one
-        st.plotly_chart(timeline(today, data.DATA, dim, selected), key=chart_key, config=PLOTLY_CONFIG,
+        chart_key = f"glance-{dim}-{selected}-{focus}"       # a new chart per choice, so every click is a fresh one
+        st.plotly_chart(timeline(today, data.DATA, dim, selected, focus), key=chart_key, config=PLOTLY_CONFIG,
                         on_select=lambda: _clicked(chart_key), selection_mode="points")
         st.html(f'<div class="rg">{RIVER_CREDIT}</div>')
     to_streamlit(lower_blocks(today, data.DATA, river=True))
