@@ -358,3 +358,17 @@ def test_calendar_names_on_the_right_hang_from_the_rightmost_mark():
              and a.x == max(marks.x)]
     rows = overview.glance.calendar_rows(overview.glance.events(TODAY))
     assert len(names) == 2 * len(rows)                      # a date and a name per row, all right of every mark
+
+
+def test_calendar_marks_are_labelled_with_the_country_not_the_poll_leader():
+    """A mark is its country's position, so the words beside it are the country and the position; the
+    chosen country's line says it is all parties combined."""
+    fig = overview.timeline(TODAY, overview.data.DATA, "overall", focus="France")
+    texts = [a.text for a in fig.layout.annotations]
+    assert any(t.startswith("France +") or t.startswith("France −") for t in texts)
+    assert not any("leads" in t or "%" in t for t in texts)                       # leaders are on hover only
+    assert any("all parties, weighted by support" in t for t in texts) and any("all parties combined" in t for t in texts)
+    marks = next(t for t in fig.data if t.name == "elections")
+    assert all("Polls: " in d[1] and "as a whole sits at" in d[1] for d in marks.customdata)
+    event = next(e for e in overview.glance.events(TODAY) if e["country"] == "France")
+    assert "not any one party" in overview.detail_html(event, 0.4) and "not any one party" in overview.country_head_html("France", [], 18)

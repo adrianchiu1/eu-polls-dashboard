@@ -143,7 +143,7 @@ def detail_html(event: dict, position: float | None, has_scale: bool = True) -> 
         out.append('<p><b>Not yet polled.</b> <span class="rg-muted">No polls for this contest so far.</span></p>')
     if position is not None:
         out.append(f'<p class="gl-small">{escape(event["country"])} sits at <b>{_lean(position)}</b> on this scale today'
-                   f'{"" if event["tier"] == "national" else " (national position)"}.</p>')
+                   f'{"" if event["tier"] == "national" else " (national position)"}. {WHOLE_COUNTRY}</p>')
     elif has_scale:
         out.append(f'<p class="rg-muted gl-small">{escape(event["country"])} has no position on this scale.</p>')
     return "".join(out) + "</div>"
@@ -233,11 +233,17 @@ def _open_tab(country: str) -> None:
     st.session_state[COUNTRY], st.session_state[PAGE] = country, "Polls"
 
 
+WHOLE_COUNTRY = ("That is the average of all parties' positions, each counted by its support in the polls. "
+                 "It is the country as a whole, not any one party.")
+
+
 def country_head_html(country: str, rows: list[dict], months: int) -> str:
     n = sum(len(r["items"]) for r in rows)
     what = (f"{_plural(n, 'election')} in the next {months} months. Its line is marked in the river and its rows "
             "in the calendar." if n else f"No election in the next {months} months. Its line is marked in the river.")
-    return f'<div class="rg"><h3 class="gl-h">{escape(country)}</h3><p class="rg-muted gl-small">{what}</p></div>'
+    return (f'<div class="rg"><h3 class="gl-h">{escape(country)}</h3><p class="rg-muted gl-small">{what}</p>'
+            f'<p class="gl-small">The blue line is {escape(country)} as a whole: the average of all parties\' positions, '
+            "each counted by its support in the polls. It is not any one party.</p></div>")
 
 
 def _clicked(chart_key: str) -> None:

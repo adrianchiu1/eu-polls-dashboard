@@ -290,8 +290,9 @@ def europe_timeline(river: pd.DataFrame, lines: dict[str, list[tuple]], rows: li
     a click names its country; `highlight` names the one drawn in the accent.
     `focus` is a country name: its calendar rows are tinted and the other rows recede.
     rows: calendar rows in date order, each with key, country, date, firm (False draws a hollow mark), national
-    (a larger mark), label, note, days (from today), count (contests sharing the row) and x (the
-    country's position today, or None for "no position").
+    (a larger mark), label, note (who leads its polls; shown on hover), days (from today), count
+    (contests sharing the row) and x (the country's position today, or None for "no position"). The
+    words beside a mark are the country and that position.
     scale: caption, low, high (the names of the two ends). `selected` is the key of the chosen row.
     Marks and the row strip behind them carry the row key as customdata, so a click names its row.
     `plot_px` is the plot width the labels are laid out for; the figure itself stretches.
@@ -342,6 +343,13 @@ def europe_timeline(river: pd.DataFrame, lines: dict[str, list[tuple]], rows: li
             xanchor=anchor, yanchor="middle", xshift=shift, font=dict(color=INK if ink or bold else MUTED, size=size),
             bgcolor=SURFACE if halo else None, borderpad=1)
 
+    # The accent line is the whole country, not a party: say so where the line reaches today.
+    if highlight and len(lines.get(highlight, [])) > 1:
+        end = lines[highlight][-1][1]
+        right = end < 1.5
+        text(end, rh - 11, f"<b>{highlight}</b>: all parties, weighted by support", anchor="left" if right else "right",
+             shift=10 if right else -10, ink=True, halo=True)
+
     # The scale's header: its name, a two-headed arrow naming both ends, the numbers beneath, then the key.
     arrow = above(56)
     fig.add_shape(type="line", xref="x", yref="paper", x0=-4.9, x1=4.9, y0=arrow, y1=arrow, line=dict(color=INK, width=1.5))
@@ -356,7 +364,7 @@ def europe_timeline(river: pd.DataFrame, lines: dict[str, list[tuple]], rows: li
     key = (f'<span style="color:{RIVER}">■</span> <b>Europe</b>  <span style="color:{MUTED}">middle half, '
            "middle four fifths, median</span>")
     if highlight and len(lines.get(highlight, [])) > 1:
-        key += f'   <span style="color:{ACCENT}">●</span> <b>{highlight}</b>'
+        key += f'   <span style="color:{ACCENT}">●</span> <b>{highlight}</b>, all parties combined'
     fig.add_annotation(x=0, y=above(12), xref="paper", yref="paper", text=key, showarrow=False, xanchor="left",
                        yanchor="middle", font=dict(color=INK, size=12))
 
@@ -409,27 +417,28 @@ def europe_timeline(river: pd.DataFrame, lines: dict[str, list[tuple]], rows: li
         when = ("" if r["firm"] else "by ") + _short_day(r["date"])
         room = cap if not r["national"] else int(cap * 0.9)   # bold runs wider
         label = r["label"] if len(r["label"]) <= room else r["label"][:room - 1] + "…"
-        note, v = r["note"], r.get("x")
-        hover = f"<b>{r['label']}</b><br>{when} · {note}<br>Click for its polling"
+        # The mark is the country's position, so the words beside it name the country and that position.
+        # Who leads the polls is on hover and in the panel, away from the mark it does not describe.
+        note, v, land = r["note"], r.get("x"), r.get("country") or ""
+        place = f"{land} {_lean(v)}".strip() if v is not None else "no position"
+        sits = (f"{land} as a whole sits at {_lean(v)} on this scale" if v is not None
+                else f"{land} has no position on this scale")
+        hover = f"<b>{r['label']}</b><br>{when}<br>Polls: {note}<br>{sits}<br>Click for its polling"
         name(cy, when, 0)
         name(cy, f"<b>{label}</b>" if r["national"] and not dim else label, 88, ink=not dim, size=12.5)
         if v is None:
             if names_left:
-                text(0, cy, f"no position · {note}", shift=12, halo=True)
+                text(0, cy, f"{land} · no position", shift=12, halo=True)
             else:
-                text(hi_v, cy, f"no position · {note}", anchor="right", halo=True)
+                text(hi_v, cy, f"{land} · no position", anchor="right", halo=True)
         else:
             x0 = (min(px(-0.9), lo - 8) - g["left_px"]) / plot_px * 10 - 5 if names_left else hi_v
             fig.add_shape(type="line", xref="x", yref="y", x0=x0, x1=v, y0=cy, y1=cy,
                           line=dict(color=GRID, width=1), layer="below")
-            if not names_left and r.get("count", 1) > 1 and px(v) - 12 - len(note) * 6.6 < 4:
-                note = f"{note.split(', ')[0]} of {r['count']}"
-            brief = f"{note.split(', ')[0]} of {r['count']}" if r.get("count", 1) > 1 and ", " in note else note
-            fits = [n for n in (note, brief) if names_left and px(v) + 12 + len(n) * 6.6 < width - 4]
-            if fits:
-                text(v, cy, fits[0], shift=12, halo=True)
+            if names_left and px(v) + 12 + len(place) * 6.6 < width - 4:
+                text(v, cy, place, shift=12, halo=True, ink=mine or on)
             else:
-                text(v, cy, note, anchor="right", shift=-12, halo=True)
+                text(v, cy, place, anchor="right", shift=-12, halo=True, ink=mine or on)
             colour = ACCENT if on else QUIET if dim else INK
             mx.append(v), my.append(cy), msym.append("circle"), msize.append(12 if r["national"] else 9)
             mfill.append(colour if r["firm"] else SURFACE), mline.append(colour), mdata.append([r["key"], hover])
