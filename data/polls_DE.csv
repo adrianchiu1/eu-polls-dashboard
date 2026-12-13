@@ -1,4 +1,12 @@
 poll_id,contest_id,round,lineup_id,is_headline_lineup,pollster,client,fieldwork_start,fieldwork_end,sample_size,method,party_id,value,unit,flags,region,source_url,adapter,source_rev,retrieved_at
+a6afccf2125e,de-parl-2029,1,default,True,INSA,BILD am Sonntag,2026-12-07,2026-12-11,1204,Telefon & Online,de-afd,29.0,pct,,,https://dawum.de/Bundestag/,dawum,2026-12-13T14:58:00+01:00,2026-12-13T19:55:44Z
+a6afccf2125e,de-parl-2029,1,default,True,INSA,BILD am Sonntag,2026-12-07,2026-12-11,1204,Telefon & Online,de-bsw,3.0,pct,,,https://dawum.de/Bundestag/,dawum,2026-12-13T14:58:00+01:00,2026-12-13T19:55:44Z
+a6afccf2125e,de-parl-2029,1,default,True,INSA,BILD am Sonntag,2026-12-07,2026-12-11,1204,Telefon & Online,de-fdp,3.0,pct,,,https://dawum.de/Bundestag/,dawum,2026-12-13T14:58:00+01:00,2026-12-13T19:55:44Z
+a6afccf2125e,de-parl-2029,1,default,True,INSA,BILD am Sonntag,2026-12-07,2026-12-11,1204,Telefon & Online,de-gruene,14.0,pct,,,https://dawum.de/Bundestag/,dawum,2026-12-13T14:58:00+01:00,2026-12-13T19:55:44Z
+a6afccf2125e,de-parl-2029,1,default,True,INSA,BILD am Sonntag,2026-12-07,2026-12-11,1204,Telefon & Online,de-linke,10.0,pct,,,https://dawum.de/Bundestag/,dawum,2026-12-13T14:58:00+01:00,2026-12-13T19:55:44Z
+a6afccf2125e,de-parl-2029,1,default,True,INSA,BILD am Sonntag,2026-12-07,2026-12-11,1204,Telefon & Online,de-spd,15.0,pct,,,https://dawum.de/Bundestag/,dawum,2026-12-13T14:58:00+01:00,2026-12-13T19:55:44Z
+a6afccf2125e,de-parl-2029,1,default,True,INSA,BILD am Sonntag,2026-12-07,2026-12-11,1204,Telefon & Online,de-union,19.0,pct,,,https://dawum.de/Bundestag/,dawum,2026-12-13T14:58:00+01:00,2026-12-13T19:55:44Z
+a6afccf2125e,de-parl-2029,1,default,True,INSA,BILD am Sonntag,2026-12-07,2026-12-11,1204,Telefon & Online,others,7.0,pct,,,https://dawum.de/Bundestag/,dawum,2026-12-13T14:58:00+01:00,2026-12-13T19:55:44Z
 6c2b00b461db,de-parl-2029,1,default,True,Forschungsgruppe Wahlen,ZDF-Politbarometer,2026-12-07,2026-12-09,1285,Telefon & Online,de-afd,28.0,pct,,,https://dawum.de/Bundestag/,dawum,2026-12-10T16:01:01+01:00,2026-12-10T20:52:46Z
 6c2b00b461db,de-parl-2029,1,default,True,Forschungsgruppe Wahlen,ZDF-Politbarometer,2026-12-07,2026-12-09,1285,Telefon & Online,de-fdp,3.0,pct,,,https://dawum.de/Bundestag/,dawum,2026-12-10T16:01:01+01:00,2026-12-10T20:52:46Z
 6c2b00b461db,de-parl-2029,1,default,True,Forschungsgruppe Wahlen,ZDF-Politbarometer,2026-12-07,2026-12-09,1285,Telefon & Online,de-gruene,16.0,pct,,,https://dawum.de/Bundestag/,dawum,2026-12-10T16:01:01+01:00,2026-12-10T20:52:46Z

@@ -1318,3 +1318,9 @@ hu-parl-2030,default,1,2026-12-12,hu-fidesz-kdnp,25.6667,3,3,30,unweighted,unwei
 hu-parl-2030,default,1,2026-12-12,hu-mh,8.6667,3,3,30,unweighted,unweighted_no_volatility
 hu-parl-2030,default,1,2026-12-12,hu-tisza,62.6667,3,3,30,unweighted,unweighted_no_volatility
 hu-parl-2030,default,1,2026-12-12,others,3.3333,3,3,30,unweighted,unweighted_no_volatility
+hu-parl-2030,default,1,2026-12-13,hu-dk,1.0,7,7,60,unweighted,low_coverage;unweighted_no_volatility
+hu-parl-2030,default,1,2026-12-13,hu-fidesz-kdnp,24.1429,7,7,60,unweighted,low_coverage;unweighted_no_volatility
+hu-parl-2030,default,1,2026-12-13,hu-mh,8.4286,7,7,60,unweighted,low_coverage;unweighted_no_volatility
+hu-parl-2030,default,1,2026-12-13,hu-mkkp,2.0,7,7,60,unweighted,low_coverage;unweighted_no_volatility
+hu-parl-2030,default,1,2026-12-13,hu-tisza,64.7143,7,7,60,unweighted,low_coverage;unweighted_no_volatility
+hu-parl-2030,default,1,2026-12-13,others,2.2857,7,7,60,unweighted,low_coverage;unweighted_no_volatility
