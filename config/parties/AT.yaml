@@ -49,6 +49,8 @@ parties:
     partyfacts_id: 1659
     lr_score: 2.67
     lr_source: ches2024
+    aliases:
+    - GRÜNE
   - party_id: at-kpo
     type: party
     short: KPÖ
@@ -76,3 +78,11 @@ parties:
     lr_source: pending
     aliases:
     - LD A
+  - party_id: at-mfg
+    type: party
+    short: MFG
+    name: MFG Austria – People Freedom Fundamental Rights
+    colour: '#FF5824'
+    partyfacts_id: null
+    lr_score: null
+    lr_source: pending

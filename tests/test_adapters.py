@@ -60,12 +60,15 @@ def dawum_db():
     ("30– 31 Mar 2023", None, (dt.date(2023, 3, 30), dt.date(2023, 3, 31))),
     ("28 Oct – 2 Nov 2026", None, (dt.date(2026, 10, 28), dt.date(2026, 11, 2))),
     ("?–17 Nov", 2026, (None, dt.date(2026, 11, 17))),
+    ("22–24 & 27–29 Dec 2025", None, (dt.date(2025, 12, 22), dt.date(2025, 12, 29))),
+    ("28–30 Apr; 2–3 May 2025", None, (dt.date(2025, 4, 28), dt.date(2025, 5, 3))),
+    ("29–30 Dec & 2–3 Jan", 2026, (dt.date(2025, 12, 29), dt.date(2026, 1, 3))),
 ])
 def test_parse_dates(text, year, want):
     assert wikipedia.parse_dates(text, year) == want
 
 
-@pytest.mark.parametrize("text", ["18–20 Nov", "soon", "31 Feb 2026", ""])
+@pytest.mark.parametrize("text", ["18–20 Nov", "soon", "31 Feb 2026", "", "Mid-Feb & 3 Mar 2026", "1 & 2 & 3 Mar 2026"])
 def test_parse_dates_refuses_what_it_cannot_read(text):
     assert wikipedia.parse_dates(text, None if "Nov" in text else 2026) is None
 
@@ -101,7 +104,7 @@ EXPECT = {   # polls, pollsters, first and last fieldwork end in the pinned revi
     "at-parl-2029": (111, 7, dt.date(2024, 10, 1), dt.date(2026, 11, 10)),
     "pt-parl-2029": (50, 5, dt.date(2025, 6, 15), dt.date(2026, 11, 18)),
     "ie-parl-next": (45, 3, dt.date(2025, 1, 11), dt.date(2026, 10, 30)),
-    "gr-parl-2027": (339, 16, dt.date(2023, 9, 26), dt.date(2026, 11, 19)),
+    "gr-parl-2027": (341, 16, dt.date(2023, 9, 26), dt.date(2026, 11, 19)),
     "pl-parl-2027": (362, 14, dt.date(2023, 10, 22), dt.date(2026, 11, 19)),
     "hu-parl-2030": (34, 8, dt.date(2026, 4, 20), dt.date(2026, 11, 13)),
     "cz-parl-2029": (28, 5, dt.date(2026, 1, 7), dt.date(2026, 11, 3)),
@@ -122,6 +125,7 @@ EXPECT = {   # polls, pollsters, first and last fieldwork end in the pinned revi
     "uk-sub-wales-next": (3, 3, dt.date(2026, 8, 24), dt.date(2026, 9, 30)),
     "uk-sub-scotland-next": (11, 4, dt.date(2026, 6, 26), dt.date(2026, 10, 23)),
     "at-sub-tirol-2027": (4, 3, dt.date(2024, 12, 15), dt.date(2026, 7, 6)),
+    "at-sub-oberoesterreich-2027": (4, 2, dt.date(2024, 11, 30), dt.date(2026, 9, 20)),
 }
 
 
@@ -334,8 +338,8 @@ def test_swedishpolls():
 
 
 # ------------------------------------------------------------------ Phase 3 layouts
-def test_fourteen_subnational_contests_have_a_source():
-    assert len(PHASE3) == 14
+def test_fifteen_subnational_contests_have_a_source():
+    assert len(PHASE3) == 15
 
 
 def test_scotland_has_constituency_and_regional_panels(pulls):
@@ -355,3 +359,23 @@ def test_northern_ireland_skips_designation_totals(pulls):
 def test_spanish_regional_federations_count_as_the_national_party(pulls):
     d = pulls["es-sub-comunitat-valenciana-2027"].polls
     assert "es-psoe" in set(d["party_id"]) and "es-compromis" in set(d["party_id"])    # PSPV is the PSOE
+
+
+def test_upper_austria_splits_firm_and_client_and_flags_party_polls(pulls):
+    d = pulls["at-sub-oberoesterreich-2027"].polls
+    seen = d.drop_duplicates("poll_id").set_index("fieldwork_end")
+    assert set(d.pollster) == {"Spectra", "M&R Meinungsforschung"}
+    assert seen.loc[dt.date(2026, 9, 20), ["client", "flags"]].tolist() == ["ÖVP", "party_commissioned"]
+    assert seen.loc[dt.date(2026, 8, 28), ["client", "flags"]].tolist() == ["GRÜNE", "party_commissioned"]
+    assert seen.loc[dt.date(2025, 11, 22), ["client", "flags"]].tolist() == ["OÖN", ""]
+    assert "at-mfg" in set(d.party_id) and not pulls["at-sub-oberoesterreich-2027"].unmapped
+    res = pulls["at-sub-oberoesterreich-2027"].results
+    assert res is not None and res.set_index("party_id").vote_share["at-ovp"] == 37.6
+
+
+def test_greek_polls_with_fieldwork_in_two_spells_are_kept():
+    rev, html = wiki_fixture("gr-parl-2027")
+    assert "22–24 &amp; 27–29 Dec 2025" in html or "22–24 & 27–29 Dec 2025" in html
+    d = wiki_pull("gr-parl-2027").polls
+    ends = set(d.fieldwork_end)
+    assert dt.date(2025, 12, 29) in ends and dt.date(2025, 5, 3) in ends

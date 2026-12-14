@@ -7,7 +7,7 @@
 # priority: 1 is the primary source for the contest; higher numbers are cross-checks.
 # selector: for the wikipedia adapter, key=value pairs read by pipeline/adapters/wikipedia.py (its
 #           docstring lists the keys). Entries still in prose have no parser yet (Phase 3).
-# column_map: header label -> party id, or a role (pollster, date, sample, client, area, ignore),
+# column_map: header label -> party id, or a role (pollster, pollster+client, date, sample, client, area, ignore),
 #           for labels the party file's short names and aliases do not already cover.
 schema_version: 1
 sources:
@@ -143,7 +143,7 @@ sources:
   # ---------------------------------------------------------------- Italy (Wikipedia)
   - contest_id: it-parl-2027
     adapter: wikipedia
-    locator: Opinion polling for the next Italian general election
+    locator: Opinion polling for the 2027 Italian general election
     selector: top=Party vote; exclude=Graphical summary
     column_map: {}
     priority: 1
@@ -234,7 +234,7 @@ sources:
       Title resolved through the MediaWiki API on 2026-11-23 (revision 1386790578). O/I is Others and Independents, read as others.
   - contest_id: gr-parl-2027
     adapter: wikipedia
-    locator: Opinion polling for the next Greek parliamentary election
+    locator: Opinion polling for the 2027 Greek parliamentary election
     selector: top=Voting intention estimates; under=Polling; sums=partial
     priority: 1
     verified: true
@@ -242,7 +242,7 @@ sources:
       Title resolved through the MediaWiki API on 2026-11-23 (revision 1387055332). Vote estimates (judgement GR-001). No Others column, so share sums are not checked.
   - contest_id: pl-parl-2027
     adapter: wikipedia
-    locator: Opinion polling for the next Polish parliamentary election
+    locator: Opinion polling for the 2027 Polish parliamentary election
     selector: top=Poll results; exclude=Alternative scenarios; sums=partial
     column_map:
       "Don't know": ignore
@@ -294,7 +294,7 @@ sources:
   # ---------------------------------------------------------------- Phase 3: sub-national contests (Wikipedia)
   - contest_id: uk-sub-northern-ireland-2027
     adapter: wikipedia
-    locator: Next Northern Ireland Assembly election
+    locator: 2027 Northern Ireland Assembly election
     selector: top=Opinion polling; under=Voting intention
     column_map:
       "N": ignore
@@ -320,6 +320,17 @@ sources:
     verified: true
     notes: >-
       Title resolved through the MediaWiki API on 2026-11-24 (revision 1386573063). Polling sits inside the election article.
+  - contest_id: at-sub-oberoesterreich-2027
+    adapter: wikipedia
+    locator: 2027 Upper Austrian state election
+    selector: top=Opinion polling
+    column_map:
+      "Polling firm": pollster+client
+    priority: 1
+    verified: true
+    notes: >-
+      Title resolved through the MediaWiki API on 2026-12-14 (revision 1389947305). Polling sits inside the election article.
+      The firm and its client share one cell ("Spectra/OÖN"); two of the four polls are party-commissioned.
   - contest_id: at-sub-tirol-2027
     adapter: wikipedia
     locator: 2027 Tyrolean state election

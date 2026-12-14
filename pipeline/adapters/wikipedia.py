@@ -109,8 +109,24 @@ def _part(text: str):
 
 def parse_dates(text: str, default_year: int | None) -> tuple[dt.date | None, dt.date] | None:
     """'18–20 Nov', '31 Dec–3 Jan', '16 Nov 2026' to (start, end). The year comes from the cell, else
-    from the heading above the table; a range that wraps the new year starts the year before."""
+    from the heading above the table; a range that wraps the new year starts the year before.
+    '22–24 & 27–29 Dec 2025' and '28–30 Apr; 2–3 May 2025' run from the first day to the last."""
     t = re.sub(r"\[.*?\]", "", text).strip()
+    if re.search(r"[&;]", t):                            # fieldwork in two spells: first day to last day
+        spells = [s.strip() for s in re.split(r"[&;]", t)]
+        last = parse_dates(spells[-1], default_year)
+        first = re.match(rf"^(\d{{1,2}})(?:\s*{DASH}\s*\d{{1,2}})?\s*([A-Za-z]{{3,9}})?\.?$", spells[0])
+        if len(spells) != 2 or last is None or first is None:
+            return None
+        end_date = last[1]
+        month = MONTHS.get(first.group(2)[:3].lower()) if first.group(2) else end_date.month
+        if month is None:
+            return None
+        try:
+            start = dt.date(end_date.year - (month > end_date.month), month, int(first.group(1)))
+        except ValueError:
+            return None
+        return (start, end_date) if start <= end_date else None
     pieces = [p for p in re.split(rf"\s*{DASH}\s*", t) if p.strip()]
     if not 1 <= len(pieces) <= 2:
         return None
@@ -223,7 +239,7 @@ def classify(table: wikitable.Table, column_map: dict, resolver: Resolver, on: d
         mapped = cmap.get(norm_label(leaf)) if leaf else None
         if mapped is None and not leaf:
             mapped = next((cmap[norm_label(l)] for l in links if norm_label(l) in cmap), None)
-        if mapped in ROLE_WORDS:
+        if mapped in ROLE_WORDS or mapped == "pollster+client":   # the latter: "Firm/Client" in one cell
             out.append((mapped, None)); continue
         if mapped == model.OTHERS:
             out.append(("party", model.OTHERS)); continue

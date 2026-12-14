@@ -514,16 +514,18 @@ contests:
     kind: parliamentary
     body: Tweede Kamer
     territory: Netherlands
-    date: null
-    expected_window: "2029"
-    date_status: expected
+    date: 2030-05-15
+    date_status: fixed
     rounds: 1
     status: upcoming
     previous_date: 2025-10-29
-    source_url: https://www.everycrsreport.com/files/2026-02-26_R46858_05b0f97b2d304143cf4752c78cfa48b7c1380459.html
-    last_verified: 2026-11-23
+    source_url: https://www.kiesraad.nl/verkiezingen/tweede-kamer
+    last_verified: 2026-12-14
     verification: opened
-    notes: Minority cabinet; on watch (judgement NL-003).
+    notes: >-
+      "De volgende reguliere Tweede Kamerverkiezing is op 15 mei 2030" on the Kiesraad's page, read
+      14 Dec 2026. May, not March, because the municipal elections fall in March 2030. An early
+      election would replace this date. Minority cabinet; on watch (judgement NL-003).
   - contest_id: nl-sub-provincial-2027
     country: NL
     tier: subnational
@@ -598,6 +600,7 @@ contests:
     date_status: expected
     rounds: 1
     status: upcoming
+    previous_date: 2021-09-26
     source_url: https://www.tt.com/artikel/30944217/wahlen-in-einem-jahr-startet-der-landtagswahl-reigen
     last_verified: 2026-11-23
     verification: opened
