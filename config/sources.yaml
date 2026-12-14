@@ -7,7 +7,7 @@
 # priority: 1 is the primary source for the contest; higher numbers are cross-checks.
 # selector: for the wikipedia adapter, key=value pairs read by pipeline/adapters/wikipedia.py (its
 #           docstring lists the keys). Entries still in prose have no parser yet (Phase 3).
-# column_map: header label -> party id, or a role (pollster, date, sample, client, area, ignore),
+# column_map: header label -> party id, or a role (pollster, pollster+client, date, sample, client, area, ignore),
 #           for labels the party file's short names and aliases do not already cover.
 schema_version: 1
 sources:
@@ -320,6 +320,17 @@ sources:
     verified: true
     notes: >-
       Title resolved through the MediaWiki API on 2026-11-24 (revision 1386573063). Polling sits inside the election article.
+  - contest_id: at-sub-oberoesterreich-2027
+    adapter: wikipedia
+    locator: 2027 Upper Austrian state election
+    selector: top=Opinion polling
+    column_map:
+      "Polling firm": pollster+client
+    priority: 1
+    verified: true
+    notes: >-
+      Title resolved through the MediaWiki API on 2026-12-14 (revision 1389947305). Polling sits inside the election article.
+      The firm and its client share one cell ("Spectra/OÖN"); two of the four polls are party-commissioned.
   - contest_id: at-sub-tirol-2027
     adapter: wikipedia
     locator: 2027 Tyrolean state election

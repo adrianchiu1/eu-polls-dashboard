@@ -24,7 +24,7 @@ Wikipedia and SwedishPolls adapters, validation, the average and the daily runne
 `scripts/snapshot.py` renders the same pages. Belgium headlines three regional panels, the Netherlands
 is in seats, and six presidential-first tabs show "not yet polled" above their parliament.
 Sub-national sections cover the German Länder (DAWUM) and, from Wikipedia, Northern Ireland, Scotland
-(two panels), Wales, Tyrol and ten Spanish communities; the Dutch provinces, Upper Austria, the
+(two panels), Wales, Tyrol, Upper Austria and ten Spanish communities; the Dutch provinces, the
 Norwegian counties, Sicily and Åland have no article yet and read "not yet polled".
 The daily run also scans for review triggers (`pipeline/triggers.py`) and writes
 `data/review_queue.json`; the Appendix shows the queue, data freshness and the monthly review list in
