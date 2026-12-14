@@ -53,7 +53,7 @@ it voted on 13 Sep 2026 and still has no government.
 | IT | Chamber and Senate | By 22 Dec 2027 | Deadline; a spring 2027 vote is openly discussed | Sicily, autumn 2027 (date to confirm) |
 | SE | Riksdag | Sept 2030, or an extra election in early 2027 | Held 13 Sep 2026. Two of four prime-minister votes used; a fourth failure forces an election within three months | Regions vote with the Riksdag |
 | DE | Bundestag | Spring 2029 | Scheduled | Saarland and Schleswig-Holstein 18 Apr 2027; North Rhine-Westphalia 25 Apr 2027; Bremen 30 May 2027; Lower Saxony 26 Sep 2027; Bavaria and Hesse autumn 2028 |
-| NL | Tweede Kamer | 2029 | Scheduled; minority cabinet, on watch | Provincial States 17 Mar 2027, which decide the Senate |
+| NL | Tweede Kamer | 15 May 2030 | Scheduled; minority cabinet, on watch | Provincial States 17 Mar 2027, which decide the Senate |
 | AT | Nationalrat | Autumn 2029 | Scheduled | Upper Austria about 26 Sep 2027 and Tyrol about 10 Oct 2027 (likely, not fixed); Lower Austria, Carinthia and Salzburg early 2028 |
 | UK | House of Commons | By Aug 2029 | Scheduled | Northern Ireland Assembly 6 May 2027 |
 | NO | Storting | Sept 2029 | Scheduled | County councils 13 Sep 2027 |

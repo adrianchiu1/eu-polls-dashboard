@@ -492,7 +492,7 @@ judgements:
     country: NL
     scope: calendar
     question: Is an early Dutch general election likely enough to flag?
-    decision: Contest stays at its scheduled 2029 date with an on-watch flag.
+    decision: Contest stays at its scheduled date, 15 May 2030, with an on-watch flag.
     rationale: The cabinet is a minority one and the March 2027 provincial vote decides its Senate position.
     alternatives: []
     evidence: [config/contests.yaml nl-parl-next]
