@@ -1,4 +1,34 @@
 poll_id,contest_id,round,lineup_id,is_headline_lineup,pollster,client,fieldwork_start,fieldwork_end,sample_size,method,party_id,value,unit,flags,region,source_url,adapter,source_rev,retrieved_at
+1bb6aa357bb9,no-parl-2029,1,default,True,Norstat,,,2026-12-15,1000,,no-ap,19.7,pct,,,https://www.pollofpolls.no/?cmd=Maling&gallupid=5758,wikipedia,1391873468,2026-12-16T15:58:25Z
+1bb6aa357bb9,no-parl-2029,1,default,True,Norstat,,,2026-12-15,1000,,no-frp,35.1,pct,,,https://www.pollofpolls.no/?cmd=Maling&gallupid=5758,wikipedia,1391873468,2026-12-16T15:58:25Z
+1bb6aa357bb9,no-parl-2029,1,default,True,Norstat,,,2026-12-15,1000,,no-h,12.1,pct,,,https://www.pollofpolls.no/?cmd=Maling&gallupid=5758,wikipedia,1391873468,2026-12-16T15:58:25Z
+1bb6aa357bb9,no-parl-2029,1,default,True,Norstat,,,2026-12-15,1000,,no-krf,4.0,pct,,,https://www.pollofpolls.no/?cmd=Maling&gallupid=5758,wikipedia,1391873468,2026-12-16T15:58:25Z
+1bb6aa357bb9,no-parl-2029,1,default,True,Norstat,,,2026-12-15,1000,,no-mdg,4.9,pct,,,https://www.pollofpolls.no/?cmd=Maling&gallupid=5758,wikipedia,1391873468,2026-12-16T15:58:25Z
+1bb6aa357bb9,no-parl-2029,1,default,True,Norstat,,,2026-12-15,1000,,no-r,7.2,pct,,,https://www.pollofpolls.no/?cmd=Maling&gallupid=5758,wikipedia,1391873468,2026-12-16T15:58:25Z
+1bb6aa357bb9,no-parl-2029,1,default,True,Norstat,,,2026-12-15,1000,,no-sp,5.7,pct,,,https://www.pollofpolls.no/?cmd=Maling&gallupid=5758,wikipedia,1391873468,2026-12-16T15:58:25Z
+1bb6aa357bb9,no-parl-2029,1,default,True,Norstat,,,2026-12-15,1000,,no-sv,6.1,pct,,,https://www.pollofpolls.no/?cmd=Maling&gallupid=5758,wikipedia,1391873468,2026-12-16T15:58:25Z
+1bb6aa357bb9,no-parl-2029,1,default,True,Norstat,,,2026-12-15,1000,,no-v,2.3,pct,,,https://www.pollofpolls.no/?cmd=Maling&gallupid=5758,wikipedia,1391873468,2026-12-16T15:58:25Z
+1bb6aa357bb9,no-parl-2029,1,default,True,Norstat,,,2026-12-15,1000,,others,3.0,pct,,,https://www.pollofpolls.no/?cmd=Maling&gallupid=5758,wikipedia,1391873468,2026-12-16T15:58:25Z
+9c7a3eea985e,no-parl-2029,1,default,True,Respons Analyse,,2026-12-02,2026-12-07,1001,,no-ap,21.8,pct,,,https://www.pollofpolls.no/?cmd=Maling&gallupid=5752,wikipedia,1391873468,2026-12-16T15:58:25Z
+9c7a3eea985e,no-parl-2029,1,default,True,Respons Analyse,,2026-12-02,2026-12-07,1001,,no-frp,31.9,pct,,,https://www.pollofpolls.no/?cmd=Maling&gallupid=5752,wikipedia,1391873468,2026-12-16T15:58:25Z
+9c7a3eea985e,no-parl-2029,1,default,True,Respons Analyse,,2026-12-02,2026-12-07,1001,,no-h,15.0,pct,,,https://www.pollofpolls.no/?cmd=Maling&gallupid=5752,wikipedia,1391873468,2026-12-16T15:58:25Z
+9c7a3eea985e,no-parl-2029,1,default,True,Respons Analyse,,2026-12-02,2026-12-07,1001,,no-krf,3.3,pct,,,https://www.pollofpolls.no/?cmd=Maling&gallupid=5752,wikipedia,1391873468,2026-12-16T15:58:25Z
+9c7a3eea985e,no-parl-2029,1,default,True,Respons Analyse,,2026-12-02,2026-12-07,1001,,no-mdg,4.5,pct,,,https://www.pollofpolls.no/?cmd=Maling&gallupid=5752,wikipedia,1391873468,2026-12-16T15:58:25Z
+9c7a3eea985e,no-parl-2029,1,default,True,Respons Analyse,,2026-12-02,2026-12-07,1001,,no-r,7.7,pct,,,https://www.pollofpolls.no/?cmd=Maling&gallupid=5752,wikipedia,1391873468,2026-12-16T15:58:25Z
+9c7a3eea985e,no-parl-2029,1,default,True,Respons Analyse,,2026-12-02,2026-12-07,1001,,no-sp,5.3,pct,,,https://www.pollofpolls.no/?cmd=Maling&gallupid=5752,wikipedia,1391873468,2026-12-16T15:58:25Z
+9c7a3eea985e,no-parl-2029,1,default,True,Respons Analyse,,2026-12-02,2026-12-07,1001,,no-sv,6.1,pct,,,https://www.pollofpolls.no/?cmd=Maling&gallupid=5752,wikipedia,1391873468,2026-12-16T15:58:25Z
+9c7a3eea985e,no-parl-2029,1,default,True,Respons Analyse,,2026-12-02,2026-12-07,1001,,no-v,3.0,pct,,,https://www.pollofpolls.no/?cmd=Maling&gallupid=5752,wikipedia,1391873468,2026-12-16T15:58:25Z
+9c7a3eea985e,no-parl-2029,1,default,True,Respons Analyse,,2026-12-02,2026-12-07,1001,,others,1.5,pct,,,https://www.pollofpolls.no/?cmd=Maling&gallupid=5752,wikipedia,1391873468,2026-12-16T15:58:25Z
+82717679abed,no-parl-2029,1,default,True,Opinion,,2026-11-30,2026-12-06,1000,,no-ap,21.5,pct,,,https://www.pollofpolls.no/?cmd=Maling&gallupid=5753,wikipedia,1391873468,2026-12-16T15:58:25Z
+82717679abed,no-parl-2029,1,default,True,Opinion,,2026-11-30,2026-12-06,1000,,no-frp,30.4,pct,,,https://www.pollofpolls.no/?cmd=Maling&gallupid=5753,wikipedia,1391873468,2026-12-16T15:58:25Z
+82717679abed,no-parl-2029,1,default,True,Opinion,,2026-11-30,2026-12-06,1000,,no-h,14.0,pct,,,https://www.pollofpolls.no/?cmd=Maling&gallupid=5753,wikipedia,1391873468,2026-12-16T15:58:25Z
+82717679abed,no-parl-2029,1,default,True,Opinion,,2026-11-30,2026-12-06,1000,,no-krf,3.2,pct,,,https://www.pollofpolls.no/?cmd=Maling&gallupid=5753,wikipedia,1391873468,2026-12-16T15:58:25Z
+82717679abed,no-parl-2029,1,default,True,Opinion,,2026-11-30,2026-12-06,1000,,no-mdg,5.1,pct,,,https://www.pollofpolls.no/?cmd=Maling&gallupid=5753,wikipedia,1391873468,2026-12-16T15:58:25Z
+82717679abed,no-parl-2029,1,default,True,Opinion,,2026-11-30,2026-12-06,1000,,no-r,9.1,pct,,,https://www.pollofpolls.no/?cmd=Maling&gallupid=5753,wikipedia,1391873468,2026-12-16T15:58:25Z
+82717679abed,no-parl-2029,1,default,True,Opinion,,2026-11-30,2026-12-06,1000,,no-sp,5.5,pct,,,https://www.pollofpolls.no/?cmd=Maling&gallupid=5753,wikipedia,1391873468,2026-12-16T15:58:25Z
+82717679abed,no-parl-2029,1,default,True,Opinion,,2026-11-30,2026-12-06,1000,,no-sv,4.5,pct,,,https://www.pollofpolls.no/?cmd=Maling&gallupid=5753,wikipedia,1391873468,2026-12-16T15:58:25Z
+82717679abed,no-parl-2029,1,default,True,Opinion,,2026-11-30,2026-12-06,1000,,no-v,3.2,pct,,,https://www.pollofpolls.no/?cmd=Maling&gallupid=5753,wikipedia,1391873468,2026-12-16T15:58:25Z
+82717679abed,no-parl-2029,1,default,True,Opinion,,2026-11-30,2026-12-06,1000,,others,3.6,pct,,,https://www.pollofpolls.no/?cmd=Maling&gallupid=5753,wikipedia,1391873468,2026-12-16T15:58:25Z
 ac1bae63c970,no-parl-2029,1,default,True,Norfakta,,2026-12-01,2026-12-02,1003,,no-ap,23.5,pct,,,https://www.pollofpolls.no/?cmd=Maling&gallupid=5750,wikipedia,1390092904,2026-12-07T16:59:16Z
 ac1bae63c970,no-parl-2029,1,default,True,Norfakta,,2026-12-01,2026-12-02,1003,,no-frp,32.9,pct,,,https://www.pollofpolls.no/?cmd=Maling&gallupid=5750,wikipedia,1390092904,2026-12-07T16:59:16Z
 ac1bae63c970,no-parl-2029,1,default,True,Norfakta,,2026-12-01,2026-12-02,1003,,no-h,13.8,pct,,,https://www.pollofpolls.no/?cmd=Maling&gallupid=5750,wikipedia,1390092904,2026-12-07T16:59:16Z
