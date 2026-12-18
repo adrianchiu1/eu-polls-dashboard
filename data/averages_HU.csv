@@ -1350,3 +1350,9 @@ hu-parl-2030,default,1,2026-12-17,hu-mh,8.75,4,4,30,unweighted,unweighted_no_vol
 hu-parl-2030,default,1,2026-12-17,hu-mkkp,1.0,4,4,30,unweighted,unweighted_no_volatility
 hu-parl-2030,default,1,2026-12-17,hu-tisza,68.75,4,4,30,unweighted,unweighted_no_volatility
 hu-parl-2030,default,1,2026-12-17,others,2.25,4,4,30,unweighted,unweighted_no_volatility
+hu-parl-2030,default,1,2026-12-18,hu-dk,1.0,4,4,30,unweighted,unweighted_no_volatility
+hu-parl-2030,default,1,2026-12-18,hu-fidesz-kdnp,20.0,4,4,30,unweighted,unweighted_no_volatility
+hu-parl-2030,default,1,2026-12-18,hu-mh,8.75,4,4,30,unweighted,unweighted_no_volatility
+hu-parl-2030,default,1,2026-12-18,hu-mkkp,1.0,4,4,30,unweighted,unweighted_no_volatility
+hu-parl-2030,default,1,2026-12-18,hu-tisza,68.75,4,4,30,unweighted,unweighted_no_volatility
+hu-parl-2030,default,1,2026-12-18,others,2.25,4,4,30,unweighted,unweighted_no_volatility
