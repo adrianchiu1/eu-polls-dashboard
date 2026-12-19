@@ -1,4 +1,8 @@
 poll_id,contest_id,round,lineup_id,is_headline_lineup,pollster,client,fieldwork_start,fieldwork_end,sample_size,method,party_id,value,unit,flags,region,source_url,adapter,source_rev,retrieved_at
+e15815002dde,hu-parl-2030,1,default,True,Republikon,,2026-12-11,2026-12-15,1000,Phone,hu-fidesz-kdnp,20.0,pct,,,https://republikon.hu/media/190059/Republikon-Havi-2026-december.pdf,wikipedia,1392363012,2026-12-19T10:46:40Z
+e15815002dde,hu-parl-2030,1,default,True,Republikon,,2026-12-11,2026-12-15,1000,Phone,hu-mh,7.0,pct,,,https://republikon.hu/media/190059/Republikon-Havi-2026-december.pdf,wikipedia,1392363012,2026-12-19T10:46:40Z
+e15815002dde,hu-parl-2030,1,default,True,Republikon,,2026-12-11,2026-12-15,1000,Phone,hu-tisza,71.0,pct,,,https://republikon.hu/media/190059/Republikon-Havi-2026-december.pdf,wikipedia,1392363012,2026-12-19T10:46:40Z
+e15815002dde,hu-parl-2030,1,default,True,Republikon,,2026-12-11,2026-12-15,1000,Phone,others,2.0,pct,,,https://republikon.hu/media/190059/Republikon-Havi-2026-december.pdf,wikipedia,1392363012,2026-12-19T10:46:40Z
 00b79947efbf,hu-parl-2030,1,default,True,Publicus,,2026-12-03,2026-12-12,1000,Phone,hu-dk,1.0,pct,,,https://publicus.hu/blog/partok-tamogatottsaga-2026-december/,wikipedia,1391915082,2026-12-17T11:40:39Z
 00b79947efbf,hu-parl-2030,1,default,True,Publicus,,2026-12-03,2026-12-12,1000,Phone,hu-fidesz-kdnp,20.0,pct,,,https://publicus.hu/blog/partok-tamogatottsaga-2026-december/,wikipedia,1391915082,2026-12-17T11:40:39Z
 00b79947efbf,hu-parl-2030,1,default,True,Publicus,,2026-12-03,2026-12-12,1000,Phone,hu-mh,8.0,pct,,,https://publicus.hu/blog/partok-tamogatottsaga-2026-december/,wikipedia,1391915082,2026-12-17T11:40:39Z

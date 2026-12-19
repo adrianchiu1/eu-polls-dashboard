@@ -13269,3 +13269,13 @@ fi-parl-2027,default,1,2026-12-18,fi-sfp,3.95,2,2,60,unweighted,low_coverage;unw
 fi-parl-2027,default,1,2026-12-18,fi-vas,12.25,2,2,60,unweighted,low_coverage;unweighted_no_volatility
 fi-parl-2027,default,1,2026-12-18,fi-vihr,8.45,2,2,60,unweighted,low_coverage;unweighted_no_volatility
 fi-parl-2027,default,1,2026-12-18,others,1.8,2,2,60,unweighted,low_coverage;unweighted_no_volatility
+fi-parl-2027,default,1,2026-12-19,fi-kd,2.85,2,2,60,unweighted,low_coverage;unweighted_no_volatility
+fi-parl-2027,default,1,2026-12-19,fi-kesk,14.05,2,2,60,unweighted,low_coverage;unweighted_no_volatility
+fi-parl-2027,default,1,2026-12-19,fi-kok,15.75,2,2,60,unweighted,low_coverage;unweighted_no_volatility
+fi-parl-2027,default,1,2026-12-19,fi-liik,2.4,2,2,60,unweighted,low_coverage;unweighted_no_volatility
+fi-parl-2027,default,1,2026-12-19,fi-ps,16.35,2,2,60,unweighted,low_coverage;unweighted_no_volatility
+fi-parl-2027,default,1,2026-12-19,fi-sdp,22.15,2,2,60,unweighted,low_coverage;unweighted_no_volatility
+fi-parl-2027,default,1,2026-12-19,fi-sfp,3.95,2,2,60,unweighted,low_coverage;unweighted_no_volatility
+fi-parl-2027,default,1,2026-12-19,fi-vas,12.25,2,2,60,unweighted,low_coverage;unweighted_no_volatility
+fi-parl-2027,default,1,2026-12-19,fi-vihr,8.45,2,2,60,unweighted,low_coverage;unweighted_no_volatility
+fi-parl-2027,default,1,2026-12-19,others,1.8,2,2,60,unweighted,low_coverage;unweighted_no_volatility

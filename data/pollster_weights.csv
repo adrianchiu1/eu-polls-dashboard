@@ -1,12 +1,13 @@
 contest_id,date,pollster,volatility,volatility_source,n_polls_lookback,n_polls_in_window,weight_share
-de-parl-2029,2026-12-18,Forsa,0.7727,own,50,4,0.110794
-de-parl-2029,2026-12-18,Forschungsgruppe Wahlen,0.7938,own,18,2,0.104983
-de-parl-2029,2026-12-18,GMS,0.8802,own,7,1,0.085376
-de-parl-2029,2026-12-18,INSA,0.5951,own,102,8,0.186769
-de-parl-2029,2026-12-18,Infratest dimap,0.7231,own,12,1,0.126506
-de-parl-2029,2026-12-18,Ipsos,0.7223,own,12,1,0.126785
-de-parl-2029,2026-12-18,YouGov,0.8435,own,12,1,0.092967
-de-parl-2029,2026-12-18,pollytix,0.6316,own,7,1,0.16582
+de-parl-2029,2026-12-19,Forsa,0.7745,own,49,4,0.090753
+de-parl-2029,2026-12-19,Forschungsgruppe Wahlen,0.7938,own,18,2,0.086387
+de-parl-2029,2026-12-19,GMS,0.8802,own,7,1,0.070253
+de-parl-2029,2026-12-19,INSA,0.5943,own,101,8,0.154104
+de-parl-2029,2026-12-19,Infratest dimap,0.7231,own,12,1,0.104097
+de-parl-2029,2026-12-19,Ipsos,0.7223,own,12,1,0.104327
+de-parl-2029,2026-12-19,Verian (Emnid),0.5543,own,13,1,0.177131
+de-parl-2029,2026-12-19,YouGov,0.8435,own,12,1,0.0765
+de-parl-2029,2026-12-19,pollytix,0.6316,own,7,1,0.136448
 es-parl-2026,2026-11-29,40dB,0.6549,own,22,11,0.02387
 es-parl-2026,2026-11-29,Ateneo del Dato,0.9773,own,6,2,0.010719
 es-parl-2026,2026-11-29,AtlasIntel,0.5958,median,0,1,0.028844
@@ -37,64 +38,68 @@ es-parl-2026,2026-11-29,Sondaxe,0.5391,own,12,11,0.035232
 es-parl-2026,2026-11-29,Target Point,0.6915,own,11,2,0.021412
 es-parl-2026,2026-11-29,Winston,0.5958,median,0,2,0.028844
 es-parl-2026,2026-11-29,YouGov,0.5958,median,0,1,0.028844
-fr-pres-2027,2026-12-18,Cluster17,0.9587,own,7,1,0.135414
-fr-pres-2027,2026-12-18,Elabe,1.0599,median,0,1,0.110786
-fr-pres-2027,2026-12-18,Harris Interactive,0.8654,own,7,2,0.166196
-fr-pres-2027,2026-12-18,Ifop,1.5449,own,10,3,0.052149
-fr-pres-2027,2026-12-18,Ipsos,1.0599,median,0,1,0.110786
-fr-pres-2027,2026-12-18,Odoxa,1.0599,median,0,1,0.110786
-fr-pres-2027,2026-12-18,OpinionWay,1.1612,own,11,2,0.092313
-fr-pres-2027,2026-12-18,Opinionway,1.0599,median,0,2,0.110786
-fr-pres-2027,2026-12-18,Yougov,1.0599,median,0,1,0.110786
-gr-parl-2027,2026-12-18,Alco,0.6039,own,13,1,0.162792
-gr-parl-2027,2026-12-18,GPO,0.6168,own,12,1,0.156059
-gr-parl-2027,2026-12-18,Interview,1.1422,own,21,2,0.045508
-gr-parl-2027,2026-12-18,MRB,0.5954,own,6,1,0.167466
-gr-parl-2027,2026-12-18,Palmos Analysis,0.6168,median,0,1,0.156059
-gr-parl-2027,2026-12-18,Prorata,0.6168,median,0,1,0.156059
-gr-parl-2027,2026-12-18,Veritable polls,0.6168,median,0,1,0.156059
-it-parl-2027,2026-12-18,BiDiMedia,0.3506,own,18,1,0.071108
-it-parl-2027,2026-12-18,EMG,0.4503,own,33,2,0.04311
-it-parl-2027,2026-12-18,Eumetra,0.2398,own,24,1,0.151982
-it-parl-2027,2026-12-18,Ipsos,0.4952,own,10,1,0.035647
-it-parl-2027,2026-12-18,Ixè,0.459,own,7,1,0.04149
-it-parl-2027,2026-12-18,Lab21,0.3532,own,10,4,0.070052
-it-parl-2027,2026-12-18,Only Numbers,0.34,own,26,4,0.075635
-it-parl-2027,2026-12-18,Piepoli,0.336,own,16,3,0.07744
-it-parl-2027,2026-12-18,Quorum,0.5122,own,22,3,0.033323
-it-parl-2027,2026-12-18,SWG,0.3669,own,46,4,0.064949
-it-parl-2027,2026-12-18,Tecnè,0.2032,own,14,1,0.211733
-it-parl-2027,2026-12-18,Termometro Politico,0.266,own,38,4,0.123531
-nl-parl-next,2026-12-18,Ipsos I&O,1.2867,own,10,1,0.329135
-nl-parl-next,2026-12-18,Peil.nl,1.3941,own,14,5,0.280358
-nl-parl-next,2026-12-18,Verian,1.1813,own,9,2,0.390507
-no-parl-2029,2026-12-18,InFact,1.0775,own,12,1,0.133123
-no-parl-2029,2026-12-18,Norfakta,1.0503,own,12,1,0.140111
-no-parl-2029,2026-12-18,Norstat,1.1012,own,11,1,0.127449
-no-parl-2029,2026-12-18,Opinion,0.979,own,19,1,0.161267
-no-parl-2029,2026-12-18,Respons Analyse,0.7382,own,11,1,0.283614
-no-parl-2029,2026-12-18,Verian,1.0004,own,12,1,0.154435
-pl-parl-2027,2026-12-18,CBOS,1.2776,own,12,1,0.089274
-pl-parl-2027,2026-12-18,IBRiS,1.0236,own,21,2,0.139073
-pl-parl-2027,2026-12-18,OGB,1.0988,own,12,1,0.120695
-pl-parl-2027,2026-12-18,Opinia24,1.1103,own,14,1,0.118215
-pl-parl-2027,2026-12-18,Pollster,0.9693,own,17,2,0.1551
-pl-parl-2027,2026-12-18,Research Partner,1.0943,median,0,1,0.121695
-pl-parl-2027,2026-12-18,Social Changes,1.0418,own,13,1,0.134254
-pl-parl-2027,2026-12-18,United Surveys,1.0943,own,29,2,0.121695
-pt-parl-2029,2026-12-18,Aximage,1.0609,own,7,1,0.26105
-pt-parl-2029,2026-12-18,CESOP–UCP,1.0609,median,0,1,0.26105
-pt-parl-2029,2026-12-18,Intercampus,1.5823,own,7,1,0.117345
-pt-parl-2029,2026-12-18,Pitagórica,0.9027,own,14,4,0.360555
-uk-parl-next,2026-12-18,BMG Research,1.1127,own,11,1,0.088737
-uk-parl-next,2026-12-18,Deltapoll,1.0022,own,15,2,0.109398
-uk-parl-next,2026-12-18,Find Out Now,1.1508,own,52,4,0.082973
-uk-parl-next,2026-12-18,Freshwater Strategy,1.4167,own,12,1,0.054743
-uk-parl-next,2026-12-18,Ipsos,1.252,own,9,1,0.070098
-uk-parl-next,2026-12-18,Lord Ashcroft Polls,1.1424,own,11,1,0.084195
-uk-parl-next,2026-12-18,More in Common,1.1885,own,51,4,0.07778
-uk-parl-next,2026-12-18,Opinium,0.9343,own,32,2,0.125877
-uk-parl-next,2026-12-18,Prolific,1.1466,median,0,1,0.08358
-uk-parl-next,2026-12-18,Survation,1.0383,own,19,3,0.101921
-uk-parl-next,2026-12-18,Trajectory Partnership,1.5424,own,10,1,0.046183
-uk-parl-next,2026-12-18,YouGov,1.2143,own,53,4,0.074516
+fr-pres-2027,2026-12-19,Cluster17,0.9587,own,7,1,0.135414
+fr-pres-2027,2026-12-19,Elabe,1.0599,median,0,1,0.110786
+fr-pres-2027,2026-12-19,Harris Interactive,0.8654,own,7,1,0.166196
+fr-pres-2027,2026-12-19,Ifop,1.5449,own,10,3,0.052149
+fr-pres-2027,2026-12-19,Ipsos,1.0599,median,0,1,0.110786
+fr-pres-2027,2026-12-19,Odoxa,1.0599,median,0,1,0.110786
+fr-pres-2027,2026-12-19,OpinionWay,1.1612,own,11,2,0.092313
+fr-pres-2027,2026-12-19,Opinionway,1.0599,median,0,2,0.110786
+fr-pres-2027,2026-12-19,Yougov,1.0599,median,0,1,0.110786
+gr-parl-2027,2026-12-19,Alco,0.6027,own,14,2,0.124954
+gr-parl-2027,2026-12-19,GPO,0.6168,own,12,1,0.119283
+gr-parl-2027,2026-12-19,Interview,1.1398,own,20,2,0.03493
+gr-parl-2027,2026-12-19,MRB,0.5954,own,6,1,0.128002
+gr-parl-2027,2026-12-19,Marc,0.4891,own,9,1,0.189677
+gr-parl-2027,2026-12-19,Metron Analysis,0.6953,own,10,1,0.093879
+gr-parl-2027,2026-12-19,Palmos Analysis,0.6878,own,6,1,0.095946
+gr-parl-2027,2026-12-19,Prorata,0.6523,median,0,1,0.106664
+gr-parl-2027,2026-12-19,Veritable polls,0.6523,median,0,1,0.106664
+it-parl-2027,2026-12-19,BiDiMedia,0.3506,own,18,1,0.063159
+it-parl-2027,2026-12-19,Demopolis,0.3783,median,0,1,0.054256
+it-parl-2027,2026-12-19,EMG,0.4513,own,33,2,0.038117
+it-parl-2027,2026-12-19,Eumetra,0.2398,own,24,1,0.134993
+it-parl-2027,2026-12-19,Ipsos,0.4847,own,11,2,0.033049
+it-parl-2027,2026-12-19,Ixè,0.4568,own,7,1,0.037202
+it-parl-2027,2026-12-19,Izi,0.3783,median,0,1,0.054256
+it-parl-2027,2026-12-19,Lab21,0.3536,own,10,4,0.062103
+it-parl-2027,2026-12-19,Only Numbers,0.34,own,26,4,0.06718
+it-parl-2027,2026-12-19,Piepoli,0.39,own,17,4,0.051045
+it-parl-2027,2026-12-19,Quorum,0.5013,own,21,3,0.030893
+it-parl-2027,2026-12-19,SWG,0.3666,own,46,4,0.05778
+it-parl-2027,2026-12-19,Sigma Piave,0.4305,own,7,1,0.041899
+it-parl-2027,2026-12-19,Tecnè,0.2032,own,14,1,0.162769
+it-parl-2027,2026-12-19,Termometro Politico,0.2641,own,39,4,0.111297
+nl-parl-next,2026-12-19,Ipsos I&O,1.2689,own,11,1,0.341493
+nl-parl-next,2026-12-19,Peil.nl,1.4418,own,14,3,0.264487
+nl-parl-next,2026-12-19,Verian,1.1813,own,9,1,0.39402
+no-parl-2029,2026-12-19,InFact,1.0775,own,12,1,0.133123
+no-parl-2029,2026-12-19,Norfakta,1.0503,own,12,1,0.140111
+no-parl-2029,2026-12-19,Norstat,1.1012,own,11,1,0.127449
+no-parl-2029,2026-12-19,Opinion,0.979,own,19,1,0.161267
+no-parl-2029,2026-12-19,Respons Analyse,0.7382,own,11,1,0.283614
+no-parl-2029,2026-12-19,Verian,1.0004,own,12,1,0.154435
+pl-parl-2027,2026-12-19,CBOS,1.2776,own,12,1,0.089274
+pl-parl-2027,2026-12-19,IBRiS,1.0236,own,21,2,0.139073
+pl-parl-2027,2026-12-19,OGB,1.0988,own,12,1,0.120695
+pl-parl-2027,2026-12-19,Opinia24,1.1103,own,14,1,0.118215
+pl-parl-2027,2026-12-19,Pollster,0.9693,own,17,1,0.1551
+pl-parl-2027,2026-12-19,Research Partner,1.0943,median,0,1,0.121695
+pl-parl-2027,2026-12-19,Social Changes,1.0418,own,13,1,0.134254
+pl-parl-2027,2026-12-19,United Surveys,1.0943,own,29,2,0.121695
+pt-parl-2029,2026-12-19,Aximage,1.0609,own,7,1,0.334678
+pt-parl-2029,2026-12-19,Intercampus,1.5823,own,7,1,0.150442
+pt-parl-2029,2026-12-19,Pitagórica,0.8553,own,13,4,0.51488
+uk-parl-next,2026-12-19,BMG Research,1.1127,own,11,1,0.088846
+uk-parl-next,2026-12-19,Deltapoll,1.0022,own,15,2,0.109532
+uk-parl-next,2026-12-19,Find Out Now,1.1565,own,53,4,0.082258
+uk-parl-next,2026-12-19,Freshwater Strategy,1.4167,own,12,1,0.054811
+uk-parl-next,2026-12-19,Ipsos,1.252,own,9,1,0.070184
+uk-parl-next,2026-12-19,Lord Ashcroft Polls,1.1424,own,11,1,0.084298
+uk-parl-next,2026-12-19,More in Common,1.1885,own,51,4,0.077875
+uk-parl-next,2026-12-19,Opinium,0.9343,own,32,2,0.126032
+uk-parl-next,2026-12-19,Prolific,1.1494,median,0,1,0.083269
+uk-parl-next,2026-12-19,Survation,1.0383,own,19,3,0.102047
+uk-parl-next,2026-12-19,Trajectory Partnership,1.5424,own,10,1,0.04624
+uk-parl-next,2026-12-19,YouGov,1.2143,own,53,4,0.074607

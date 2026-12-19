@@ -1,4 +1,12 @@
 poll_id,contest_id,round,lineup_id,is_headline_lineup,pollster,client,fieldwork_start,fieldwork_end,sample_size,method,party_id,value,unit,flags,region,source_url,adapter,source_rev,retrieved_at
+9ff399d61d7a,de-parl-2029,1,default,True,Verian (Emnid),FOCUS,2026-12-09,2026-12-15,1475,Telefonisch,de-afd,29.0,pct,,,https://dawum.de/Bundestag/,dawum,2026-12-19T01:45:26+01:00,2026-12-19T10:46:40Z
+9ff399d61d7a,de-parl-2029,1,default,True,Verian (Emnid),FOCUS,2026-12-09,2026-12-15,1475,Telefonisch,de-bsw,3.0,pct,,,https://dawum.de/Bundestag/,dawum,2026-12-19T01:45:26+01:00,2026-12-19T10:46:40Z
+9ff399d61d7a,de-parl-2029,1,default,True,Verian (Emnid),FOCUS,2026-12-09,2026-12-15,1475,Telefonisch,de-fdp,3.0,pct,,,https://dawum.de/Bundestag/,dawum,2026-12-19T01:45:26+01:00,2026-12-19T10:46:40Z
+9ff399d61d7a,de-parl-2029,1,default,True,Verian (Emnid),FOCUS,2026-12-09,2026-12-15,1475,Telefonisch,de-gruene,16.0,pct,,,https://dawum.de/Bundestag/,dawum,2026-12-19T01:45:26+01:00,2026-12-19T10:46:40Z
+9ff399d61d7a,de-parl-2029,1,default,True,Verian (Emnid),FOCUS,2026-12-09,2026-12-15,1475,Telefonisch,de-linke,11.0,pct,,,https://dawum.de/Bundestag/,dawum,2026-12-19T01:45:26+01:00,2026-12-19T10:46:40Z
+9ff399d61d7a,de-parl-2029,1,default,True,Verian (Emnid),FOCUS,2026-12-09,2026-12-15,1475,Telefonisch,de-spd,13.0,pct,,,https://dawum.de/Bundestag/,dawum,2026-12-19T01:45:26+01:00,2026-12-19T10:46:40Z
+9ff399d61d7a,de-parl-2029,1,default,True,Verian (Emnid),FOCUS,2026-12-09,2026-12-15,1475,Telefonisch,de-union,20.0,pct,,,https://dawum.de/Bundestag/,dawum,2026-12-19T01:45:26+01:00,2026-12-19T10:46:40Z
+9ff399d61d7a,de-parl-2029,1,default,True,Verian (Emnid),FOCUS,2026-12-09,2026-12-15,1475,Telefonisch,others,5.0,pct,,,https://dawum.de/Bundestag/,dawum,2026-12-19T01:45:26+01:00,2026-12-19T10:46:40Z
 4d3db82fba91,de-parl-2029,1,default,True,Forsa,RTL / n-tv,2026-12-08,2026-12-14,2501,Telefonisch,de-afd,29.0,pct,,,https://dawum.de/Bundestag/,dawum,2026-12-15T19:52:37+01:00,2026-12-16T01:10:50Z
 4d3db82fba91,de-parl-2029,1,default,True,Forsa,RTL / n-tv,2026-12-08,2026-12-14,2501,Telefonisch,de-fdp,3.0,pct,,,https://dawum.de/Bundestag/,dawum,2026-12-15T19:52:37+01:00,2026-12-16T01:10:50Z
 4d3db82fba91,de-parl-2029,1,default,True,Forsa,RTL / n-tv,2026-12-08,2026-12-14,2501,Telefonisch,de-gruene,16.0,pct,,,https://dawum.de/Bundestag/,dawum,2026-12-15T19:52:37+01:00,2026-12-16T01:10:50Z
