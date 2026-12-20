@@ -3,7 +3,7 @@
   "AT": {
    "consecutive_failures": 0,
    "first": "2013-10-03",
-   "fitted_on": "2026-12-13",
+   "fitted_on": "2026-12-20",
    "last": "2026-12-10",
    "last_error": null,
    "latest_poll": "2026-12-10",
@@ -15,31 +15,31 @@
   "DE": {
    "consecutive_failures": 0,
    "first": "2009-10-02",
-   "fitted_on": "2026-12-13",
-   "last": "2026-12-04",
+   "fitted_on": "2026-12-20",
+   "last": "2026-12-11",
    "last_error": null,
-   "latest_poll": "2026-12-09",
+   "latest_poll": "2026-12-15",
    "status": "ok",
    "tracks": 9,
    "tracks_above_rhat": 0,
-   "weeks": 897
+   "weeks": 898
   },
   "DK": {
    "consecutive_failures": 0,
    "first": "2011-10-06",
-   "fitted_on": "2026-12-13",
-   "last": "2026-12-03",
+   "fitted_on": "2026-12-20",
+   "last": "2026-12-10",
    "last_error": null,
-   "latest_poll": "2026-12-09",
+   "latest_poll": "2026-12-13",
    "status": "ok",
    "tracks": 12,
    "tracks_above_rhat": 0,
-   "weeks": 792
+   "weeks": 793
   },
   "ES": {
    "consecutive_failures": 0,
    "first": "2000-03-20",
-   "fitted_on": "2026-12-13",
+   "fitted_on": "2026-12-20",
    "last": "2026-11-23",
    "last_error": null,
    "latest_poll": "2026-11-29",
@@ -51,55 +51,55 @@
   "FI": {
    "consecutive_failures": 0,
    "first": "2011-05-31",
-   "fitted_on": "2026-12-13",
-   "last": "2026-12-01",
+   "fitted_on": "2026-12-20",
+   "last": "2026-12-08",
    "last_error": null,
-   "latest_poll": "2026-12-01",
+   "latest_poll": "2026-12-12",
    "status": "ok",
    "tracks": 8,
    "tracks_above_rhat": 0,
-   "weeks": 810
+   "weeks": 811
   },
   "FR": {
    "consecutive_failures": 0,
    "first": "1999-01-01",
-   "fitted_on": "2026-12-13",
-   "last": "2026-10-30",
+   "fitted_on": "2026-12-20",
+   "last": "2026-11-13",
    "last_error": null,
-   "latest_poll": "2026-12-09",
+   "latest_poll": "2026-12-16",
    "status": "ok",
    "tracks": 12,
    "tracks_above_rhat": 2,
-   "weeks": 1453
+   "weeks": 1455
   },
   "GR": {
    "consecutive_failures": 0,
    "first": "2004-04-15",
-   "fitted_on": "2026-12-13",
-   "last": "2026-12-03",
+   "fitted_on": "2026-12-20",
+   "last": "2026-12-17",
    "last_error": null,
-   "latest_poll": "2026-12-09",
+   "latest_poll": "2026-12-17",
    "status": "ok",
    "tracks": 11,
    "tracks_above_rhat": 0,
-   "weeks": 1182
+   "weeks": 1184
   },
   "HU": {
    "consecutive_failures": 0,
    "first": "2014-04-29",
-   "fitted_on": "2026-12-13",
-   "last": "2026-11-24",
+   "fitted_on": "2026-12-20",
+   "last": "2026-12-15",
    "last_error": null,
-   "latest_poll": "2026-11-24",
+   "latest_poll": "2026-12-15",
    "status": "ok",
    "tracks": 9,
    "tracks_above_rhat": 0,
-   "weeks": 657
+   "weeks": 660
   },
   "IE": {
    "consecutive_failures": 0,
    "first": "2007-09-23",
-   "fitted_on": "2026-12-13",
+   "fitted_on": "2026-12-20",
    "last": "2026-11-29",
    "last_error": null,
    "latest_poll": "2026-12-04",
@@ -111,34 +111,34 @@
   "IT": {
    "consecutive_failures": 0,
    "first": "2006-07-13",
-   "fitted_on": "2026-12-13",
-   "last": "2026-12-10",
+   "fitted_on": "2026-12-20",
+   "last": "2026-12-17",
    "last_error": null,
-   "latest_poll": "2026-12-12",
+   "latest_poll": "2026-12-18",
    "status": "ok",
    "tracks": 11,
    "tracks_above_rhat": 0,
-   "weeks": 1066
+   "weeks": 1067
   },
   "NL": {
    "consecutive_failures": 0,
    "first": "2012-09-26",
-   "fitted_on": "2026-12-13",
-   "last": "2026-11-25",
+   "fitted_on": "2026-12-20",
+   "last": "2026-12-16",
    "last_error": null,
-   "latest_poll": "2026-11-30",
+   "latest_poll": "2026-12-18",
    "status": "ok",
    "tracks": 17,
    "tracks_above_rhat": 0,
-   "weeks": 720
+   "weeks": 723
   },
   "PL": {
    "consecutive_failures": 0,
    "first": "2005-10-02",
-   "fitted_on": "2026-12-13",
+   "fitted_on": "2026-12-20",
    "last": "2026-12-06",
    "last_error": null,
-   "latest_poll": "2026-12-09",
+   "latest_poll": "2026-12-10",
    "status": "ok",
    "tracks": 13,
    "tracks_above_rhat": 0,
@@ -147,40 +147,40 @@
   "PT": {
    "consecutive_failures": 0,
    "first": "2002-05-15",
-   "fitted_on": "2026-12-13",
-   "last": "2026-12-02",
+   "fitted_on": "2026-12-20",
+   "last": "2026-12-09",
    "last_error": null,
-   "latest_poll": "2026-12-08",
+   "latest_poll": "2026-12-14",
    "status": "ok",
    "tracks": 9,
    "tracks_above_rhat": 0,
-   "weeks": 1282
+   "weeks": 1283
   },
   "SE": {
    "consecutive_failures": 0,
    "first": "2010-09-30",
-   "fitted_on": "2026-12-13",
-   "last": "2026-12-03",
+   "fitted_on": "2026-12-20",
+   "last": "2026-12-10",
    "last_error": null,
-   "latest_poll": "2026-12-06",
+   "latest_poll": "2026-12-15",
    "status": "ok",
    "tracks": 9,
    "tracks_above_rhat": 0,
-   "weeks": 845
+   "weeks": 846
   },
   "UK": {
    "consecutive_failures": 0,
    "first": "2001-06-26",
-   "fitted_on": "2026-12-13",
-   "last": "2026-12-08",
+   "fitted_on": "2026-12-20",
+   "last": "2026-12-15",
    "last_error": null,
-   "latest_poll": "2026-12-10",
+   "latest_poll": "2026-12-17",
    "status": "ok",
    "tracks": 9,
    "tracks_above_rhat": 0,
-   "weeks": 1329
+   "weeks": 1330
   }
  },
- "fitted_on": "2026-12-13",
+ "fitted_on": "2026-12-20",
  "rhat_limit": 1.08
 }
