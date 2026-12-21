@@ -431,6 +431,7 @@ def parse_table(table: wikitable.Table, contest: dict, source: dict, resolver: R
             "source_url": url or permalink(title, revision), "adapter": "wikipedia",
             "source_rev": revision, "retrieved_at": retrieved_at.strftime("%Y-%m-%dT%H:%M:%SZ"),
             "_values": values,
+            "_id_source": url or f"{where}|{p_cell.origin}",
         })
     if unread:
         warnings.append(f"{unread} row(s) under '{where}' had figures but an unreadable date or pollster and were skipped")
@@ -443,6 +444,27 @@ def parse_table(table: wikitable.Table, contest: dict, source: dict, resolver: R
 def _is_party(client: str, resolver: Resolver) -> bool:
     words = client.split()
     return any(resolver.is_party_name(" ".join(words[:n])) for n in (1, 2, 3) if len(words) >= n)
+
+
+def _fold_pollster(name: str) -> str:
+    return re.sub(r"\s+", "", name).lower()
+
+
+def _canonical_pollsters(polls: list[dict]) -> None:
+    """One spelling per pollster in a contest. 'YouGov' and 'Yougov', 'Demos & Pi' and 'Demos&Pi' are
+    the same firm written two ways in one article; left apart they count as two pollsters in the
+    average and raise a false new-pollster flag. The spelling used on most polls wins (ties: the
+    one that sorts first), and the poll id is made again from it."""
+    spellings: dict[str, dict[str, set]] = {}
+    for p in polls:
+        spellings.setdefault(_fold_pollster(p["pollster"]), {}).setdefault(p["pollster"], set()).add(
+            (p["fieldwork_end"], p["client"], p["_id_source"]))
+    pick = {k: min(v, key=lambda s: (-len(v[s]), s)) for k, v in spellings.items() if len(v) > 1}
+    for p in polls:
+        name = pick.get(_fold_pollster(p["pollster"]))
+        if name and name != p["pollster"]:
+            p["pollster"] = name
+            p["poll_id"] = model.poll_id(p["contest_id"], name, p["fieldwork_end"], p["client"], p["_id_source"])
 
 
 def _assign_fields(polls: list[dict], window_days: int) -> None:
@@ -508,6 +530,7 @@ def parse(html: str, contest: dict, source: dict, resolver: Resolver, revision: 
         polls += p; results += r; warnings += w
         for label, values in f.items():
             unmapped.setdefault(label, []).extend(values)
+    _canonical_pollsters(polls)
     if sel.get("lineups") == "field":
         _assign_fields(polls, window_days)
     if "round2_top" in sel:
@@ -517,6 +540,7 @@ def parse(html: str, contest: dict, source: dict, resolver: Resolver, revision: 
                 row["lineup_id"] = "r2-" + "-vs-".join(sorted(k.split("-", 2)[-1] for k in row["_values"]))
                 row["is_headline_lineup"] = False
             polls += p; warnings += w
+        _canonical_pollsters(polls)                       # a second-round row may spell the firm differently
     if not polls:                                         # tables read, but nobody has polled this cycle yet
         warnings.append(f"the selected tables in '{title}' hold no poll in the current cycle")
 

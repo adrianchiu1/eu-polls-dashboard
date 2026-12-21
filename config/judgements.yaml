@@ -519,6 +519,27 @@ judgements:
     review_by: 2027-05-23
     triggers: []
 
+  - id: BE-002
+    country: BE
+    scope: calendar
+    question: Is an early Belgian federal election likely enough to flag?
+    decision: The Chamber contest stays at June 2029 with an on-watch flag until the Chamber is dissolved or a government takes office.
+    rationale: >-
+      The De Wever government resigned on 12 Dec 2026 and the King accepted, leaving it in caretaker
+      role. A dissolution of the Chamber would bring an election within 40 days. Four of the five
+      coalition parties want to relaunch the coalition; the prime minister has set 31 Dec for a deal.
+    alternatives:
+      - Leave the tab as it is until an election is called.
+    evidence:
+      - https://www.euronews.com/2026/12/14/belgium-party-leaders-scramble-to-avoid-snap-elections-after-coalition-collapse
+      - https://brusselssignal.eu/2026/12/belgian-government-collapses-over-budget-deadlock-yet-coalition-partners-eye-immediate-relaunch/
+    confidence: low
+    status: on_watch
+    decided_on: 2026-12-21
+    decided_by: draft
+    review_by: 2027-01-15
+    triggers: [The Chamber is dissolved, A new federal government takes office]
+
   - id: AT-001
     country: AT
     scope: sub-national

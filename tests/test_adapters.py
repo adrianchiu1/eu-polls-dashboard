@@ -96,16 +96,16 @@ def test_grid_expands_spans():
 EXPECT = {   # polls, pollsters, first and last fieldwork end in the pinned revision
     "fr-pres-2027": (80, 10, dt.date(2023, 3, 31), dt.date(2026, 11, 19)),
     "fr-parl-next": (10, 5, dt.date(2025, 2, 6), dt.date(2025, 10, 8)),
-    "it-parl-2027": (1172, 31, dt.date(2022, 9, 28), dt.date(2026, 11, 19)),
+    "it-parl-2027": (1172, 29, dt.date(2022, 9, 28), dt.date(2026, 11, 19)),
     "es-parl-2026": (458, 40, dt.date(2025, 1, 3), dt.date(2026, 11, 22)),
-    "uk-parl-next": (621, 28, dt.date(2024, 7, 12), dt.date(2026, 11, 20)),
+    "uk-parl-next": (621, 27, dt.date(2024, 7, 12), dt.date(2026, 11, 20)),
     "nl-parl-next": (45, 3, dt.date(2025, 11, 7), dt.date(2026, 11, 20)),
     "be-parl-2029": (18, 2, dt.date(2024, 9, 17), dt.date(2026, 9, 15)),
     "at-parl-2029": (111, 7, dt.date(2024, 10, 1), dt.date(2026, 11, 10)),
     "pt-parl-2029": (50, 5, dt.date(2025, 6, 15), dt.date(2026, 11, 18)),
     "ie-parl-next": (45, 3, dt.date(2025, 1, 11), dt.date(2026, 10, 30)),
     "gr-parl-2027": (341, 16, dt.date(2023, 9, 26), dt.date(2026, 11, 19)),
-    "pl-parl-2027": (362, 14, dt.date(2023, 10, 22), dt.date(2026, 11, 19)),
+    "pl-parl-2027": (362, 13, dt.date(2023, 10, 22), dt.date(2026, 11, 19)),
     "hu-parl-2030": (34, 8, dt.date(2026, 4, 20), dt.date(2026, 11, 13)),
     "cz-parl-2029": (28, 5, dt.date(2026, 1, 7), dt.date(2026, 11, 3)),
     "no-parl-2029": (88, 6, dt.date(2025, 10, 3), dt.date(2026, 11, 2)),
@@ -379,3 +379,20 @@ def test_greek_polls_with_fieldwork_in_two_spells_are_kept():
     d = wiki_pull("gr-parl-2027").polls
     ends = set(d.fieldwork_end)
     assert dt.date(2025, 12, 29) in ends and dt.date(2025, 5, 3) in ends
+
+
+def test_one_spelling_per_pollster():
+    it = set(wiki_pull("it-parl-2027").polls.pollster)
+    assert "Demos & Pi" in it and "Demos&Pi" not in it
+    assert "Cluster 17" in it or "Cluster17" in it
+    assert not {"Cluster 17", "Cluster17"} <= it
+    assert "Ipsos" not in set(wiki_pull("pl-parl-2027").polls.pollster)
+
+
+def test_respelt_pollster_gets_the_poll_id_of_its_new_name():
+    base = dict(contest_id="xx-parl-1", fieldwork_end=dt.date(2026, 12, 15), client=None, _id_source="u")
+    polls = [dict(base, pollster="YouGov", poll_id="a"), dict(base, pollster="YouGov", poll_id="b"),
+             dict(base, pollster="Yougov", poll_id="c", fieldwork_end=dt.date(2026, 12, 1))]
+    wikipedia._canonical_pollsters(polls)
+    assert {p["pollster"] for p in polls} == {"YouGov"}
+    assert polls[2]["poll_id"] == model.poll_id("xx-parl-1", "YouGov", dt.date(2026, 12, 1), None, "u")
