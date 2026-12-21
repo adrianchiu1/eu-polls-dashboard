@@ -1,4 +1,12 @@
 poll_id,contest_id,round,lineup_id,is_headline_lineup,pollster,client,fieldwork_start,fieldwork_end,sample_size,method,party_id,value,unit,flags,region,source_url,adapter,source_rev,retrieved_at
+529754ef8b4f,de-parl-2029,1,default,True,INSA,BILD am Sonntag,2026-12-14,2026-12-18,1211,Telefon & Online,de-afd,29.0,pct,,,https://dawum.de/Bundestag/,dawum,2026-12-21T00:40:13+01:00,2026-12-21T12:58:22Z
+529754ef8b4f,de-parl-2029,1,default,True,INSA,BILD am Sonntag,2026-12-14,2026-12-18,1211,Telefon & Online,de-bsw,3.0,pct,,,https://dawum.de/Bundestag/,dawum,2026-12-21T00:40:13+01:00,2026-12-21T12:58:22Z
+529754ef8b4f,de-parl-2029,1,default,True,INSA,BILD am Sonntag,2026-12-14,2026-12-18,1211,Telefon & Online,de-fdp,3.0,pct,,,https://dawum.de/Bundestag/,dawum,2026-12-21T00:40:13+01:00,2026-12-21T12:58:22Z
+529754ef8b4f,de-parl-2029,1,default,True,INSA,BILD am Sonntag,2026-12-14,2026-12-18,1211,Telefon & Online,de-gruene,13.0,pct,,,https://dawum.de/Bundestag/,dawum,2026-12-21T00:40:13+01:00,2026-12-21T12:58:22Z
+529754ef8b4f,de-parl-2029,1,default,True,INSA,BILD am Sonntag,2026-12-14,2026-12-18,1211,Telefon & Online,de-linke,10.0,pct,,,https://dawum.de/Bundestag/,dawum,2026-12-21T00:40:13+01:00,2026-12-21T12:58:22Z
+529754ef8b4f,de-parl-2029,1,default,True,INSA,BILD am Sonntag,2026-12-14,2026-12-18,1211,Telefon & Online,de-spd,15.0,pct,,,https://dawum.de/Bundestag/,dawum,2026-12-21T00:40:13+01:00,2026-12-21T12:58:22Z
+529754ef8b4f,de-parl-2029,1,default,True,INSA,BILD am Sonntag,2026-12-14,2026-12-18,1211,Telefon & Online,de-union,20.0,pct,,,https://dawum.de/Bundestag/,dawum,2026-12-21T00:40:13+01:00,2026-12-21T12:58:22Z
+529754ef8b4f,de-parl-2029,1,default,True,INSA,BILD am Sonntag,2026-12-14,2026-12-18,1211,Telefon & Online,others,7.0,pct,,,https://dawum.de/Bundestag/,dawum,2026-12-21T00:40:13+01:00,2026-12-21T12:58:22Z
 9ff399d61d7a,de-parl-2029,1,default,True,Verian (Emnid),FOCUS,2026-12-09,2026-12-15,1475,Telefonisch,de-afd,29.0,pct,,,https://dawum.de/Bundestag/,dawum,2026-12-19T01:45:26+01:00,2026-12-19T10:46:40Z
 9ff399d61d7a,de-parl-2029,1,default,True,Verian (Emnid),FOCUS,2026-12-09,2026-12-15,1475,Telefonisch,de-bsw,3.0,pct,,,https://dawum.de/Bundestag/,dawum,2026-12-19T01:45:26+01:00,2026-12-19T10:46:40Z
 9ff399d61d7a,de-parl-2029,1,default,True,Verian (Emnid),FOCUS,2026-12-09,2026-12-15,1475,Telefonisch,de-fdp,3.0,pct,,,https://dawum.de/Bundestag/,dawum,2026-12-19T01:45:26+01:00,2026-12-19T10:46:40Z
@@ -4678,6 +4686,14 @@ cde96c095be3,de-sub-baden-wuerttemberg-2031,1,default,True,Allensbach,Allensbach
 cde96c095be3,de-sub-baden-wuerttemberg-2031,1,default,True,Allensbach,Allensbach,2026-04-02,2026-04-09,1017,Online,de-linke,5.0,pct,,,https://dawum.de/Baden-Wuerttemberg/,dawum,2026-11-21T18:49:22+01:00,2026-11-24T08:07:48Z
 cde96c095be3,de-sub-baden-wuerttemberg-2031,1,default,True,Allensbach,Allensbach,2026-04-02,2026-04-09,1017,Online,de-spd,5.0,pct,,,https://dawum.de/Baden-Wuerttemberg/,dawum,2026-11-21T18:49:22+01:00,2026-11-24T08:07:48Z
 cde96c095be3,de-sub-baden-wuerttemberg-2031,1,default,True,Allensbach,Allensbach,2026-04-02,2026-04-09,1017,Online,others,6.0,pct,,,https://dawum.de/Baden-Wuerttemberg/,dawum,2026-11-21T18:49:22+01:00,2026-11-24T08:07:48Z
+489dcbbb049c,de-sub-berlin-next,1,default,True,Civey,Der Tagesspiegel,2026-12-03,2026-12-12,2500,Online,de-afd,19.0,pct,,,https://dawum.de/Berlin/,dawum,2026-12-21T00:40:13+01:00,2026-12-21T12:58:22Z
+489dcbbb049c,de-sub-berlin-next,1,default,True,Civey,Der Tagesspiegel,2026-12-03,2026-12-12,2500,Online,de-bsw,4.0,pct,,,https://dawum.de/Berlin/,dawum,2026-12-21T00:40:13+01:00,2026-12-21T12:58:22Z
+489dcbbb049c,de-sub-berlin-next,1,default,True,Civey,Der Tagesspiegel,2026-12-03,2026-12-12,2500,Online,de-cdu,19.0,pct,,,https://dawum.de/Berlin/,dawum,2026-12-21T00:40:13+01:00,2026-12-21T12:58:22Z
+489dcbbb049c,de-sub-berlin-next,1,default,True,Civey,Der Tagesspiegel,2026-12-03,2026-12-12,2500,Online,de-fdp,3.0,pct,,,https://dawum.de/Berlin/,dawum,2026-12-21T00:40:13+01:00,2026-12-21T12:58:22Z
+489dcbbb049c,de-sub-berlin-next,1,default,True,Civey,Der Tagesspiegel,2026-12-03,2026-12-12,2500,Online,de-gruene,14.0,pct,,,https://dawum.de/Berlin/,dawum,2026-12-21T00:40:13+01:00,2026-12-21T12:58:22Z
+489dcbbb049c,de-sub-berlin-next,1,default,True,Civey,Der Tagesspiegel,2026-12-03,2026-12-12,2500,Online,de-linke,24.0,pct,,,https://dawum.de/Berlin/,dawum,2026-12-21T00:40:13+01:00,2026-12-21T12:58:22Z
+489dcbbb049c,de-sub-berlin-next,1,default,True,Civey,Der Tagesspiegel,2026-12-03,2026-12-12,2500,Online,de-spd,10.0,pct,,,https://dawum.de/Berlin/,dawum,2026-12-21T00:40:13+01:00,2026-12-21T12:58:22Z
+489dcbbb049c,de-sub-berlin-next,1,default,True,Civey,Der Tagesspiegel,2026-12-03,2026-12-12,2500,Online,others,7.0,pct,,,https://dawum.de/Berlin/,dawum,2026-12-21T00:40:13+01:00,2026-12-21T12:58:22Z
 76a9a425fa67,de-sub-berlin-next,1,default,True,Infratest dimap,RBB Abendschau / RBB 88.8,2026-11-26,2026-11-30,1150,Telefon & Online,de-afd,18.0,pct,,,https://dawum.de/Berlin/,dawum,2026-12-02T18:37:47+01:00,2026-12-03T05:00:34Z
 76a9a425fa67,de-sub-berlin-next,1,default,True,Infratest dimap,RBB Abendschau / RBB 88.8,2026-11-26,2026-11-30,1150,Telefon & Online,de-bsw,4.0,pct,,,https://dawum.de/Berlin/,dawum,2026-12-02T18:37:47+01:00,2026-12-03T05:00:34Z
 76a9a425fa67,de-sub-berlin-next,1,default,True,Infratest dimap,RBB Abendschau / RBB 88.8,2026-11-26,2026-11-30,1150,Telefon & Online,de-cdu,18.0,pct,,,https://dawum.de/Berlin/,dawum,2026-12-02T18:37:47+01:00,2026-12-03T05:00:34Z

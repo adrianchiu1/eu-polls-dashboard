@@ -1,20 +1,20 @@
 poll_id,contest_id,round,lineup_id,is_headline_lineup,pollster,client,fieldwork_start,fieldwork_end,sample_size,method,party_id,value,unit,flags,region,source_url,adapter,source_rev,retrieved_at
-e98b952c508a,nl-parl-next,1,default,True,Peil.nl,,,2026-12-18,,,nl-50plus,4.0,seats,,,https://www.kijk.nl/programmas/nieuws-van-de-dag/NlMnraeLCMnbid,wikipedia,1392369695,2026-12-19T10:46:40Z
-e98b952c508a,nl-parl-next,1,default,True,Peil.nl,,,2026-12-18,,,nl-bbb,1.0,seats,,,https://www.kijk.nl/programmas/nieuws-van-de-dag/NlMnraeLCMnbid,wikipedia,1392369695,2026-12-19T10:46:40Z
-e98b952c508a,nl-parl-next,1,default,True,Peil.nl,,,2026-12-18,,,nl-cda,13.0,seats,,,https://www.kijk.nl/programmas/nieuws-van-de-dag/NlMnraeLCMnbid,wikipedia,1392369695,2026-12-19T10:46:40Z
-e98b952c508a,nl-parl-next,1,default,True,Peil.nl,,,2026-12-18,,,nl-cu,3.0,seats,,,https://www.kijk.nl/programmas/nieuws-van-de-dag/NlMnraeLCMnbid,wikipedia,1392369695,2026-12-19T10:46:40Z
-e98b952c508a,nl-parl-next,1,default,True,Peil.nl,,,2026-12-18,,,nl-d66,12.0,seats,,,https://www.kijk.nl/programmas/nieuws-van-de-dag/NlMnraeLCMnbid,wikipedia,1392369695,2026-12-19T10:46:40Z
-e98b952c508a,nl-parl-next,1,default,True,Peil.nl,,,2026-12-18,,,nl-denk,3.0,seats,,,https://www.kijk.nl/programmas/nieuws-van-de-dag/NlMnraeLCMnbid,wikipedia,1392369695,2026-12-19T10:46:40Z
-e98b952c508a,nl-parl-next,1,default,True,Peil.nl,,,2026-12-18,,,nl-fvd,8.0,seats,,,https://www.kijk.nl/programmas/nieuws-van-de-dag/NlMnraeLCMnbid,wikipedia,1392369695,2026-12-19T10:46:40Z
-e98b952c508a,nl-parl-next,1,default,True,Peil.nl,,,2026-12-18,,,nl-ja21,15.0,seats,,,https://www.kijk.nl/programmas/nieuws-van-de-dag/NlMnraeLCMnbid,wikipedia,1392369695,2026-12-19T10:46:40Z
-e98b952c508a,nl-parl-next,1,default,True,Peil.nl,,,2026-12-18,,,nl-pro,31.0,seats,,,https://www.kijk.nl/programmas/nieuws-van-de-dag/NlMnraeLCMnbid,wikipedia,1392369695,2026-12-19T10:46:40Z
-e98b952c508a,nl-parl-next,1,default,True,Peil.nl,,,2026-12-18,,,nl-pvdd,5.0,seats,,,https://www.kijk.nl/programmas/nieuws-van-de-dag/NlMnraeLCMnbid,wikipedia,1392369695,2026-12-19T10:46:40Z
-e98b952c508a,nl-parl-next,1,default,True,Peil.nl,,,2026-12-18,,,nl-pvv,21.0,seats,,,https://www.kijk.nl/programmas/nieuws-van-de-dag/NlMnraeLCMnbid,wikipedia,1392369695,2026-12-19T10:46:40Z
-e98b952c508a,nl-parl-next,1,default,True,Peil.nl,,,2026-12-18,,,nl-sgp,4.0,seats,,,https://www.kijk.nl/programmas/nieuws-van-de-dag/NlMnraeLCMnbid,wikipedia,1392369695,2026-12-19T10:46:40Z
-e98b952c508a,nl-parl-next,1,default,True,Peil.nl,,,2026-12-18,,,nl-sp,5.0,seats,,,https://www.kijk.nl/programmas/nieuws-van-de-dag/NlMnraeLCMnbid,wikipedia,1392369695,2026-12-19T10:46:40Z
-e98b952c508a,nl-parl-next,1,default,True,Peil.nl,,,2026-12-18,,,nl-volt,4.0,seats,,,https://www.kijk.nl/programmas/nieuws-van-de-dag/NlMnraeLCMnbid,wikipedia,1392369695,2026-12-19T10:46:40Z
-e98b952c508a,nl-parl-next,1,default,True,Peil.nl,,,2026-12-18,,,nl-vvd,13.0,seats,,,https://www.kijk.nl/programmas/nieuws-van-de-dag/NlMnraeLCMnbid,wikipedia,1392369695,2026-12-19T10:46:40Z
-e98b952c508a,nl-parl-next,1,default,True,Peil.nl,,,2026-12-18,,,others,8.0,seats,,,https://www.kijk.nl/programmas/nieuws-van-de-dag/NlMnraeLCMnbid,wikipedia,1392369695,2026-12-19T10:46:40Z
+72e8e30f9b78,nl-parl-next,1,default,True,Peil.nl,,,2026-12-18,,,nl-50plus,4.0,seats,,,https://maurice.nl/2026/12/20/peiling-verdere-versplintering-op-rechts/,wikipedia,1392665320,2026-12-21T12:58:22Z
+72e8e30f9b78,nl-parl-next,1,default,True,Peil.nl,,,2026-12-18,,,nl-bbb,1.0,seats,,,https://maurice.nl/2026/12/20/peiling-verdere-versplintering-op-rechts/,wikipedia,1392665320,2026-12-21T12:58:22Z
+72e8e30f9b78,nl-parl-next,1,default,True,Peil.nl,,,2026-12-18,,,nl-cda,13.0,seats,,,https://maurice.nl/2026/12/20/peiling-verdere-versplintering-op-rechts/,wikipedia,1392665320,2026-12-21T12:58:22Z
+72e8e30f9b78,nl-parl-next,1,default,True,Peil.nl,,,2026-12-18,,,nl-cu,3.0,seats,,,https://maurice.nl/2026/12/20/peiling-verdere-versplintering-op-rechts/,wikipedia,1392665320,2026-12-21T12:58:22Z
+72e8e30f9b78,nl-parl-next,1,default,True,Peil.nl,,,2026-12-18,,,nl-d66,12.0,seats,,,https://maurice.nl/2026/12/20/peiling-verdere-versplintering-op-rechts/,wikipedia,1392665320,2026-12-21T12:58:22Z
+72e8e30f9b78,nl-parl-next,1,default,True,Peil.nl,,,2026-12-18,,,nl-denk,3.0,seats,,,https://maurice.nl/2026/12/20/peiling-verdere-versplintering-op-rechts/,wikipedia,1392665320,2026-12-21T12:58:22Z
+72e8e30f9b78,nl-parl-next,1,default,True,Peil.nl,,,2026-12-18,,,nl-fvd,8.0,seats,,,https://maurice.nl/2026/12/20/peiling-verdere-versplintering-op-rechts/,wikipedia,1392665320,2026-12-21T12:58:22Z
+72e8e30f9b78,nl-parl-next,1,default,True,Peil.nl,,,2026-12-18,,,nl-ja21,15.0,seats,,,https://maurice.nl/2026/12/20/peiling-verdere-versplintering-op-rechts/,wikipedia,1392665320,2026-12-21T12:58:22Z
+72e8e30f9b78,nl-parl-next,1,default,True,Peil.nl,,,2026-12-18,,,nl-pro,31.0,seats,,,https://maurice.nl/2026/12/20/peiling-verdere-versplintering-op-rechts/,wikipedia,1392665320,2026-12-21T12:58:22Z
+72e8e30f9b78,nl-parl-next,1,default,True,Peil.nl,,,2026-12-18,,,nl-pvdd,5.0,seats,,,https://maurice.nl/2026/12/20/peiling-verdere-versplintering-op-rechts/,wikipedia,1392665320,2026-12-21T12:58:22Z
+72e8e30f9b78,nl-parl-next,1,default,True,Peil.nl,,,2026-12-18,,,nl-pvv,21.0,seats,,,https://maurice.nl/2026/12/20/peiling-verdere-versplintering-op-rechts/,wikipedia,1392665320,2026-12-21T12:58:22Z
+72e8e30f9b78,nl-parl-next,1,default,True,Peil.nl,,,2026-12-18,,,nl-sgp,4.0,seats,,,https://maurice.nl/2026/12/20/peiling-verdere-versplintering-op-rechts/,wikipedia,1392665320,2026-12-21T12:58:22Z
+72e8e30f9b78,nl-parl-next,1,default,True,Peil.nl,,,2026-12-18,,,nl-sp,5.0,seats,,,https://maurice.nl/2026/12/20/peiling-verdere-versplintering-op-rechts/,wikipedia,1392665320,2026-12-21T12:58:22Z
+72e8e30f9b78,nl-parl-next,1,default,True,Peil.nl,,,2026-12-18,,,nl-volt,4.0,seats,,,https://maurice.nl/2026/12/20/peiling-verdere-versplintering-op-rechts/,wikipedia,1392665320,2026-12-21T12:58:22Z
+72e8e30f9b78,nl-parl-next,1,default,True,Peil.nl,,,2026-12-18,,,nl-vvd,13.0,seats,,,https://maurice.nl/2026/12/20/peiling-verdere-versplintering-op-rechts/,wikipedia,1392665320,2026-12-21T12:58:22Z
+72e8e30f9b78,nl-parl-next,1,default,True,Peil.nl,,,2026-12-18,,,others,8.0,seats,,,https://maurice.nl/2026/12/20/peiling-verdere-versplintering-op-rechts/,wikipedia,1392665320,2026-12-21T12:58:22Z
 1e087f53b405,nl-parl-next,1,default,True,Ipsos I&O,,2026-12-14,2026-12-16,2077,,nl-50plus,5.0,seats,,,https://www.ipsos-publiek.nl/wp-content/uploads/2026/12/Rapport-peiling-december-2026-def.pdf,wikipedia,1392369695,2026-12-19T10:46:40Z
 1e087f53b405,nl-parl-next,1,default,True,Ipsos I&O,,2026-12-14,2026-12-16,2077,,nl-bbb,2.0,seats,,,https://www.ipsos-publiek.nl/wp-content/uploads/2026/12/Rapport-peiling-december-2026-def.pdf,wikipedia,1392369695,2026-12-19T10:46:40Z
 1e087f53b405,nl-parl-next,1,default,True,Ipsos I&O,,2026-12-14,2026-12-16,2077,,nl-cda,13.0,seats,,,https://www.ipsos-publiek.nl/wp-content/uploads/2026/12/Rapport-peiling-december-2026-def.pdf,wikipedia,1392369695,2026-12-19T10:46:40Z

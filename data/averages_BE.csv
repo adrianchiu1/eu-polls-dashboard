@@ -13137,6 +13137,14 @@ be-parl-2029,flanders,1,2026-12-20,be-pvda,6.9,1,1,60,unweighted,low_coverage;un
 be-parl-2029,flanders,1,2026-12-20,be-vb,30.0,1,1,60,unweighted,low_coverage;unweighted_no_volatility
 be-parl-2029,flanders,1,2026-12-20,be-vooruit,16.3,1,1,60,unweighted,low_coverage;unweighted_no_volatility
 be-parl-2029,flanders,1,2026-12-20,others,1.2,1,1,60,unweighted,low_coverage;unweighted_no_volatility
+be-parl-2029,flanders,1,2026-12-21,be-anders,3.8,1,1,60,unweighted,low_coverage;unweighted_no_volatility
+be-parl-2029,flanders,1,2026-12-21,be-cd-v,13.0,1,1,60,unweighted,low_coverage;unweighted_no_volatility
+be-parl-2029,flanders,1,2026-12-21,be-groen,6.6,1,1,60,unweighted,low_coverage;unweighted_no_volatility
+be-parl-2029,flanders,1,2026-12-21,be-n-va,22.2,1,1,60,unweighted,low_coverage;unweighted_no_volatility
+be-parl-2029,flanders,1,2026-12-21,be-pvda,6.9,1,1,60,unweighted,low_coverage;unweighted_no_volatility
+be-parl-2029,flanders,1,2026-12-21,be-vb,30.0,1,1,60,unweighted,low_coverage;unweighted_no_volatility
+be-parl-2029,flanders,1,2026-12-21,be-vooruit,16.3,1,1,60,unweighted,low_coverage;unweighted_no_volatility
+be-parl-2029,flanders,1,2026-12-21,others,1.2,1,1,60,unweighted,low_coverage;unweighted_no_volatility
 be-parl-2029,wallonia,1,2024-09-17,be-eco,8.1,1,1,60,unweighted,low_coverage;unweighted_no_volatility
 be-parl-2029,wallonia,1,2024-09-17,be-le,22.6,1,1,60,unweighted,low_coverage;unweighted_no_volatility
 be-parl-2029,wallonia,1,2024-09-17,be-mr,26.6,1,1,60,unweighted,low_coverage;unweighted_no_volatility
@@ -16695,3 +16703,9 @@ be-parl-2029,wallonia,1,2026-12-20,be-mr,21.6,1,1,60,unweighted,low_coverage;unw
 be-parl-2029,wallonia,1,2026-12-20,be-ps,28.1,1,1,60,unweighted,low_coverage;unweighted_no_volatility
 be-parl-2029,wallonia,1,2026-12-20,be-ptb,24.5,1,1,60,unweighted,low_coverage;unweighted_no_volatility
 be-parl-2029,wallonia,1,2026-12-20,others,3.8,1,1,60,unweighted,low_coverage;unweighted_no_volatility
+be-parl-2029,wallonia,1,2026-12-21,be-eco,7.2,1,1,60,unweighted,low_coverage;unweighted_no_volatility
+be-parl-2029,wallonia,1,2026-12-21,be-le,14.8,1,1,60,unweighted,low_coverage;unweighted_no_volatility
+be-parl-2029,wallonia,1,2026-12-21,be-mr,21.6,1,1,60,unweighted,low_coverage;unweighted_no_volatility
+be-parl-2029,wallonia,1,2026-12-21,be-ps,28.1,1,1,60,unweighted,low_coverage;unweighted_no_volatility
+be-parl-2029,wallonia,1,2026-12-21,be-ptb,24.5,1,1,60,unweighted,low_coverage;unweighted_no_volatility
+be-parl-2029,wallonia,1,2026-12-21,others,3.8,1,1,60,unweighted,low_coverage;unweighted_no_volatility
