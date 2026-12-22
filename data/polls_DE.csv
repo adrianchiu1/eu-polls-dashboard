@@ -1,4 +1,12 @@
 poll_id,contest_id,round,lineup_id,is_headline_lineup,pollster,client,fieldwork_start,fieldwork_end,sample_size,method,party_id,value,unit,flags,region,source_url,adapter,source_rev,retrieved_at
+90cfe475bf19,de-parl-2029,1,default,True,INSA,BILD,2026-12-18,2026-12-21,2006,Online,de-afd,29.0,pct,,,https://dawum.de/Bundestag/,dawum,2026-12-21T19:00:35+01:00,2026-12-22T12:41:52Z
+90cfe475bf19,de-parl-2029,1,default,True,INSA,BILD,2026-12-18,2026-12-21,2006,Online,de-bsw,3.5,pct,,,https://dawum.de/Bundestag/,dawum,2026-12-21T19:00:35+01:00,2026-12-22T12:41:52Z
+90cfe475bf19,de-parl-2029,1,default,True,INSA,BILD,2026-12-18,2026-12-21,2006,Online,de-fdp,4.0,pct,,,https://dawum.de/Bundestag/,dawum,2026-12-21T19:00:35+01:00,2026-12-22T12:41:52Z
+90cfe475bf19,de-parl-2029,1,default,True,INSA,BILD,2026-12-18,2026-12-21,2006,Online,de-gruene,13.5,pct,,,https://dawum.de/Bundestag/,dawum,2026-12-21T19:00:35+01:00,2026-12-22T12:41:52Z
+90cfe475bf19,de-parl-2029,1,default,True,INSA,BILD,2026-12-18,2026-12-21,2006,Online,de-linke,9.5,pct,,,https://dawum.de/Bundestag/,dawum,2026-12-21T19:00:35+01:00,2026-12-22T12:41:52Z
+90cfe475bf19,de-parl-2029,1,default,True,INSA,BILD,2026-12-18,2026-12-21,2006,Online,de-spd,15.0,pct,,,https://dawum.de/Bundestag/,dawum,2026-12-21T19:00:35+01:00,2026-12-22T12:41:52Z
+90cfe475bf19,de-parl-2029,1,default,True,INSA,BILD,2026-12-18,2026-12-21,2006,Online,de-union,19.5,pct,,,https://dawum.de/Bundestag/,dawum,2026-12-21T19:00:35+01:00,2026-12-22T12:41:52Z
+90cfe475bf19,de-parl-2029,1,default,True,INSA,BILD,2026-12-18,2026-12-21,2006,Online,others,6.0,pct,,,https://dawum.de/Bundestag/,dawum,2026-12-21T19:00:35+01:00,2026-12-22T12:41:52Z
 529754ef8b4f,de-parl-2029,1,default,True,INSA,BILD am Sonntag,2026-12-14,2026-12-18,1211,Telefon & Online,de-afd,29.0,pct,,,https://dawum.de/Bundestag/,dawum,2026-12-21T00:40:13+01:00,2026-12-21T12:58:22Z
 529754ef8b4f,de-parl-2029,1,default,True,INSA,BILD am Sonntag,2026-12-14,2026-12-18,1211,Telefon & Online,de-bsw,3.0,pct,,,https://dawum.de/Bundestag/,dawum,2026-12-21T00:40:13+01:00,2026-12-21T12:58:22Z
 529754ef8b4f,de-parl-2029,1,default,True,INSA,BILD am Sonntag,2026-12-14,2026-12-18,1211,Telefon & Online,de-fdp,3.0,pct,,,https://dawum.de/Bundestag/,dawum,2026-12-21T00:40:13+01:00,2026-12-21T12:58:22Z
@@ -46,6 +54,13 @@ a6afccf2125e,de-parl-2029,1,default,True,INSA,BILD am Sonntag,2026-12-07,2026-12
 a6afccf2125e,de-parl-2029,1,default,True,INSA,BILD am Sonntag,2026-12-07,2026-12-11,1204,Telefon & Online,de-spd,15.0,pct,,,https://dawum.de/Bundestag/,dawum,2026-12-13T14:58:00+01:00,2026-12-13T19:55:44Z
 a6afccf2125e,de-parl-2029,1,default,True,INSA,BILD am Sonntag,2026-12-07,2026-12-11,1204,Telefon & Online,de-union,19.0,pct,,,https://dawum.de/Bundestag/,dawum,2026-12-13T14:58:00+01:00,2026-12-13T19:55:44Z
 a6afccf2125e,de-parl-2029,1,default,True,INSA,BILD am Sonntag,2026-12-07,2026-12-11,1204,Telefon & Online,others,7.0,pct,,,https://dawum.de/Bundestag/,dawum,2026-12-13T14:58:00+01:00,2026-12-13T19:55:44Z
+8c6cf24e0235,de-parl-2029,1,default,True,Allensbach,Frankfurter Allgemeine Zeitung,2026-11-27,2026-12-09,1006,Persönlich,de-afd,27.0,pct,,,https://dawum.de/Bundestag/,dawum,2026-12-21T19:00:35+01:00,2026-12-22T12:41:52Z
+8c6cf24e0235,de-parl-2029,1,default,True,Allensbach,Frankfurter Allgemeine Zeitung,2026-11-27,2026-12-09,1006,Persönlich,de-fdp,3.5,pct,,,https://dawum.de/Bundestag/,dawum,2026-12-21T19:00:35+01:00,2026-12-22T12:41:52Z
+8c6cf24e0235,de-parl-2029,1,default,True,Allensbach,Frankfurter Allgemeine Zeitung,2026-11-27,2026-12-09,1006,Persönlich,de-gruene,16.0,pct,,,https://dawum.de/Bundestag/,dawum,2026-12-21T19:00:35+01:00,2026-12-22T12:41:52Z
+8c6cf24e0235,de-parl-2029,1,default,True,Allensbach,Frankfurter Allgemeine Zeitung,2026-11-27,2026-12-09,1006,Persönlich,de-linke,9.5,pct,,,https://dawum.de/Bundestag/,dawum,2026-12-21T19:00:35+01:00,2026-12-22T12:41:52Z
+8c6cf24e0235,de-parl-2029,1,default,True,Allensbach,Frankfurter Allgemeine Zeitung,2026-11-27,2026-12-09,1006,Persönlich,de-spd,14.0,pct,,,https://dawum.de/Bundestag/,dawum,2026-12-21T19:00:35+01:00,2026-12-22T12:41:52Z
+8c6cf24e0235,de-parl-2029,1,default,True,Allensbach,Frankfurter Allgemeine Zeitung,2026-11-27,2026-12-09,1006,Persönlich,de-union,22.0,pct,,,https://dawum.de/Bundestag/,dawum,2026-12-21T19:00:35+01:00,2026-12-22T12:41:52Z
+8c6cf24e0235,de-parl-2029,1,default,True,Allensbach,Frankfurter Allgemeine Zeitung,2026-11-27,2026-12-09,1006,Persönlich,others,8.0,pct,,,https://dawum.de/Bundestag/,dawum,2026-12-21T19:00:35+01:00,2026-12-22T12:41:52Z
 6c2b00b461db,de-parl-2029,1,default,True,Forschungsgruppe Wahlen,ZDF-Politbarometer,2026-12-07,2026-12-09,1285,Telefon & Online,de-afd,28.0,pct,,,https://dawum.de/Bundestag/,dawum,2026-12-10T16:01:01+01:00,2026-12-10T20:52:46Z
 6c2b00b461db,de-parl-2029,1,default,True,Forschungsgruppe Wahlen,ZDF-Politbarometer,2026-12-07,2026-12-09,1285,Telefon & Online,de-fdp,3.0,pct,,,https://dawum.de/Bundestag/,dawum,2026-12-10T16:01:01+01:00,2026-12-10T20:52:46Z
 6c2b00b461db,de-parl-2029,1,default,True,Forschungsgruppe Wahlen,ZDF-Politbarometer,2026-12-07,2026-12-09,1285,Telefon & Online,de-gruene,16.0,pct,,,https://dawum.de/Bundestag/,dawum,2026-12-10T16:01:01+01:00,2026-12-10T20:52:46Z
