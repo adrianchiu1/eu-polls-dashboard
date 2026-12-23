@@ -1,4 +1,11 @@
 poll_id,contest_id,round,lineup_id,is_headline_lineup,pollster,client,fieldwork_start,fieldwork_end,sample_size,method,party_id,value,unit,flags,region,source_url,adapter,source_rev,retrieved_at
+f058ea3ff412,de-parl-2029,1,default,True,Forsa,RTL / n-tv,2026-12-15,2026-12-21,2502,Telefonisch,de-afd,28.0,pct,,,https://dawum.de/Bundestag/,dawum,2026-12-22T14:23:23+01:00,2026-12-23T12:18:41Z
+f058ea3ff412,de-parl-2029,1,default,True,Forsa,RTL / n-tv,2026-12-15,2026-12-21,2502,Telefonisch,de-fdp,3.0,pct,,,https://dawum.de/Bundestag/,dawum,2026-12-22T14:23:23+01:00,2026-12-23T12:18:41Z
+f058ea3ff412,de-parl-2029,1,default,True,Forsa,RTL / n-tv,2026-12-15,2026-12-21,2502,Telefonisch,de-gruene,16.0,pct,,,https://dawum.de/Bundestag/,dawum,2026-12-22T14:23:23+01:00,2026-12-23T12:18:41Z
+f058ea3ff412,de-parl-2029,1,default,True,Forsa,RTL / n-tv,2026-12-15,2026-12-21,2502,Telefonisch,de-linke,10.0,pct,,,https://dawum.de/Bundestag/,dawum,2026-12-22T14:23:23+01:00,2026-12-23T12:18:41Z
+f058ea3ff412,de-parl-2029,1,default,True,Forsa,RTL / n-tv,2026-12-15,2026-12-21,2502,Telefonisch,de-spd,15.0,pct,,,https://dawum.de/Bundestag/,dawum,2026-12-22T14:23:23+01:00,2026-12-23T12:18:41Z
+f058ea3ff412,de-parl-2029,1,default,True,Forsa,RTL / n-tv,2026-12-15,2026-12-21,2502,Telefonisch,de-union,20.0,pct,,,https://dawum.de/Bundestag/,dawum,2026-12-22T14:23:23+01:00,2026-12-23T12:18:41Z
+f058ea3ff412,de-parl-2029,1,default,True,Forsa,RTL / n-tv,2026-12-15,2026-12-21,2502,Telefonisch,others,8.0,pct,,,https://dawum.de/Bundestag/,dawum,2026-12-22T14:23:23+01:00,2026-12-23T12:18:41Z
 90cfe475bf19,de-parl-2029,1,default,True,INSA,BILD,2026-12-18,2026-12-21,2006,Online,de-afd,29.0,pct,,,https://dawum.de/Bundestag/,dawum,2026-12-21T19:00:35+01:00,2026-12-22T12:41:52Z
 90cfe475bf19,de-parl-2029,1,default,True,INSA,BILD,2026-12-18,2026-12-21,2006,Online,de-bsw,3.5,pct,,,https://dawum.de/Bundestag/,dawum,2026-12-21T19:00:35+01:00,2026-12-22T12:41:52Z
 90cfe475bf19,de-parl-2029,1,default,True,INSA,BILD,2026-12-18,2026-12-21,2006,Online,de-fdp,4.0,pct,,,https://dawum.de/Bundestag/,dawum,2026-12-21T19:00:35+01:00,2026-12-22T12:41:52Z
