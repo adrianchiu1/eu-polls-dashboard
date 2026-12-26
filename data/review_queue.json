@@ -11,7 +11,7 @@
   ],
   "evidence": "Civey published its first poll of Abgeordnetenhaus, Berlin with fieldwork to 2026-12-12.",
   "first_seen": "2026-12-21",
-  "last_seen": "2026-12-25"
+  "last_seen": "2026-12-26"
  },
  {
   "trigger": "pollster_new",
@@ -26,7 +26,7 @@
   ],
   "evidence": "Target Point published its first poll of Congress of Deputies and Senate, Spain with fieldwork to 2026-12-18.",
   "first_seen": "2026-12-25",
-  "last_seen": "2026-12-25"
+  "last_seen": "2026-12-26"
  },
  {
   "trigger": "pollster_new",
@@ -40,7 +40,21 @@
   ],
   "evidence": "Izi published its first poll of Chamber of Deputies and Senate, Italy with fieldwork to 2026-12-16.",
   "first_seen": "2026-12-19",
-  "last_seen": "2026-12-25"
+  "last_seen": "2026-12-26"
+ },
+ {
+  "trigger": "pollster_new",
+  "country": "PL",
+  "contest_id": "pl-parl-2027",
+  "subject": "Instytut Badawczy IPC",
+  "judgement_ids": [
+   "G-009",
+   "G-010",
+   "G-017"
+  ],
+  "evidence": "Instytut Badawczy IPC published its first poll of Sejm and Senate, Poland with fieldwork to 2026-12-21.",
+  "first_seen": "2026-12-26",
+  "last_seen": "2026-12-26"
  },
  {
   "trigger": "pollster_silent",
@@ -52,9 +66,9 @@
    "G-010",
    "G-017"
   ],
-  "evidence": "Forsa has 10 polls of Landtag, Nordrhein-Westfalen and none since 2026-09-18 (98 days).",
+  "evidence": "Forsa has 10 polls of Landtag, Nordrhein-Westfalen and none since 2026-09-18 (99 days).",
   "first_seen": "2026-12-18",
-  "last_seen": "2026-12-25"
+  "last_seen": "2026-12-26"
  },
  {
   "trigger": "pollster_silent",
@@ -66,9 +80,9 @@
    "G-010",
    "G-017"
   ],
-  "evidence": "More in Common (MRP) has 8 polls of House of Commons, United Kingdom (polled as Great Britain) and none since 2026-09-21 (95 days).",
+  "evidence": "More in Common (MRP) has 8 polls of House of Commons, United Kingdom (polled as Great Britain) and none since 2026-09-21 (96 days).",
   "first_seen": "2026-12-21",
-  "last_seen": "2026-12-25"
+  "last_seen": "2026-12-26"
  },
  {
   "trigger": "review_due",
@@ -80,7 +94,7 @@
   ],
   "evidence": "G-002 was due for review on 2026-12-23: Which national contest headlines a tab when a country elects both a president and a parliament?",
   "first_seen": "2026-12-09",
-  "last_seen": "2026-12-25"
+  "last_seen": "2026-12-26"
  },
  {
   "trigger": "review_due",
@@ -92,7 +106,7 @@
   ],
   "evidence": "G-004 was due for review on 2026-12-23: How is a pollster's volatility measured?",
   "first_seen": "2026-12-09",
-  "last_seen": "2026-12-25"
+  "last_seen": "2026-12-26"
  },
  {
   "trigger": "review_due",
@@ -104,7 +118,7 @@
   ],
   "evidence": "ES-002 was due for review on 2026-12-23: How does the Spanish tab roll after the 29 Nov 2026 election?",
   "first_seen": "2026-12-09",
-  "last_seen": "2026-12-25"
+  "last_seen": "2026-12-26"
  },
  {
   "trigger": "review_due",
@@ -116,7 +130,7 @@
   ],
   "evidence": "FR-001 was due for review on 2026-12-23: Which candidate line-up headlines when a pollster tests several?",
   "first_seen": "2026-12-09",
-  "last_seen": "2026-12-25"
+  "last_seen": "2026-12-26"
  },
  {
   "trigger": "review_due",
@@ -128,7 +142,7 @@
   ],
   "evidence": "FR-002 was due for review on 2026-12-23: Is National Assembly polling shown although no election is scheduled?",
   "first_seen": "2026-12-09",
-  "last_seen": "2026-12-25"
+  "last_seen": "2026-12-26"
  },
  {
   "trigger": "review_due",
@@ -140,7 +154,7 @@
   ],
   "evidence": "IT-001 was due for review on 2026-12-23: Which parties make up each coalition total, and when is the election?",
   "first_seen": "2026-12-09",
-  "last_seen": "2026-12-25"
+  "last_seen": "2026-12-26"
  },
  {
   "trigger": "review_due",
@@ -152,7 +166,7 @@
   ],
   "evidence": "NL-003 was due for review on 2026-12-23: Is an early Dutch general election likely enough to flag?",
   "first_seen": "2026-12-09",
-  "last_seen": "2026-12-25"
+  "last_seen": "2026-12-26"
  },
  {
   "trigger": "subnational_in_window",
@@ -162,6 +176,6 @@
   "judgement_ids": [],
   "evidence": "Abgeordnetenhaus, Berlin started to show on 2026-12-21: it is inside the sub-national window or has enough polls.",
   "first_seen": "2026-12-21",
-  "last_seen": "2026-12-25"
+  "last_seen": "2026-12-26"
  }
 ]
