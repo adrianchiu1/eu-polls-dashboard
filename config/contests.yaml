@@ -271,15 +271,19 @@ contests:
     kind: presidential
     body: President of the Republic
     territory: France
-    date: 2027-04-18
-    round_dates: [2027-04-18, 2027-05-02]
+    date: 2027-04-11
+    round_dates: [2027-04-11, 2027-04-25]
     date_status: fixed
     rounds: 2
     status: upcoming
     previous_date: 2022-04-10
-    source_url: https://en.wikipedia.org/wiki/2027_elections_in_the_European_Union
-    last_verified: 2026-11-23
+    source_url: https://www.service-public.gouv.fr/particuliers/actualites/A15053?lang=fr
+    last_verified: 2026-12-28
     verification: opened
+    notes: >-
+      "Le dimanche 11 avril 2027, pour le premier tour ; le dimanche 25 avril 2027, pour le second
+      tour" on Service-Public, updated 23 Dec 2026, replacing the 18 April and 2 May dates set in
+      July. The decree convening voters is still to be published, by 31 Jan 2027 at the latest.
   - contest_id: fr-parl-next
     country: FR
     tier: national
@@ -645,15 +649,21 @@ contests:
     body: Assembleia da República
     territory: Portugal
     date: null
-    expected_window: May 2029
+    expected_window: September or October 2029
     date_status: expected
     rounds: 1
     status: upcoming
     previous_date: 2025-05-18
-    source_url: https://www.everycrsreport.com/files/2026-02-26_R46858_05b0f97b2d304143cf4752c78cfa48b7c1380459.html
-    last_verified: 2026-11-23
+    source_url: https://en.wikipedia.org/wiki/Next_Portuguese_legislative_election
+    last_verified: 2026-12-28
     verification: opened
-    notes: Azores and Madeira regional election dates are not seeded; to confirm.
+    notes: >-
+      A legislature elected after a dissolution runs four sessions plus the rest of the session it
+      was elected in (Constitution, article 171), so this one ends in September 2029 and the ordinary
+      election falls in September or October 2029, not May. The Wikipedia article (revision
+      1392926650) gives "on or before 14 October 2029"; the Diário de Notícias of 2 Feb 2022 applied
+      the same rule to the 2022 legislature. Azores and Madeira regional election dates are not
+      seeded; to confirm.
 
   # ---------------------------------------------------------------- Ireland
   - contest_id: ie-pres-2032

@@ -94,7 +94,7 @@ def test_presidential_headline_needs_three_polls(data_dir, tmp_path):
     pres = polls[polls["contest_id"] == "fr-pres-2027"]
     keep = sorted(pres["poll_id"].unique())[:2]
     polls[(polls["contest_id"] != "fr-pres-2027") | polls["poll_id"].isin(keep)].to_csv(copy / "polls_FR.csv", index=False)
-    assert "Not yet polled. Next presidential election: 18 Apr 2027 and 2 May 2027" in html("FR", copy)
+    assert "Not yet polled. Next presidential election: 11 Apr 2027 and 25 Apr 2027" in html("FR", copy)
 
 
 def test_spain_election_called_banner(data_dir, monkeypatch):
