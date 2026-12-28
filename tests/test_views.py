@@ -110,7 +110,7 @@ def test_calendar_marks_group_contests_sharing_a_day_and_split_rounds():
     spain = marks[(marks["country"] == "Spain") & (marks["kind"] == "regional")]
     assert len(spain) == 1 and spain["title"].iloc[0].startswith("10 contests: ")      # ten communities, one mark
     france = marks[(marks["country"] == "France") & (marks["kind"] == "presidential")]
-    assert sorted(france["date"].dt.date) == [dt.date(2027, 4, 18), dt.date(2027, 5, 2)]   # both rounds
+    assert sorted(france["date"].dt.date) == [dt.date(2027, 4, 11), dt.date(2027, 4, 25)]   # both rounds
     greece = marks[marks["country"] == "Greece"]
     assert not greece["firm"].iloc[0] and "at the latest" in greece["detail"].iloc[0]   # a deadline is hollow
     fig = overview.charts.election_calendar(marks, today, dt.date(2028, 5, 25))

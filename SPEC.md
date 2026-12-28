@@ -39,14 +39,14 @@ The 18-month window, 3-poll floor and 30-day roll are configuration values, not 
 
 ## 2. Election calendar
 
-Six national contests fall in the next 13 months: Spain on 29 Nov 2026, France and Finland on
-18 Apr 2027, Greece by 25 July, Poland by 11 Nov and Italy by 22 Dec 2027. Sweden may add a seventh:
+Six national contests fall in the next 13 months: Spain on 29 Nov 2026, France on 11 Apr 2027,
+Finland on 18 Apr 2027, Greece by 25 July, Poland by 11 Nov and Italy by 22 Dec 2027. Sweden may add a seventh:
 it voted on 13 Sep 2026 and still has no government.
 
 | Country | Next national contest | Date or deadline | Status | Sub-national contests ahead |
 | --- | --- | --- | --- | --- |
 | ES | Congress and Senate | 29 Nov 2026 | Called early on 5 Oct 2026 | 10 autonomous communities, 23 May 2027 |
-| FR | Presidential; National Assembly | 18 Apr and 2 May 2027; Assembly term runs to June 2029 | Presidential dates fixed. A dissolution after the presidential vote is widely expected, not scheduled | Regional and departmental, 2028 |
+| FR | Presidential; National Assembly | 11 Apr and 25 Apr 2027; Assembly term runs to June 2029 | Presidential dates fixed. A dissolution after the presidential vote is widely expected, not scheduled | Regional and departmental, 2028 |
 | FI | Eduskunta | 18 Apr 2027 | Fixed | Åland, by Oct 2027 |
 | GR | Hellenic Parliament | By 25 July 2027 | Deadline; the prime minister says spring 2027 | None in the window |
 | PL | Sejm and Senate | By 11 Nov 2027 | Deadline only | None in the window |
@@ -58,14 +58,14 @@ it voted on 13 Sep 2026 and still has no government.
 | UK | House of Commons | By Aug 2029 | Scheduled | Northern Ireland Assembly 6 May 2027 |
 | NO | Storting | Sept 2029 | Scheduled | County councils 13 Sep 2027 |
 | CZ | Chamber of Deputies | Oct 2029 | Scheduled | Regional councils 2028 |
-| PT | Assembleia da República | May 2029 | Scheduled | Azores and Madeira (dates to confirm) |
+| PT | Assembleia da República | September or October 2029 | Scheduled | Azores and Madeira (dates to confirm) |
 | BE | Chamber of Representatives | June 2029 | Scheduled | Regional parliaments, same day |
 | IE | Dáil | By early 2030 | Scheduled | No regional tier |
 | DK | Folketing | By March 2030 | Held 24 Mar 2026 | None in the window |
 | HU | National Assembly | 2030 | Held 12 Apr 2026 | No regional tier in scope |
 
-Seven countries elect their president directly, and that contest headlines their tab: France (18 Apr
-and 2 May 2027), the Czech Republic (Jan 2028), Austria (autumn 2028), Finland (Jan 2030), Poland
+Seven countries elect their president directly, and that contest headlines their tab: France (11 Apr
+and 25 Apr 2027), the Czech Republic (Jan 2028), Austria (autumn 2028), Finland (Jan 2030), Poland
 (May 2030), Portugal (Jan 2031) and Ireland (Oct 2032). Their parliamentary rows in the table above
 become subsections.
 
