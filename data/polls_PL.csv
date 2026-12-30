@@ -1,5 +1,5 @@
 poll_id,contest_id,round,lineup_id,is_headline_lineup,pollster,client,fieldwork_start,fieldwork_end,sample_size,method,party_id,value,unit,flags,region,source_url,adapter,source_rev,retrieved_at
-9a461c778ee7,pl-parl-2027,1,default,True,Instytut Badawczy IPC,,2026-12-18,2026-12-21,960,,others,0.9,pct,,,https://x.com/PRZEkanal/status/2136533833608753382,wikipedia,1393323647,2026-12-26T11:41:05Z
+9a461c778ee7,pl-parl-2027,1,default,True,Instytut Badawczy IPC,,2026-12-18,2026-12-21,960,,others,2.2,pct,,,https://x.com/PRZEkanal/status/2136533833608753382,wikipedia,1394043525,2026-12-30T12:50:50Z
 9a461c778ee7,pl-parl-2027,1,default,True,Instytut Badawczy IPC,,2026-12-18,2026-12-21,960,,pl-kkp,7.8,pct,,,https://x.com/PRZEkanal/status/2136533833608753382,wikipedia,1393323647,2026-12-26T11:41:05Z
 9a461c778ee7,pl-parl-2027,1,default,True,Instytut Badawczy IPC,,2026-12-18,2026-12-21,960,,pl-ko,32.8,pct,,,https://x.com/PRZEkanal/status/2136533833608753382,wikipedia,1393323647,2026-12-26T11:41:05Z
 9a461c778ee7,pl-parl-2027,1,default,True,Instytut Badawczy IPC,,2026-12-18,2026-12-21,960,,pl-konfederacja,10.6,pct,,,https://x.com/PRZEkanal/status/2136533833608753382,wikipedia,1393323647,2026-12-26T11:41:05Z
